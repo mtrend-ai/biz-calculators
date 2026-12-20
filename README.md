@@ -1,6 +1,6 @@
 # 사장님 계산기 (biz-calculators)
 
-통장에 실제로 남는 돈을 계산하는 무료 정적 웹 계산기 3종입니다.
+통장에 실제로 남는 돈을 계산하는 무료 정적 웹 계산기 5종입니다.
 외부 API·서버·빌드 도구 없이 **순수 HTML/CSS/JS**로만 동작해 GitHub Pages나 Cloudflare Pages에 **서버비 0원**으로 바로 배포할 수 있습니다.
 
 ## 구성
@@ -9,12 +9,16 @@
 | --- | --- |
 | `index.html` | 허브(홈) — 계산기 3종 카드, 특징, 출처 |
 | `delivery.html` | ① 배달앱 실정산·판매가 역산 계산기 (배민배달·가게배달·픽업·쿠팡이츠) |
+| `baemin-fee.html` | ①-1 배민 상생요금제 수수료·정산 계산기 (7.8%·6.8%·2.0% 구간별 수수료·월 차이) |
 | `labor.html` | ② 주휴수당·알바 총 인건비 계산기 (사장님/알바, 2026년 4대보험 요율) |
+| `parttime-under15.html` | ②-1 주 15시간 미만 알바 주휴수당·4대보험 계산기 (14시간 vs 15시간, 초단시간 고용·산재) |
 | `installment.html` | ③ 무이자 할부 vs 일시불 할인 계산기 (현재가치, 이자소득세 15.4%) |
 | `404.html` | GitHub Pages/Cloudflare Pages 404 페이지 |
 | `assets/css/style.css` | 공통 디자인 시스템 (모바일 우선 반응형) |
 | `assets/js/common.js` | 숫자 포맷·로컬 저장·도넛 차트·복사/인쇄 공통 유틸 |
 | `assets/js/delivery.js` · `labor.js` · `installment.js` | 각 계산기 로직 |
+| `assets/js/baemin-fee.js` · `parttime-under15.js` | 세부 키워드 계산기 로직 |
+| `promo_drafts.md` | 자영업자 커뮤니티·스레드 홍보 글 초안 3종 |
 | `assets/img/` | 파비콘·앱 아이콘·OG 이미지(1200×630) |
 | `tools/make_images.py` | 아이콘·OG 이미지 재생성 스크립트 (PIL) |
 | `tools/set_domain.py`, `set-domain.sh` | 배포 후 절대 주소(canonical/OG/sitemap) 반영 스크립트 |
@@ -54,9 +58,9 @@ canonical·OG 이미지·sitemap 주소를 배포 주소로 바꿉니다. (깜�
 
 | 바꿀 내용 | 위치 |
 | --- | --- |
-| 배민·쿠팡이츠 프리셋(중개이용료·배달비·기본 결제수수료) | `assets/js/delivery.js` 상단 `PRESETS` + `delivery.html`의 프리셋 칩·안내 문구 |
-| 4대보험 요율·2026년 기준값 | `assets/js/labor.js` 상단 `RATES_2026` + `labor.html` ‘요율 상세’ 입력칸 `value`·`data-default` |
-| 최저시급 | `labor.html`의 시급 기본값·힌트 문구, `labor.js`의 `btnMinWage` 버튼(10320) |
+| 배민·쿠팡이츠 프리셋(중개이용료·배달비·기본 결제수수료) | `assets/js/delivery.js` 상단 `PRESETS` + `baemin-fee.js` 상단 `TIERS` + 각 HTML의 프리셋 칩·안내 문구 |
+| 4대보험 요율·2026년 기준값 | `assets/js/labor.js` 상단 `RATES_2026` + `parttime-under15.js` 상단 `RATES_2026` + 각 HTML ‘요율 상세’ 입력칸 `value`·`data-default` |
+| 최저시급 | `labor.html`·`parttime-under15.html`의 시급 기본값·힌트 문구, `labor.js`·`parttime-under15.js`의 `btnMinWage` 버튼(10320) |
 | 이자소득세율 | `assets/js/installment.js`의 `TAX_RATE` (0.154) |
 | 기준일 표기 | 각 HTML의 `updated`, `dateModified`, 푸터 |
 

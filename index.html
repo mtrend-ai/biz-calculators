@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="UrBdIsEVVV8GX92CY8YoczV4ZMU1NWtDmoZQeWlw8uk" />
 <title>사장님 계산기 | 배달앱 실정산·주휴수당 인건비·무이자 할부 계산기</title>
-<meta name="description" content="배달앱 수수료·배달비·부가세까지 반영한 실정산과 판매가 역산, 알바 주휴수당·사장님 총 인건비, 무이자 할부 vs 일시불 할인까지 — 자영업자와 생활 금융을 위한 무료 계산기 3종.">
+<meta name="description" content="배달앱 수수료·배달비·부가세까지 반영한 실정산과 판매가 역산, 배민 상생요금제 구간별 수수료, 알바 주휴수당·주 15시간 미만 인건비, 무이자 할부 vs 일시불 할인까지 — 자영업자와 생활 금융을 위한 무료 계산기 5종.">
 <meta name="theme-color" content="#0f172a">
 <link rel="canonical" href="https://mtrend-ai.github.io/biz-calculators/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="사장님 계산기">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="사장님 계산기 — 통장에 남는 돈을 먼저 계산합니다">
-<meta property="og:description" content="배달앱 실정산·판매가 역산, 주휴수당·알바 총 인건비, 무이자 할부 vs 일시불 할인 — 현실 숫자로 계산하는 무료 계산기 3종.">
+<meta property="og:description" content="배달앱 실정산·판매가 역산, 배민 상생요금제 수수료, 주휴수당·알바 총 인건비, 주 15시간 미만 알바, 무이자 할부 vs 일시불 할인 — 현실 숫자로 계산하는 무료 계산기 5종.">
 <meta property="og:url" content="https://mtrend-ai.github.io/biz-calculators/">
 <meta property="og:image" content="https://mtrend-ai.github.io/biz-calculators/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="사장님 계산기 — 배달앱 실정산, 주휴수당 총 인건비, 무이자 할부 vs 일시불 계산기">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="사장님 계산기 — 통장에 남는 돈을 먼저 계산합니다">
-<meta name="twitter:description" content="배달앱 실정산·주휴수당 총 인건비·무이자 할부 vs 일시불 — 무료 계산기 3종.">
+<meta name="twitter:description" content="배달앱 실정산·배민 상생요금제·주휴수당 총 인건비·주 15시간 미만 알바·무이자 할부 vs 일시불 — 무료 계산기 5종.">
 <meta name="twitter:image" content="https://mtrend-ai.github.io/biz-calculators/assets/img/og-image.png">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -38,7 +38,7 @@
     },
     {
       "@type": "ItemList",
-      "name": "사장님 계산기 — 계산기 3종",
+      "name": "사장님 계산기 — 계산기 5종",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -49,12 +49,24 @@
         {
           "@type": "ListItem",
           "position": 2,
+          "name": "2026 배민 상생요금제 수수료·정산 계산기",
+          "url": "baemin-fee.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
           "name": "주휴수당·알바 총 인건비 계산기",
           "url": "labor.html"
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
+          "name": "주 15시간 미만 알바 주휴수당·4대보험 계산기",
+          "url": "parttime-under15.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
           "name": "무이자 할부 vs 일시불 할인 계산기",
           "url": "installment.html"
         }
@@ -75,7 +87,9 @@
     </a>
     <nav class="tabs" aria-label="계산기 메뉴">
       <a class="tab" href="delivery.html">배달앱 정산</a>
+      <a class="tab" href="baemin-fee.html">배민 수수료</a>
       <a class="tab" href="labor.html">주휴·인건비</a>
+      <a class="tab" href="parttime-under15.html">15시간 미만</a>
       <a class="tab" href="installment.html">할부 vs 할인</a>
     </nav>
   </div>
@@ -84,7 +98,7 @@
 <main id="main">
   <div class="container">
     <section class="home-hero" aria-labelledby="homeTitle">
-      <p class="eyebrow">자영업 · 생활 금융 계산기 3종</p>
+      <p class="eyebrow">자영업 · 생활 금융 계산기 5종</p>
       <h1 id="homeTitle">통장에 <span class="mark">실제로 남는 돈</span>부터<br>계산합니다</h1>
       <p class="lead">매출이 아니라 통장에 들어오는 돈, 시급이 아니라 사장님이 실제로 부담하는 인건비, ‘무이자’라는 말이 아니라 진짜 이득. 수수료·세금·할인까지 넣은 현실 숫자로 계산하는 무료 계산기 모음입니다.</p>
       <div class="hero-chips">
@@ -148,6 +162,45 @@
           </span>
         </a>
       </div>
+
+      <p class="preset-label" style="display:block;margin-top:24px">세부 주제 전용 계산기</p>
+      <div class="tool-grid grid-2">
+        <a class="tool-card card-baemin" href="baemin-fee.html">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+          </span>
+          <span class="kicker">배민배달 전용</span>
+          <h2>2026 배민 상생요금제 수수료·정산 계산기</h2>
+          <p>상생요금제 구간(상위 35% 7.8% · 35~80% 6.8% · 하위 20% 2.0%)을 고르면 주문 금액별 중개이용료·결제정산수수료·배달비·부가세와 통장 입금액, 구간별 월 수수료 차이를 비교합니다.</p>
+          <ul class="feats">
+            <li>상위 35% 7.8% · 35~80% 6.8% · 하위 20% 2.0% 원클릭 선택</li>
+            <li>주문 금액별 통장 입금액 표</li>
+            <li>구간별 월 수수료 차이 비교</li>
+            <li>결제정산수수료 1.4% 우대 반영</li>
+          </ul>
+          <span class="cta">배민 수수료 계산하기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="tool-card card-under15" href="parttime-under15.html">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <span class="kicker">초단시간 알바 전용</span>
+          <h2>주 15시간 미만 알바 주휴수당·4대보험 계산기</h2>
+          <p>주 14시간 vs 15시간(주휴수당 발생 경계선)의 월 인건비 차이와, 3개월 이상 초단시간 근로자의 고용보험·산재보험 적용을 한눈에 계산합니다.</p>
+          <ul class="feats">
+            <li>14시간 vs 15시간 나란히 비교</li>
+            <li>3개월 이상 고용보험·산재보험 반영</li>
+            <li>국민연금·건강보험 제외 여부 표시</li>
+            <li>월·연간 인건비 차이 한눈에</li>
+          </ul>
+          <span class="cta">15시간 미만 계산하기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </div>
     </section>
 
     <section class="content-section" aria-labelledby="diffTitle">
@@ -206,7 +259,9 @@
       <a class="foot-brand" href="index.html"><img src="assets/img/favicon.svg" alt="" width="26" height="26">사장님 계산기</a>
       <nav class="foot-links" aria-label="계산기">
         <a href="delivery.html">배달앱 실정산</a>
+        <a href="baemin-fee.html">배민 상생요금제</a>
         <a href="labor.html">주휴·인건비</a>
+        <a href="parttime-under15.html">주 15시간 미만</a>
         <a href="installment.html">할부 vs 할인</a>
       </nav>
     </div>

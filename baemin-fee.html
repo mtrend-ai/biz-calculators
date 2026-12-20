@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 배민 상생요금제 수수료·정산 계산기 | 사장님 계산기</title>
+<meta name="description" content="배민배달 2026 상생요금제 구간(상위 35% 7.8% · 35~80% 6.8% · 하위 20% 2.0%)을 선택하면 주문 금액별 중개이용료·결제정산수수료·배달비·부가세와 통장 입금액, 구간별 월 수수료 차이를 바로 계산합니다.">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://mtrend-ai.github.io/biz-calculators/baemin-fee.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사장님 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 배민 상생요금제 수수료·정산 계산기 — 7.8%·6.8%·2.0% 구간별 비교">
+<meta property="og:description" content="배민 상생요금제 구간을 고르면 주문 금액별 중개이용료·결제수수료·배달비·부가세·통장 입금액과 구간별 월 수수료 차이를 바로 계산합니다.">
+<meta property="og:url" content="https://mtrend-ai.github.io/biz-calculators/baemin-fee.html">
+<meta property="og:image" content="https://mtrend-ai.github.io/biz-calculators/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="사장님 계산기 — 2026 배민 상생요금제 수수료·정산 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 배민 상생요금제 수수료·정산 계산기 — 7.8%·6.8%·2.0% 구간별 비교">
+<meta name="twitter:description" content="구간별 중개이용료·결제수수료·배달비·부가세·통장 입금액과 월 수수료 차이를 바로 계산합니다.">
+<meta name="twitter:image" content="https://mtrend-ai.github.io/biz-calculators/assets/img/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2026 배민 상생요금제 수수료·정산 계산기",
+      "description": "배민배달 상생요금제 구간(상위 35% 7.8%, 35~80% 6.8%, 하위 20% 2.0%)별 중개이용료·결제정산수수료·배달비·부가세와 주문 금액별 통장 입금액, 구간별 월 수수료 차이를 계산하는 무료 웹 계산기.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "browserRequirements": "HTML5, JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "배민 상생요금제 구간(7.8%·6.8%·2.0%)별 수수료·정산 계산",
+        "주문 금액별 중개이용료·결제수수료·배달비·부가세·통장 입금액 표",
+        "구간별 월 수수료 차이 비교",
+        "결제정산수수료 1.4% 카드 우대 반영",
+        "통장 입금액 구성 도넛 차트"
+      ],
+      "publisher": { "@type": "Organization", "name": "사장님 계산기" },
+      "dateModified": "2026-12-20"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2026년 배민 상생요금제 구간별 중개이용료율은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "배민배달 상생요금제는 매출 규모에 따라 상위 35% 이내(신규 이용 파트너 포함) 7.8%, 35% 초과~80% 이하 6.8%, 하위 20%(80% 초과~100%) 2.0%의 중개이용료가 적용됩니다(부가세 별도). 사장님 부담 배달비는 구간·지역에 따라 1,900~3,400원입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "배민 상생요금제 구간은 어떻게 정해지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "직전 3개월 동안 배민배달을 통해 고객이 주문한 전체 음식값(파트너 부담 고객 할인 제외)을 배민배달 라이브일수로 나눈 일평균 금액의 순위로 정합니다. 3개월 단위로 다시 산정해 약 1개월 뒤부터 3개월간 적용되며, 신규 입점·사업자 변경 가게는 7.8% 구간으로 시작합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "7.8% 구간과 6.8% 구간은 월 수수료가 얼마나 차이 나나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "주문 금액 25,000원·월 300건 기준으로 중개이용료 차이 250원과 배달비 예시 차이 300원을 더하면 건당 550원, 부가세 포함 월 약 18만 원 차이입니다. 주문 금액과 건수, 실제 배달비에 따라 달라지므로 계산기에 숫자를 넣어 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "배민 수수료에는 부가세와 결제수수료가 따로 붙나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "중개이용료·결제정산수수료·배달비는 부가세 별도 금액으로, 플랫폼이 각각에 부가세 10%를 더해 통장 입금 전에 차감합니다. 결제정산수수료는 보통 3.0%이며 연매출 3억 원 이하 카드 우대 적용 시 1.4%입니다. 실제 요율은 사장님 앱에서 확인하세요." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "사장님 계산기", "item": "index.html" },
+        { "@type": "ListItem", "position": 2, "name": "배달앱 실정산·판매가 역산 계산기", "item": "delivery.html" },
+        { "@type": "ListItem", "position": 3, "name": "배민 상생요금제 수수료·정산 계산기", "item": "baemin-fee.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-delivery has-mobile-bar">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html" aria-label="사장님 계산기 홈">
+      <img class="logo" src="assets/img/favicon.svg" alt="" width="32" height="32">
+      <span class="brand-text">사장님 계산기<small>통장에 남는 돈을 계산합니다</small></span>
+    </a>
+    <nav class="tabs" aria-label="계산기 메뉴">
+      <a class="tab" href="delivery.html">배달앱 정산</a>
+      <a class="tab is-active" href="baemin-fee.html" aria-current="page">배민 수수료</a>
+      <a class="tab" href="labor.html">주휴·인건비</a>
+      <a class="tab" href="parttime-under15.html">15시간 미만</a>
+      <a class="tab" href="installment.html">할부 vs 할인</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <p class="eyebrow">배민배달 상생요금제 전용 계산기</p>
+      <h1>2026 배민 상생요금제 수수료·정산 계산기</h1>
+      <p class="lead">우리 가게가 받는 배민배달 <strong>상생요금제 구간(7.8% · 6.8% · 2.0%)</strong>을 고르면, 주문 금액별 <strong>중개이용료·결제정산수수료·배달비·부가세</strong>와 <strong>통장에 입금되는 정산금</strong>, 그리고 <strong>구간별 월 수수료 차이</strong>까지 한 번에 계산합니다.</p>
+      <p class="updated"><span>기준일 2026-12-20</span><span class="dot-sep"></span><span>배민배달(구 배민1플러스)</span><span class="dot-sep"></span><span>중개이용료 2.0~7.8% · 부가세 별도</span><span class="dot-sep"></span><span>무료 · 회원가입 없음</span></p>
+
+      <div class="preset">
+        <span class="preset-label">우리 가게 상생요금제 구간 선택</span>
+        <div class="chip-row" role="group" aria-label="배민 상생요금제 구간 선택">
+          <button type="button" class="chip is-active" data-tier="top35" aria-pressed="true">상위 35% 이내 · 7.8%</button>
+          <button type="button" class="chip" data-tier="mid80" aria-pressed="false">35~80% · 6.8%</button>
+          <button type="button" class="chip" data-tier="low20" aria-pressed="false">하위 20% · 2.0%</button>
+        </div>
+        <p class="preset-note">구간을 누르면 중개이용료율과 사장님 부담 배달비 예시값(3,100 / 2,800 / 2,600원)이 자동으로 채워집니다. 공식 배달비는 구간·지역별 <b>1,900~3,400원</b>(상위 35% 2,400~3,400 / 35~50% 2,100~3,100 / 50~80% 1,900~2,900 / 하위 20% 1,900~2,900)이니 <b>사장님 앱의 실제 금액으로 바꿔 계산하세요.</b> 신규 입점·구간 미분류·사업자 변경 가게는 7.8% 구간으로 시작합니다.</p>
+      </div>
+    </div>
+
+    <div class="calc-layout">
+      <!-- ============ 입력 ============ -->
+      <section class="panel panel-inputs" aria-labelledby="inputTitle">
+        <h2 class="panel-title" id="inputTitle">조건 입력 <span class="step">주문 1건 기준</span></h2>
+
+        <div class="form-section">
+          <h3><span class="num">1</span>주문 금액과 할인</h3>
+          <div class="field">
+            <label for="price">주문 금액 (고객이 보는 메뉴 가격)</label>
+            <div class="input-wrap">
+              <input id="price" data-num="int" type="text" value="25,000" data-default="25,000" placeholder="0">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">배달팁(고객 부담)을 뺀 <b>메뉴 판매가</b>입니다. 부가세 포함 금액으로 입력하세요.</p>
+          </div>
+          <div class="field">
+            <label for="discount">상점부담 할인·쿠폰 (1건당)</label>
+            <div class="input-wrap">
+              <input id="discount" data-num="int" type="text" value="0" data-default="0" placeholder="0">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">내가 부담하는 즉시할인·쿠폰·배달팁 할인 등. 없으면 0으로 두세요. 배민은 <b>할인을 뺀 금액</b>이 중개이용료 산정 기준입니다.</p>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3><span class="num">2</span>상생요금제 수수료</h3>
+          <div class="field">
+            <label for="brokerRate">중개이용료율</label>
+            <div class="input-wrap">
+              <input id="brokerRate" data-num="decimal" type="text" value="7.8" data-default="7.8" placeholder="0">
+              <span class="unit">%</span>
+            </div>
+            <p class="hint">부가세 별도. 7.8% / 6.8% / 2.0% 중 우리 가게 구간을 위 칩에서 고르거나 직접 입력하세요.</p>
+          </div>
+          <div class="field">
+            <label for="payRate">결제정산수수료율</label>
+            <div class="input-wrap">
+              <input id="payRate" data-num="decimal" type="text" value="3" data-default="3" placeholder="0">
+              <span class="unit">%</span>
+            </div>
+            <p class="hint">부가세 별도. 연매출 3억 원 이하 카드 우대 적용 시 <b>1.4%</b> — <button type="button" class="link-btn" id="btnPay14">1.4% 우대 적용</button></p>
+          </div>
+          <div class="field">
+            <label for="deliveryFee">사장님 부담 배달비 (1건당)</label>
+            <div class="input-wrap">
+              <input id="deliveryFee" data-num="int" type="text" value="3,100" data-default="3,100" placeholder="0">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">부가세 별도 금액. 구간별 예시는 3,100 / 2,800 / 2,600원이며, 실제 금액은 지역·구간별 1,900~3,400원입니다.</p>
+          </div>
+          <p class="hint">수수료·배달비에는 모두 <b>부가세 10%</b>가 더해져 통장 입금 전에 차감됩니다.</p>
+        </div>
+
+        <div class="form-section">
+          <h3><span class="num">3</span>월 환산</h3>
+          <div class="field">
+            <label for="monthlyOrders">월 주문 건수</label>
+            <div class="input-wrap">
+              <input id="monthlyOrders" data-num="int" type="text" value="300" data-default="300" placeholder="0">
+              <span class="unit">건</span>
+            </div>
+            <p class="hint">구간별 월 차감 합계와 월 수수료 차이를 계산합니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 결과 ============ -->
+      <section class="panel-results" id="resultTop" aria-label="계산 결과">
+        <div class="result-hero" id="heroCard">
+          <div class="hero-top">
+            <span class="hero-label">통장에 실제로 입금되는 금액 (1건)</span>
+            <span class="badge" id="resDepositRate">정산율 0%</span>
+          </div>
+          <div class="big" id="resDeposit">0<span class="unit">원</span></div>
+          <p class="hero-sub" id="resDepositSub">—</p>
+        </div>
+
+        <div class="callout is-warn" id="feeNotice" hidden></div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-label">중개이용료 (부가세 별도)</div>
+            <div class="k-val" id="kpiBroker">0원</div>
+            <div class="k-sub" id="kpiBrokerSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">결제정산수수료 (부가세 별도)</div>
+            <div class="k-val" id="kpiPay">0원</div>
+            <div class="k-sub" id="kpiPaySub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">배달비 (사장님 부담)</div>
+            <div class="k-val" id="kpiDelivery">0원</div>
+            <div class="k-sub" id="kpiDeliverySub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">7.8% 구간 대비 월 차감 차이</div>
+            <div class="k-val" id="kpiMonthDiff">0원</div>
+            <div class="k-sub" id="kpiMonthDiffSub">—</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h2>주문 금액, 어디로 가나요? <span class="sub">주문 금액 100% 기준 구성</span></h2>
+          <div class="donut-row">
+            <svg class="donut" id="donut" viewBox="0 0 200 200" role="img" aria-label="주문 금액 구성 차트"></svg>
+            <div class="legend" id="legend"></div>
+          </div>
+          <p class="legend-note" id="legendNote"></p>
+        </div>
+
+        <div class="res-card">
+          <h2>주문 금액별 수수료·통장 입금액 <span class="sub">현재 구간 · 단위: 원</span></h2>
+          <div class="table-wrap">
+            <table class="sched">
+              <thead>
+                <tr>
+                  <th>주문 금액</th>
+                  <th>중개이용료</th>
+                  <th>결제수수료</th>
+                  <th>배달비</th>
+                  <th>부가세 10%</th>
+                  <th>통장 입금액</th>
+                  <th>정산율</th>
+                </tr>
+              </thead>
+              <tbody id="priceTableBody"></tbody>
+            </table>
+          </div>
+          <p class="legend-note" id="priceTableNote"></p>
+        </div>
+
+        <div class="res-card">
+          <h2>구간별 월 수수료 차이 <span class="sub">같은 주문 금액·건수로 비교</span></h2>
+          <div class="table-wrap">
+            <table class="sched">
+              <thead>
+                <tr>
+                  <th>상생요금제 구간</th>
+                  <th>중개이용료율</th>
+                  <th>건당 중개이용료</th>
+                  <th>건당 배달비</th>
+                  <th>건당 차감 합계<br>(부가세 포함)</th>
+                  <th>월 차감 합계</th>
+                  <th>7.8% 대비<br>월 차이</th>
+                </tr>
+              </thead>
+              <tbody id="tierTableBody"></tbody>
+            </table>
+          </div>
+          <p class="legend-note" id="tierTableNote"></p>
+        </div>
+
+        <div class="res-card">
+          <h2>상세 계산 흐름 <span class="sub">1건 + 월 환산 · 원 단위 반올림</span></h2>
+          <div class="table-wrap">
+            <table class="kv">
+              <tbody id="flowBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn is-primary" id="btnCopy">결과 복사</button>
+          <button type="button" class="btn" id="btnPrint">인쇄 / PDF</button>
+          <button type="button" class="btn" id="btnReset">입력 초기화</button>
+        </div>
+        <p class="fineprint">모든 계산은 이 브라우저 안에서만 처리됩니다. 입력값은 이 기기에만 저장되며 서버로 전송되지 않습니다. 일반과세자는 수수료 부가세를 매입세액으로 공제받을 수 있으니, 부가세 신고 자료와 함께 확인하세요.</p>
+      </section>
+    </div>
+
+    <!-- [제휴 자리] 이 체크리스트 카드 하단(.checklist-card)에 배달 매장용품·POS·사업자 카드 등 제휴 링크를 자연스럽게 붙일 수 있습니다. -->
+    <section class="content-section" aria-labelledby="checkTitle">
+      <div class="checklist-card">
+        <div class="cl-head">
+          <h2 id="checkTitle">상생요금제 구간, 이 6가지는 꼭 확인하세요</h2>
+          <span class="cl-tag">배민 사장님 체크리스트</span>
+        </div>
+        <p class="cl-desc">같은 가게라도 구간이 바뀌면 중개이용료와 배달비가 함께 달라집니다. 정산명세서와 배민셀프서비스에서 아래 여섯 가지를 확인해 보세요.</p>
+        <ul class="checklist">
+          <li><b>내 구간 확인 위치</b> — 배민셀프서비스 &gt; <b>배민배달 매출 규모 분류</b>에서 지금 적용 중인 구간을 확인할 수 있습니다.</li>
+          <li><b>구간 산정 방법</b> — 직전 3개월간 배민배달 주문 음식값(파트너 부담 고객 할인 제외) ÷ 배민배달 라이브일수 = <b>일평균 매출</b>의 순위로 정해집니다.</li>
+          <li><b>3개월 단위 변경</b> — 3개월 동안의 매출로 구간을 정하고, 산정 종료 후 약 1개월 뒤부터 3개월간 적용됩니다. 구간이 내려갔는데 요율이 그대로면 적용 시점을 확인하세요.</li>
+          <li><b>신규 입점·사업자 변경은 7.8%</b> — 구간 분류가 없거나 매출 산정 기간 중 신규·재가입·사업자 변경을 하면 7.8% 구간(신규 이용 파트너)으로 시작합니다.</li>
+          <li><b>결제정산수수료 1.4% 우대</b> — 중개이용료와 별도로 결제정산수수료가 붙습니다(보통 3.0%, 연매출 3억 원 이하 카드 우대 1.4%). 3.0%로 잘못 빠지고 있지 않은지 확인하세요.</li>
+          <li><b>수수료·배달비 부가세 10%</b> — 통장 입금 때는 부가세가 더해져 빠지지만, 일반과세자는 부가세 신고 때 매입세액으로 돌려받습니다. 신고 자료에서 빠뜨리지 마세요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="tipsTitle">
+      <h2 id="tipsTitle">숫자를 볼 때 헷갈리기 쉬운 것</h2>
+      <p class="sec-desc">상생요금제 구간과 수수료 구조에서 가장 자주 오해하는 부분만 골랐습니다.</p>
+      <div class="tips-grid">
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">1</span>
+          <div>
+            <h3>구간이 한 칸 내려가면 월 얼마가 줄까</h3>
+            <p>주문 25,000원·월 300건 기준으로 <b>7.8% → 6.8%</b>면 중개이용료 250원 + 배달비 예시 300원 = 건당 550원, 부가세 포함 <b>월 약 18만 원</b>이 줄어듭니다. <b>하위 20%(2.0%)</b>라면 건당 2,145원, <b>월 약 64만 원</b> 차이입니다. 계산기에서 우리 가게 주문 금액으로 확인하세요.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">2</span>
+          <div>
+            <h3>중개이용료 기준은 ‘할인 후 금액’</h3>
+            <p>배민은 상점부담 할인·쿠폰을 뺀 <b>고객 실결제 금액</b>에 중개이용료를 매깁니다. 할인 3,000원을 걸면 수수료 기준 금액도 3,000원 줄어듭니다. 반면 쿠팡이츠는 할인 전 판매가가 기준이라 계산 방식이 다릅니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">3</span>
+          <div>
+            <h3>구간은 ‘하루 평균 매출’ 순위</h3>
+            <p>총매출이 아니라 <b>배민배달 라이브일수로 나눈 일평균</b>이라, 영업일수가 적은 가게는 총매출이 적어도 구간이 높을 수 있습니다. 휴무·영업중지가 잦으면 라이브일수가 줄어 순위가 흔들릴 수 있어요.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">4</span>
+          <div>
+            <h3>배달비도 구간·지역으로 달라요</h3>
+            <p>상위 35% 구간은 2,400~3,400원, 하위 구간은 1,900~2,900원 수준입니다. 같은 구간이라도 지역 배달환경에 따라 금액이 다르니, <b>사장님 앱의 실제 배달비</b>를 입력해야 통장 입금액이 맞습니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">5</span>
+          <div>
+            <h3>부가세 10%는 ‘별도’입니다</h3>
+            <p>중개이용료 7.8%는 부가세 별도라 실제로는 8.58%가 통장에서 빠집니다. 일반과세자는 부가세 신고 때 매입세액으로 돌려받지만, 간이과세자는 공제가 없어 실제 비용이 됩니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">6</span>
+          <div>
+            <h3>상생요금제는 2028년 2월까지</h3>
+            <p>현재 상생요금제는 2025년 2월 26일부터 3년간(2028년 2월 25일까지) 운영 예정이며, 최근에는 구간을 단순화하는 개편 논의도 이어지고 있습니다. 실제 적용 요율은 <b>사장님 앱</b>에서 분기마다 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">자주 묻는 질문</h2>
+      <p class="sec-desc">상생요금제 구간과 계산 기준을 투명하게 안내합니다.</p>
+      <div class="faq">
+        <details>
+          <summary>2026년 배민 상생요금제 구간별 중개이용료율은 얼마인가요?</summary>
+          <div class="a">배민배달 상생요금제는 매출 규모에 따라 <b>상위 35% 이내(신규 이용 파트너 포함) 7.8%</b>, <b>35% 초과~80% 이하 6.8%</b>, <b>하위 20%(80% 초과~100%) 2.0%</b>의 중개이용료가 적용됩니다(부가세 별도). 공식 표는 6.8% 구간을 35~50%와 50~80%로 나누어 배달비 범위(2,100~3,100원 / 1,900~2,900원)를 따로 두고 있습니다. 사장님 부담 배달비는 구간·지역에 따라 <b>1,900~3,400원</b>입니다.</div>
+        </details>
+        <details>
+          <summary>배민 상생요금제 구간은 어떻게 정해지나요?</summary>
+          <div class="a">직전 3개월 동안 배민배달을 통해 고객이 주문한 전체 음식값에서 파트너 부담 고객 할인을 뺀 금액을 <b>배민배달 라이브일수</b>로 나눈 일평균 금액의 순위로 정합니다. 3개월 단위로 다시 산정해 약 1개월 뒤부터 3개월간 적용되고, 신규 입점·재가입·사업자 변경 가게는 7.8% 구간(신규 이용 파트너)으로 시작합니다. 내 구간은 배민셀프서비스의 <b>배민배달 매출 규모 분류</b>에서 확인하세요.</div>
+        </details>
+        <details>
+          <summary>7.8% 구간과 6.8% 구간은 월 수수료가 얼마나 차이 나나요?</summary>
+          <div class="a">주문 금액 25,000원·월 300건 기준으로 중개이용료 차이 250원과 배달비 예시 차이 300원을 더하면 건당 550원, 부가세 포함 <b>월 약 18만 원</b> 차이입니다. 하위 20%(2.0%) 구간이라면 건당 약 2,145원, <b>월 약 64만 원</b> 차이입니다. 주문 금액·건수·실제 배달비에 따라 달라지니 위 계산기의 <b>구간별 월 수수료 차이</b> 표에서 우리 가게 숫자로 확인하세요.</div>
+        </details>
+        <details>
+          <summary>배민 수수료에는 부가세와 결제수수료가 따로 붙나요?</summary>
+          <div class="a">중개이용료·결제정산수수료·배달비는 모두 <b>부가세 별도</b> 금액으로, 플랫폼이 각각에 부가세 10%를 더해 통장 입금 전에 차감합니다. 결제정산수수료는 보통 3.0%이고 연매출 3억 원 이하 카드 우대 적용 시 1.4%입니다. 일반과세자는 수수료 부가세를 매입세액으로 공제받을 수 있습니다.</div>
+        </details>
+        <details>
+          <summary>신규로 입점했거나 사업자 변경을 했는데 요율이 7.8%예요.</summary>
+          <div class="a">매출 규모 분류가 되지 않은 가게, 매출 산정 기간 종료일로부터 직전 1개월 이내 또는 종료일 이후 신규·재가입·사업자 변경을 한 가게는 <b>‘상위 35% 이내, 신규 이용 파트너’ 구간(7.8%)</b>이 기본 적용됩니다. 이후 매출 기록이 3개월 쌓이면 다음 산정에서 구간이 다시 정해집니다.</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="relatedTitle">
+      <h2 id="relatedTitle">함께 보면 좋은 계산기</h2>
+      <p class="sec-desc">배달 정산과 인건비를 함께 계산해 통장에 남는 돈을 확인해 보세요.</p>
+      <div class="related-grid">
+        <a class="related-link" href="delivery.html">
+          <b>배달앱 실정산·판매가 역산 계산기</b>
+          <span>배민배달·가게배달·픽업·쿠팡이츠의 수수료·배달비·할인·부가세·원가까지 넣어 통장 입금액과 적정 판매가를 계산합니다.</span>
+        </a>
+        <a class="related-link" href="labor.html">
+          <b>주휴수당·알바 총 인건비 계산기</b>
+          <span>시급과 주 근무시간으로 주휴수당, 알바 실수령액, 사업주 4대보험·퇴직금 충당까지 포함한 총 인건비를 계산합니다.</span>
+        </a>
+        <a class="related-link" href="parttime-under15.html">
+          <b>주 15시간 미만 알바 주휴수당·4대보험 계산기</b>
+          <span>주 14시간 vs 15시간 경계 비교와 3개월 이상 초단시간 근로자의 고용·산재보험 적용을 계산합니다.</span>
+        </a>
+        <a class="related-link" href="installment.html">
+          <b>무이자 할부 vs 일시불 할인 계산기</b>
+          <span>무이자 할부의 기회비용과 일시불 할인을 원 단위까지 비교합니다.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="sources">
+        <h3>적용 기준과 출처 (기준일 2026-12-20)</h3>
+        <ul>
+          <li>배민배달 상생요금제(중개이용료 2.0~7.8%, 사장님 부담 배달비 1,900~3,400원, 3개월 단위 구간 산정, 2028년 2월 25일까지 운영) — <a href="https://ceo.baemin.com/guide/12699" target="_blank" rel="noopener nofollow">배민 사장님 사이트 「배민배달의 이해」</a></li>
+          <li>배민배달·가게배달·픽업 요금 및 결제정산수수료(3.0%·카드 우대 1.40%, 부가세 별도) — <a href="https://ceo.baemin.com/affiliates/14477" target="_blank" rel="noopener nofollow">ceo.baemin.com 요금 안내</a></li>
+          <li>요금·정책은 수시로 바뀔 수 있습니다. 이 계산기의 결과는 참고용 추정치이며, 실제 정산은 사장님 앱의 계약·정산명세서가 우선합니다.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-top">
+      <a class="foot-brand" href="index.html"><img src="assets/img/favicon.svg" alt="" width="26" height="26">사장님 계산기</a>
+      <nav class="foot-links" aria-label="다른 계산기">
+        <a href="delivery.html">배달앱 실정산</a>
+        <a href="baemin-fee.html">배민 상생요금제</a>
+        <a href="labor.html">주휴·인건비</a>
+        <a href="parttime-under15.html">주 15시간 미만</a>
+        <a href="installment.html">할부 vs 할인</a>
+      </nav>
+    </div>
+    <p><b>안내</b> — 계산 결과는 입력값과 공개된 요금·법령을 바탕으로 한 참고용 추정치입니다. 실제 정산·보험료·세금은 플랫폼 계약, 공단 고지, 세무 처리에 따라 달라질 수 있으니 중요한 결정 전에는 공식 자료나 전문가와 함께 확인하세요.</p>
+    <p><b>개인정보</b> — 모든 계산은 브라우저에서만 처리됩니다. 입력값은 서버로 전송되지 않으며, 편의를 위해 이 기기의 브라우저에만 저장됩니다(‘입력 초기화’로 삭제 가능).</p>
+    <p>기준일 2026-12-20 · 무료 · 회원가입 없음</p>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="region" aria-label="계산 요약">
+  <div class="m-text">
+    <span class="m-main" id="mbMain">—</span>
+    <span class="m-sub" id="mbSub">—</span>
+  </div>
+  <a href="#resultTop">결과 보기</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/baemin-fee.js"></script>
+</body>
+</html>

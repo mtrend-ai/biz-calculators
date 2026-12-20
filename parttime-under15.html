@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주 15시간 미만 알바 주휴수당·4대보험 계산기 | 사장님 계산기</title>
+<meta name="description" content="주 15시간 미만(초단시간) 알바의 주휴수당 미발생 기준과 주 14시간 vs 15시간 월 인건비 차이, 3개월 이상 계속 근로 시 고용보험·산재보험 적용, 국민연금·건강보험 제외 여부를 바로 계산합니다.">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://mtrend-ai.github.io/biz-calculators/parttime-under15.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사장님 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="주 15시간 미만 알바 주휴수당·4대보험 계산기 — 14시간 vs 15시간 인건비 비교">
+<meta property="og:description" content="주 14시간 vs 15시간 주휴수당 경계 비교, 3개월 이상 초단시간 근로자의 고용보험·산재보험 적용, 월 인건비 차이를 한눈에 계산합니다.">
+<meta property="og:url" content="https://mtrend-ai.github.io/biz-calculators/parttime-under15.html">
+<meta property="og:image" content="https://mtrend-ai.github.io/biz-calculators/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="사장님 계산기 — 주 15시간 미만 알바 주휴수당·4대보험 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="주 15시간 미만 알바 주휴수당·4대보험 계산기 — 14시간 vs 15시간 인건비 비교">
+<meta name="twitter:description" content="주 14시간 vs 15시간 주휴수당 경계 비교와 초단시간 근로자 고용·산재보험 적용을 계산합니다.">
+<meta name="twitter:image" content="https://mtrend-ai.github.io/biz-calculators/assets/img/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "주 15시간 미만 알바 주휴수당·4대보험 계산기",
+      "description": "주 15시간 미만(초단시간) 알바의 주휴수당·연차·퇴직금 미적용 기준과 주 14시간 vs 15시간 월 인건비 차이, 3개월 이상 계속 근로 시 고용보험·산재보험 적용, 국민연금·건강보험 제외 여부를 계산하는 무료 웹 계산기.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "browserRequirements": "HTML5, JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "주 14시간 vs 주 15시간(주휴수당 발생 경계선) 월 인건비 비교",
+        "초단시간 근로자 고용보험(3개월 이상)·산재보험 적용 반영",
+        "국민연금·건강보험 적용 제외 반영",
+        "2026년 최저시급 10,320원·4대보험 요율 반영",
+        "사장님 총 인건비와 알바 실수령액 동시 계산"
+      ],
+      "publisher": { "@type": "Organization", "name": "사장님 계산기" },
+      "dateModified": "2026-12-20"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "주 15시간 미만 알바도 주휴수당을 줘야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "4주를 평균한 1주 소정근로시간이 15시간 미만인 초단시간 근로자는 주휴수당·연차유급휴가·퇴직금 적용 대상이 아닙니다(근로기준법 제18조 제3항, 근로자퇴직급여 보장법 제4조). 다만 계약서상 15시간 미만이어도 실제로 매주 15시간 이상 일하게 하면 실제 근로 기준으로 판단될 수 있으므로 계약서와 근무 형태를 일치시켜야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "주 15시간 미만 알바는 4대보험을 하나도 안 내도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 산재보험은 근로시간과 관계없이 의무 적용됩니다. 고용보험은 원칙적으로 제외되지만 3개월 이상 계속 근로하면 적용 대상이 됩니다. 국민연금과 건강보험은 월 소정근로시간 60시간 미만이면 원칙적으로 직장가입 대상에서 제외됩니다(국민연금은 월 소득 220만원 이상 등 예외)." }
+        },
+        {
+          "@type": "Question",
+          "name": "주 14시간과 주 15시간, 사장님 부담은 얼마나 차이 나나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 최저시급 10,320원·3개월 이상 근무·5인 미만 기준으로 주 14시간 640,356원, 주 15시간 962,468원으로 월 약 322,112원 차이입니다. 주 15시간이 되면 주휴수당(주 3시간분)이 발생하고 국민연금·건강보험·퇴직금 충당이 함께 붙기 때문입니다. 시급과 근무시간에 따라 달라지므로 계산기에서 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "초단시간 알바가 3개월 이상 계속 일하면 고용보험은 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "고용보험법 시행령 제3조에 따라 주 15시간 미만·월 60시간 미만이어도 3개월 이상 계속 근로하면 고용보험 적용 대상이 됩니다. 사업주는 실업급여 0.9%와 고용안정·직업능력개발 0.25%, 근로자는 0.9%를 부담합니다. 취득일과 신고 기한은 근로복지공단(1588-0075)에 확인하세요." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "사장님 계산기", "item": "index.html" },
+        { "@type": "ListItem", "position": 2, "name": "주휴수당·알바 총 인건비 계산기", "item": "labor.html" },
+        { "@type": "ListItem", "position": 3, "name": "주 15시간 미만 알바 주휴수당·4대보험 계산기", "item": "parttime-under15.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-labor has-mobile-bar">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html" aria-label="사장님 계산기 홈">
+      <img class="logo" src="assets/img/favicon.svg" alt="" width="32" height="32">
+      <span class="brand-text">사장님 계산기<small>통장에 남는 돈을 계산합니다</small></span>
+    </a>
+    <nav class="tabs" aria-label="계산기 메뉴">
+      <a class="tab" href="delivery.html">배달앱 정산</a>
+      <a class="tab" href="baemin-fee.html">배민 수수료</a>
+      <a class="tab" href="labor.html">주휴·인건비</a>
+      <a class="tab is-active" href="parttime-under15.html" aria-current="page">15시간 미만</a>
+      <a class="tab" href="installment.html">할부 vs 할인</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <p class="eyebrow">초단시간 알바 전용 계산기</p>
+      <h1>주 15시간 미만 알바 주휴수당·4대보험 계산기</h1>
+      <p class="lead">알바를 <strong>주 14시간</strong>에서 <strong>주 15시간</strong>으로 한 시간 늘리면 주휴수당이 생기고 4대보험·퇴직금 충당까지 함께 달라집니다. <strong>주 14시간 vs 15시간(주휴수당 발생 경계선)</strong>의 월 인건비 차이와, <strong>3개월 이상 초단시간 근로자의 고용보험·산재보험 적용</strong>을 한눈에 비교하세요.</p>
+      <p class="updated"><span>기준일 2026-12-20</span><span class="dot-sep"></span><span>2026년 최저시급 10,320원</span><span class="dot-sep"></span><span>2026년 4대보험 요율</span><span class="dot-sep"></span><span>무료 · 회원가입 없음</span></p>
+
+      <div class="preset">
+        <span class="preset-label">빠른 비교 시간 선택</span>
+        <div class="chip-row" role="group" aria-label="비교할 주 근무시간 선택">
+          <button type="button" class="chip is-active" data-base="14" data-compare="15" aria-pressed="true">14시간 vs 15시간 (경계)</button>
+          <button type="button" class="chip" data-base="12" data-compare="15" aria-pressed="false">12시간 vs 15시간</button>
+          <button type="button" class="chip" data-base="14" data-compare="20" aria-pressed="false">14시간 vs 20시간</button>
+        </div>
+        <p class="preset-note">주휴수당·퇴직금·국민연금·건강보험은 <b>4주 평균 주 소정근로시간 15시간 이상</b>일 때 적용됩니다. 아래 입력칸에서 실제 근로계약서의 주 소정근로시간으로 바꿔 계산하세요.</p>
+      </div>
+    </div>
+
+    <div class="calc-layout">
+      <!-- ============ 입력 ============ -->
+      <section class="panel panel-inputs" aria-labelledby="inputTitle">
+        <h2 class="panel-title" id="inputTitle">근무 조건 입력 <span class="step">알바 1명 · 월 기준</span></h2>
+
+        <div class="form-section">
+          <h3><span class="num">1</span>시급과 비교할 근무시간</h3>
+          <div class="field">
+            <label for="hourlyWage">시급</label>
+            <div class="input-wrap">
+              <input id="hourlyWage" data-num="int" type="text" value="10,320" data-default="10,320" placeholder="0">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">2026년 최저시급은 <b>10,320원</b>입니다. — <button type="button" class="link-btn" id="btnMinWage">최저시급 적용</button></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="baseHours">기준 시간 (예: 14시간)</label>
+              <div class="input-wrap">
+                <input id="baseHours" data-num="decimal" type="text" value="14" data-default="14" placeholder="0">
+                <span class="unit">시간/주</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="compareHours">비교 시간 (예: 15시간)</label>
+              <div class="input-wrap">
+                <input id="compareHours" data-num="decimal" type="text" value="15" data-default="15" placeholder="0">
+                <span class="unit">시간/주</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint">두 시간을 나란히 비교합니다. 기본값 <b>14시간 vs 15시간</b>은 주휴수당이 발생하는 경계선(주 15시간) 바로 아래와 위입니다.</p>
+          <div class="field">
+            <label for="duration">계속 근로 기간</label>
+            <div class="input-wrap">
+              <select id="duration" data-default="over3">
+                <option value="over3" selected>3개월 이상 계속 근로 (초단시간도 고용보험 적용)</option>
+                <option value="under3">3개월 미만 (초단시간은 고용보험 제외)</option>
+              </select>
+            </div>
+            <p class="hint">주 15시간 미만이어도 <b>3개월 이상 계속 근로</b>하면 고용보험이 적용됩니다. 산재보험은 기간·시간과 관계없이 적용됩니다.</p>
+          </div>
+          <div class="field">
+            <label for="size">사업장 규모 (상시근로자 수)</label>
+            <div class="input-wrap">
+              <select id="size" data-default="under5">
+                <option value="under5" selected>5인 미만</option>
+                <option value="over5">5인 이상 (연차유급휴가 적용)</option>
+              </select>
+            </div>
+            <p class="hint">주 15시간 이상이라도 연차유급휴가는 5인 이상 사업장에만 적용됩니다. 주휴수당·퇴직금·4대보험은 5인 미만도 적용됩니다.</p>
+          </div>
+          <div class="field">
+            <label for="dailyHours">1일 근로시간 (연차 계산용)</label>
+            <div class="input-wrap">
+              <input id="dailyHours" data-num="decimal" type="text" value="5" data-default="5" placeholder="0">
+              <span class="unit">시간</span>
+            </div>
+            <p class="hint">5인 이상 사업장에서 주 15시간 이상이 될 때 연차 1일분 충당금(1년 미만 월 1일) 계산에 씁니다.</p>
+          </div>
+        </div>
+
+        <details class="adv">
+          <summary>요율 상세 · 2026년 기준 (고급)</summary>
+          <div class="adv-body">
+            <div class="field-row">
+              <div class="field">
+                <label for="npEmp">국민연금 근로자</label>
+                <div class="input-wrap"><input id="npEmp" data-num="decimal" type="text" value="4.75" data-default="4.75"><span class="unit">%</span></div>
+              </div>
+              <div class="field">
+                <label for="npEmpr">국민연금 사업주</label>
+                <div class="input-wrap"><input id="npEmpr" data-num="decimal" type="text" value="4.75" data-default="4.75"><span class="unit">%</span></div>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="hiEmp">건강보험 근로자</label>
+                <div class="input-wrap"><input id="hiEmp" data-num="decimal" type="text" value="3.595" data-default="3.595"><span class="unit">%</span></div>
+              </div>
+              <div class="field">
+                <label for="hiEmpr">건강보험 사업주</label>
+                <div class="input-wrap"><input id="hiEmpr" data-num="decimal" type="text" value="3.595" data-default="3.595"><span class="unit">%</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="ltcRate">장기요양보험 (건강보험료의 %)</label>
+              <div class="input-wrap"><input id="ltcRate" data-num="decimal" type="text" value="13.14" data-default="13.14"><span class="unit">%</span></div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="uiEmp">고용보험 근로자</label>
+                <div class="input-wrap"><input id="uiEmp" data-num="decimal" type="text" value="0.9" data-default="0.9"><span class="unit">%</span></div>
+              </div>
+              <div class="field">
+                <label for="uiEmpr">고용보험 사업주(실업급여)</label>
+                <div class="input-wrap"><input id="uiEmpr" data-num="decimal" type="text" value="0.9" data-default="0.9"><span class="unit">%</span></div>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="stable">고용안정·직업능력개발 (사업주)</label>
+                <div class="input-wrap"><input id="stable" data-num="decimal" type="text" value="0.25" data-default="0.25"><span class="unit">%</span></div>
+              </div>
+              <div class="field">
+                <label for="injury">산재보험 (사업주)</label>
+                <div class="input-wrap"><input id="injury" data-num="decimal" type="text" value="0.86" data-default="0.86"><span class="unit">%</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="wageClaim">임금채권보장 부담금 (사업주 · 주 15시간 이상)</label>
+              <div class="input-wrap"><input id="wageClaim" data-num="decimal" type="text" value="0.09" data-default="0.09"><span class="unit">%</span></div>
+            </div>
+            <div class="field-row" style="margin-top:12px">
+              <button type="button" class="adv-btn" id="btnRate2026">2026년 요율로 되돌리기</button>
+            </div>
+            <p class="mini-note">2026년: 국민연금 9.5%(각 4.75%) · 건강보험 7.19%(각 3.595%) · 장기요양 건강보험료의 13.14% · 고용보험 실업급여 1.8%(각 0.9%) + 고용안정 0.25%(150인 미만) · 산재 도소매·음식·숙박업 0.8% + 출퇴근재해 0.06% = 0.86% · 임금채권보장 0.09%. 산재보험료율은 실제 업종·개별실적요율에 따라 다릅니다.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- ============ 결과 ============ -->
+      <section class="panel-results" id="resultTop" aria-label="계산 결과">
+        <div class="result-hero" id="heroCard">
+          <div class="hero-top">
+            <span class="hero-label" id="heroLabel">주 14시간 → 주 15시간, 사장님 월 인건비 차이</span>
+            <span class="badge" id="resDiffRate">—</span>
+          </div>
+          <div class="big" id="resDiff">0<span class="unit">원</span></div>
+          <p class="hero-sub" id="resDiffSub">—</p>
+        </div>
+
+        <div id="underNotice"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-label" id="kpiBaseLabel">기준 시간 월 총 인건비</div>
+            <div class="k-val" id="kpiBase">0원</div>
+            <div class="k-sub" id="kpiBaseSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label" id="kpiCompareLabel">비교 시간 월 총 인건비</div>
+            <div class="k-val" id="kpiCompare">0원</div>
+            <div class="k-sub" id="kpiCompareSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">월 인건비 차이</div>
+            <div class="k-val" id="kpiMonthDiff">0원</div>
+            <div class="k-sub" id="kpiMonthDiffSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">연간 차이 (12개월)</div>
+            <div class="k-val" id="kpiYearDiff">0원</div>
+            <div class="k-sub" id="kpiYearDiffSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">주휴수당 차이 (월)</div>
+            <div class="k-val" id="kpiHolidayDiff">0원</div>
+            <div class="k-sub" id="kpiHolidayDiffSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">사업주 4대보험·퇴직금 차이 (월)</div>
+            <div class="k-val" id="kpiExtraDiff">0원</div>
+            <div class="k-sub" id="kpiExtraDiffSub">—</div>
+          </div>
+        </div>
+
+        <div class="res-card">
+          <h2>두 시간, 나란히 비교 <span class="sub">사장님 월 총 인건비 기준</span></h2>
+          <div class="vs-grid">
+            <div class="vs-card" id="vsBase"></div>
+            <div class="vs-card" id="vsCompare"></div>
+          </div>
+          <div class="bars" id="vsBars" style="margin-top:16px"></div>
+        </div>
+
+        <div class="res-card">
+          <h2>항목별 상세 비교 <span class="sub">월 기준 · 평균 4.345주 환산 · 단위: 원</span></h2>
+          <div class="table-wrap">
+            <table class="sched">
+              <thead>
+                <tr>
+                  <th>항목</th>
+                  <th id="thBase">주 14시간</th>
+                  <th id="thCompare">주 15시간</th>
+                </tr>
+              </thead>
+              <tbody id="compareTableBody"></tbody>
+            </table>
+          </div>
+          <p class="legend-note">금액은 10원 미만 절사·원 단위 반올림 때문에 공단 고지액과 수십 원 차이가 날 수 있습니다. 주휴수당은 (주 소정근로시간 ÷ 40) × 8시간 × 시급 × 4.345주, 퇴직금 충당은 세전 월급 ÷ 12로 계산했습니다.</p>
+        </div>
+
+        <div class="res-card">
+          <h2>초단시간(주 15시간 미만) 적용 기준 <span class="sub">보험별로 기준이 다릅니다</span></h2>
+          <div class="table-wrap">
+            <table class="sched">
+              <thead>
+                <tr>
+                  <th>항목</th>
+                  <th>주 15시간 미만 (초단시간)</th>
+                  <th>주 15시간 이상</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>주휴수당</td><td>미발생 (4주 평균 15시간 미만)</td><td>발생 (소정근로일 개근 시)</td></tr>
+                <tr><td>연차유급휴가</td><td>미발생</td><td>5인 이상 사업장 적용</td></tr>
+                <tr><td>퇴직금</td><td>미발생</td><td>1년 이상 근속 시 발생</td></tr>
+                <tr><td>산재보험</td><td>적용 (근로시간 무관)</td><td>적용</td></tr>
+                <tr><td>고용보험</td><td>원칙 제외 · 3개월 이상 계속 근로 시 적용</td><td>적용</td></tr>
+                <tr><td>국민연금</td><td>월 60시간 미만 제외 (월 소득 220만원 이상 등 예외)</td><td>적용</td></tr>
+                <tr><td>건강보험·장기요양</td><td>월 60시간 미만 직장가입 제외</td><td>적용</td></tr>
+                <tr><td>최저임금·근로계약서·임금명세서</td><td>그대로 적용</td><td>그대로 적용</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="legend-note">근거: 근로기준법 제18조 제3항, 근로자퇴직급여 보장법 제4조, 고용보험법 시행령 제3조, 산업재해보상보험법 제6조, 국민연금법 시행령 제2조, 국민건강보험법 시행령 제9조.</p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn is-primary" id="btnCopy">결과 복사</button>
+          <button type="button" class="btn" id="btnPrint">인쇄 / PDF</button>
+          <button type="button" class="btn" id="btnReset">입력 초기화</button>
+        </div>
+        <p class="fineprint">모든 계산은 이 브라우저 안에서만 처리됩니다. 입력값은 이 기기에만 저장되며 서버로 전송되지 않습니다. 이 계산기는 참고용 추정치이며, 가입 여부·취득일은 국민연금공단(1355)·건강보험공단(1577-1000)·근로복지공단(1588-0075)에 확인하세요.</p>
+      </section>
+    </div>
+
+    <!-- [제휴 자리] 이 체크리스트 카드 하단(.checklist-card)에 인건비 관리 서비스·급여 이체 계좌·노무 상담 등 제휴 링크를 자연스럽게 덧붙일 수 있습니다. -->
+    <section class="content-section" aria-labelledby="checkTitle">
+      <div class="checklist-card">
+        <div class="cl-head">
+          <h2 id="checkTitle">주 15시간 미만 알바 쓸 때 꼭 확인할 6가지</h2>
+          <span class="cl-tag">사장님 체크리스트</span>
+        </div>
+        <p class="cl-desc">“주 15시간 미만이면 다 면제된다”는 말은 절반만 맞습니다. 나중에 한꺼번에 청구되기 쉬운 항목부터 챙기세요.</p>
+        <ul class="checklist">
+          <li><b>소정근로시간 기준</b> — 실제 일한 시간이 아니라 <b>근로계약서에 정한 4주 평균 주 소정근로시간</b>이 기준입니다(근로기준법 제18조 제3항). 계약서엔 14시간인데 매주 더 일하게 하면 실근로 기준으로 판단될 수 있습니다.</li>
+          <li><b>근로계약서·임금명세서</b> — 주 15시간 미만도 서면 근로계약서(근로일·근로시간 명시) 교부, 최저임금 10,320원 이상, 항목별 임금명세서 교부 의무는 그대로입니다.</li>
+          <li><b>산재보험은 무조건</b> — 산재보험은 근로시간과 관계없이 모든 근로자에게 적용됩니다(산재보험법 제6조). 사업주가 전액 부담합니다.</li>
+          <li><b>고용보험은 3개월 이상이면 적용</b> — 주 15시간 미만이어도 3개월 이상 계속 근로하면 고용보험 대상입니다(고용보험법 시행령 제3조). 입사일과 3개월 되는 날을 급여대장 옆에 적어 두세요.</li>
+          <li><b>국민연금·건강보험은 월 60시간 미만 제외</b> — 원칙적으로 직장가입에서 빠지지만, 국민연금은 월 소득 220만원 이상이거나 3개월 이상 근무 + 본인 희망·사용자 동의 시 가입됩니다. 애매한 경계는 공단에 확인하세요.</li>
+          <li><b>‘15시간 미만으로 맞추자’는 계약은 위험</b> — 실제 근무와 계약이 다르면 퇴사 후 주휴수당·퇴직금·연차수당을 한꺼번에 청구받을 수 있습니다. 근무 형태와 계약서를 일치시키세요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="tipsTitle">
+      <h2 id="tipsTitle">숫자를 볼 때 헷갈리기 쉬운 것</h2>
+      <p class="sec-desc">14시간과 15시간 사이에서 사장님이 가장 많이 놓치는 부분입니다.</p>
+      <div class="tips-grid">
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">1</span>
+          <div>
+            <h3>한 시간 늘렸는데 왜 이렇게 뛰나</h3>
+            <p>주 15시간이 되면 ① 주휴수당(주 3시간분)이 생기고 ② 국민연금·건강보험·고용보험이 들어오고 ③ 퇴직금 월 충당(8.33%)이 붙습니다. 시급 10,320원 기준 월 인건비가 <b>약 32만 원</b> 늘어납니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">2</span>
+          <div>
+            <h3>주휴수당 공식은 하나예요</h3>
+            <p><b>(주 소정근로시간 ÷ 40) × 8시간 × 시급</b>입니다. 주 15시간이면 3시간 × 시급, 주 20시간이면 4시간 × 시급이 매주 붙습니다. 월 환산은 평균 <b>4.345주</b>입니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">3</span>
+          <div>
+            <h3>기준은 ‘4주 평균’ 소정근로시간</h3>
+            <p>격주로 근무시간이 다르면 특정 주가 아니라 <b>4주 평균</b>으로 15시간 미만 여부를 판단합니다. 특정 주에 연장근로로 15시간을 넘겼다고 바로 주휴 대상이 되지는 않습니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">4</span>
+          <div>
+            <h3>4대보험을 하나도 안 내는 건 아니에요</h3>
+            <p>산재보험은 무조건, 고용보험은 3개월 이상이면 적용됩니다. 3개월 미만일 때만 산재보험(0.86%)만 냅니다. 알바 급여에서 고용보험 0.9%만 공제되는 경우가 많은 이유입니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">5</span>
+          <div>
+            <h3>건강보험에서 빠져도 알바는 보험을 유지</h3>
+            <p>직장가입에서 빠질 뿐, 알바는 지역가입자이거나 가족의 피부양자로 건강보험을 유지합니다. 사장님이 할 일은 <b>직장가입 취득신고를 하지 않는 것</b>까지입니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">6</span>
+          <div>
+            <h3>2027년 고용보험 기준 개편 예고</h3>
+            <p>2027년 1월 1일부터 고용보험 적용 기준을 근로시간에서 <b>보수 기준</b>으로 바꾸는 개정이 시행 예정입니다(월 80만원 수준 입법예고). 시행일과 최종 금액은 고용노동부 고시로 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">자주 묻는 질문</h2>
+      <p class="sec-desc">초단시간 근로자의 주휴수당·4대보험 기준을 투명하게 안내합니다.</p>
+      <div class="faq">
+        <details>
+          <summary>주 15시간 미만 알바도 주휴수당을 줘야 하나요?</summary>
+          <div class="a">4주를 평균한 1주 소정근로시간이 <b>15시간 미만</b>인 초단시간 근로자는 주휴수당·연차유급휴가·퇴직금 적용 대상이 아닙니다(근로기준법 제18조 제3항, 근로자퇴직급여 보장법 제4조). 다만 계약서상 15시간 미만이어도 <b>실제로 매주 15시간 이상 일하게 하면</b> 실제 근로 기준으로 판단될 수 있으므로 계약서와 근무 형태를 일치시켜야 합니다.</div>
+        </details>
+        <details>
+          <summary>주 15시간 미만 알바는 4대보험을 하나도 안 내도 되나요?</summary>
+          <div class="a">아닙니다. <b>산재보험</b>은 근로시간과 관계없이 의무 적용됩니다. <b>고용보험</b>은 원칙적으로 제외되지만 <b>3개월 이상 계속 근로</b>하면 적용 대상이 됩니다. <b>국민연금과 건강보험</b>은 월 소정근로시간 60시간 미만이면 원칙적으로 직장가입 대상에서 제외됩니다(국민연금은 월 소득 220만원 이상이거나 본인 희망·사용자 동의 시 가입 가능).</div>
+        </details>
+        <details>
+          <summary>주 14시간과 주 15시간, 사장님 부담은 얼마나 차이 나나요?</summary>
+          <div class="a">2026년 최저시급 10,320원·3개월 이상 근무·5인 미만 기준으로 주 14시간 <b>640,356원</b>, 주 15시간 <b>962,468원</b>으로 월 <b>약 322,112원</b>(연 약 387만 원) 차이입니다. 주 15시간이 되면 주휴수당(주 3시간분, 월 134,521원)이 발생하고 국민연금·건강보험·고용보험과 퇴직금 충당(월 67,261원)이 함께 붙기 때문입니다. 시급과 시간에 따라 달라지므로 위 계산기에서 확인하세요.</div>
+        </details>
+        <details>
+          <summary>초단시간 알바가 3개월 이상 계속 일하면 고용보험은 어떻게 되나요?</summary>
+          <div class="a">고용보험법 시행령 제3조에 따라 주 15시간 미만·월 60시간 미만이어도 <b>3개월 이상 계속 근로하면</b> 고용보험 적용 대상이 됩니다. 사업주는 실업급여 0.9% + 고용안정·직업능력개발 0.25%, 근로자는 0.9%를 부담합니다. 취득일은 ‘적용 제외 근로자였던 사람이 적용을 받게 된 날’이므로, 신고 기한과 함께 근로복지공단(1588-0075)에 확인하세요.</div>
+        </details>
+        <details>
+          <summary>주 15시간 미만인데 알바 월급에서 4대보험료가 빠지나요?</summary>
+          <div class="a">국민연금·건강보험은 직장가입 대상이 아니라 월급에서 빠지지 않습니다. 고용보험이 적용되는 경우(3개월 이상 계속 근로)에만 근로자 부담 <b>0.9%</b>가 공제됩니다. 소액 단시간 알바는 근로소득 간이세액 기준 소득세도 대부분 0원입니다.</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="relatedTitle">
+      <h2 id="relatedTitle">함께 보면 좋은 계산기</h2>
+      <p class="sec-desc">알바 인건비와 배달 정산을 함께 계산해 통장에 남는 돈을 확인해 보세요.</p>
+      <div class="related-grid">
+        <a class="related-link" href="labor.html">
+          <b>주휴수당·알바 총 인건비 계산기</b>
+          <span>시급과 주 근무시간으로 주휴수당, 알바 실수령액, 사업주 4대보험·퇴직금·연차 충당까지 포함한 총 인건비를 계산합니다.</span>
+        </a>
+        <a class="related-link" href="delivery.html">
+          <b>배달앱 실정산·판매가 역산 계산기</b>
+          <span>배민배달·가게배달·픽업·쿠팡이츠의 수수료·배달비·할인·부가세·원가까지 넣어 통장 입금액과 적정 판매가를 계산합니다.</span>
+        </a>
+        <a class="related-link" href="baemin-fee.html">
+          <b>2026 배민 상생요금제 수수료·정산 계산기</b>
+          <span>배민 상생요금제 구간(7.8%·6.8%·2.0%)별 중개이용료·결제수수료·배달비·부가세와 통장 입금액, 구간별 월 수수료 차이를 계산합니다.</span>
+        </a>
+        <a class="related-link" href="installment.html">
+          <b>무이자 할부 vs 일시불 할인 계산기</b>
+          <span>무이자 할부의 기회비용과 일시불 할인을 원 단위까지 비교합니다.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="sources">
+        <h3>적용 기준과 출처 (기준일 2026-12-20)</h3>
+        <ul>
+          <li>주휴일·연차유급휴가 적용 제외(4주 평균 1주 소정근로시간 15시간 미만) — 근로기준법 제18조 제3항, <a href="https://www.law.go.kr/" target="_blank" rel="noopener nofollow">법제처 국가법령정보센터</a></li>
+          <li>퇴직금 적용 제외(주 15시간 미만) — 근로자퇴직급여 보장법 제4조</li>
+          <li>고용보험 적용 제외 및 3개월 이상 계속 근로 시 적용 — 고용보험법 시행령 제3조 / 산재보험 적용(근로시간 무관) — 산업재해보상보험법 제6조</li>
+          <li>국민연금·건강보험 적용 제외(월 소정근로시간 60시간 미만) — 국민연금법 시행령 제2조, 국민건강보험법 시행령 제9조</li>
+          <li>2026년 최저임금 시급 10,320원 — <a href="https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20250800898" target="_blank" rel="noopener nofollow">고용노동부</a> · 2026년 4대보험료율 — <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0097M0.do" target="_blank" rel="noopener nofollow">국민연금공단</a></li>
+          <li>결과는 참고용 추정치입니다. 실제 가입 여부·보험료는 공단 고지와 노무 상담으로 확인하세요.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-top">
+      <a class="foot-brand" href="index.html"><img src="assets/img/favicon.svg" alt="" width="26" height="26">사장님 계산기</a>
+      <nav class="foot-links" aria-label="다른 계산기">
+        <a href="delivery.html">배달앱 실정산</a>
+        <a href="baemin-fee.html">배민 상생요금제</a>
+        <a href="labor.html">주휴·인건비</a>
+        <a href="parttime-under15.html">주 15시간 미만</a>
+        <a href="installment.html">할부 vs 할인</a>
+      </nav>
+    </div>
+    <p><b>안내</b> — 계산 결과는 입력값과 공개된 요금·법령을 바탕으로 한 참고용 추정치입니다. 실제 정산·보험료·세금은 플랫폼 계약, 공단 고지, 세무 처리에 따라 달라질 수 있으니 중요한 결정 전에는 공식 자료나 전문가와 함께 확인하세요.</p>
+    <p><b>개인정보</b> — 모든 계산은 브라우저에서만 처리됩니다. 입력값은 서버로 전송되지 않으며, 편의를 위해 이 기기의 브라우저에만 저장됩니다(‘입력 초기화’로 삭제 가능).</p>
+    <p>기준일 2026-12-20 · 무료 · 회원가입 없음</p>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="region" aria-label="계산 요약">
+  <div class="m-text">
+    <span class="m-main" id="mbMain">—</span>
+    <span class="m-sub" id="mbSub">—</span>
+  </div>
+  <a href="#resultTop">결과 보기</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/parttime-under15.js"></script>
+</body>
+</html>
