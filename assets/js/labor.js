@@ -1,13 +1,16 @@
 /* =========================================================
    2. 주휴수당 · 알바 총 인건비 계산기 (사장님 / 알바 모두)
-   기준: 2026년 요율
-     - 국민연금 9.5% (근로자·사업주 각 4.75%)
-     - 건강보험 7.19% (각 3.595%)
-     - 장기요양 = 건강보험료(각자 몫) × 13.14%
-     - 고용보험 실업급여 1.8% (각 0.9%) + 사업주 고용안정·직업능력개발 0.25%
+   기준: 2027년 요율 (2026-12-20 확인)
+     - 국민연금 10.0% (근로자·사업주 각 5.0%) — 확정(국민연금법 부칙)
+     - 건강보험 7.19% (각 3.595%) — 2027년 동결 확정
+     - 장기요양 = 건강보험료(각자 몫) × 13.90% (소득 대비 0.9994%)
+       — 장기요양위원회 의결(2026.10.30)·시행령 국무회의 의결(2026.12.17), 공포 전
+     - 고용보험 실업급여 2.0% (각 1.0%) — 시행령 개정안 입법예고(공포 전)
+       + 사업주 고용안정·직업능력개발 0.25% (150인 미만)
      - 산재보험 도소매·음식·숙박업 0.8% + 출퇴근재해 0.06% = 0.86% (사업주 전액)
-     - 임금채권보장 부담금 0.09% (사업주, 2026년~)
-     - 2026년 최저시급 10,320원
+       — 2027년도 고시안 행정예고(2026.12.18) 기준, 2026년과 동일
+     - 임금채권보장 부담금 0.09% (사업주, 2026년~ 유지)
+     - 2027년 최저시급 10,700원 (월 환산 2,236,300원, 209시간)
    ========================================================= */
 (function () {
   'use strict';
@@ -25,12 +28,18 @@
     'stable', 'injury', 'wageClaim', 'includeWageClaim'
   ];
 
+  var RATES_2027 = {
+    npEmp: '5', npEmpr: '5', hiEmp: '3.595', hiEmpr: '3.595',
+    ltcRate: '13.90', uiEmp: '1.0', uiEmpr: '1.0', stable: '0.25',
+    injury: '0.86', wageClaim: '0.09'
+  };
+  /* 참고용: 2026년 요율 / 고용보험 실업급여 인상 전(1.8%) 가정 */
   var RATES_2026 = {
     npEmp: '4.75', npEmpr: '4.75', hiEmp: '3.595', hiEmpr: '3.595',
     ltcRate: '13.14', uiEmp: '0.9', uiEmpr: '0.9', stable: '0.25',
     injury: '0.86', wageClaim: '0.09'
   };
-  var RATES_2027_PREVIEW = { npEmp: '5', npEmpr: '5' };
+  var RATES_2027_UI18 = { uiEmp: '0.9', uiEmpr: '0.9' };
 
   var last = null;
 
@@ -77,7 +86,7 @@
     var gross = Math.round(monthBase + monthHoliday);
 
     /* 4대보험 */
-    var npBase = B.clamp(Math.floor(gross / 1000) * 1000, 410000, 6590000); /* 2026.7~2027.6 기준소득월액 하한·상한 */
+    var npBase = B.clamp(Math.floor(gross / 1000) * 1000, 410000, 6590000); /* 2026.7~2027.6 기준소득월액 하한·상한 (2027.7~ 고시 전) */
     var empNP = 0, emprNP = 0, empHI = 0, emprHI = 0, empLTC = 0, emprLTC = 0;
     var empUI = 0, emprUI = 0, emprStable = 0, injury = 0, wageClaim = 0;
     if (insured && gross > 0) {
@@ -369,14 +378,26 @@
     var minBtn = $('#btnMinWage');
     if (minBtn) {
       minBtn.addEventListener('click', function () {
-        $('#hourlyWage').value = B.fmt(10320);
+        $('#hourlyWage').value = B.fmt(10700);
         render();
         save();
-        B.toast('2026년 최저시급 10,320원을 적용했습니다');
+        B.toast('2027년 최저시급 10,700원을 적용했습니다');
       });
     }
 
     /* 요율 버튼 */
+    var rate2027Btn = $('#btnRate2027');
+    if (rate2027Btn) {
+      rate2027Btn.addEventListener('click', function () {
+        Object.keys(RATES_2027).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.value = RATES_2027[id];
+        });
+        render();
+        save();
+        B.toast('2027년 요율을 적용했습니다');
+      });
+    }
     var resetRateBtn = $('#btnRate2026');
     if (resetRateBtn) {
       resetRateBtn.addEventListener('click', function () {
@@ -386,19 +407,19 @@
         });
         render();
         save();
-        B.toast('2026년 요율로 되돌렸습니다');
+        B.toast('2026년 요율로 바꿨습니다 (비교용)');
       });
     }
-    var previewBtn = $('#btnRate2027');
-    if (previewBtn) {
-      previewBtn.addEventListener('click', function () {
-        Object.keys(RATES_2027_PREVIEW).forEach(function (id) {
+    var ui18Btn = $('#btnUi18');
+    if (ui18Btn) {
+      ui18Btn.addEventListener('click', function () {
+        Object.keys(RATES_2027_UI18).forEach(function (id) {
           var el = document.getElementById(id);
-          if (el) el.value = RATES_2027_PREVIEW[id];
+          if (el) el.value = RATES_2027_UI18[id];
         });
         render();
         save();
-        B.toast('2027년 예상 국민연금 요율(각 5.0%)을 적용했습니다');
+        B.toast('고용보험 실업급여 1.8%(2026년 요율, 공포 전 현행)로 바꿨습니다');
       });
     }
 

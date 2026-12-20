@@ -1,15 +1,16 @@
 /* =========================================================
    주 15시간 미만 알바 주휴수당·4대보험 계산기 (초단시간 전용)
-   2026년 요율 기준 (labor.js와 동일한 요율·환산 방식)
+   2027년 기준 (2026-12-20 확인, labor.js와 동일한 요율·환산 방식)
      - 주휴수당·연차: 4주 평균 주 소정근로시간 15시간 이상일 때만 (근로기준법 제18조 제3항)
      - 퇴직금: 주 15시간 이상 + 1년 이상 근속 (근로자퇴직급여보장법 제4조)
-     - 국민연금 9.5%(각 4.75%) · 건강보험 7.19%(각 3.595%) · 장기요양 13.14%
-       → 월 소정근로시간 60시간 미만(주 15시간 미만)이면 원칙 제외
-     - 고용보험: 원칙 제외, 3개월 이상 계속 근로 시 적용 (고용보험법 시행령 제3조)
-       실업급여 1.8%(각 0.9%) + 사업주 고용안정·직업능력개발 0.25%
+     - 국민연금 10.0%(각 5.0% 확정) · 건강보험 7.19%(각 3.595% 동결) · 장기요양 13.90%(공포 전)
+       → 월 소정근로시간 60시간 미만(주 15시간 미만)이면 원칙 제외 (국민연금법·건강보험법 시행령)
+     - 고용보험: 2027.1.1부터 적용 제외 기준이 '주 15시간 미만'에서 '월 보수 80만원 미만'(시행령안, 공포 전)으로 변경
+       (고용보험법 제10조, 법률 제21473호). 월 보수가 기준 미만이어도 3개월 이상 계속 근로·일용근로자는 적용.
+       실업급여 2.0%(각 1.0%, 시행령 개정안 입법예고) + 사업주 고용안정·직업능력개발 0.25%
      - 산재보험: 근로시간과 무관하게 적용 (산재보험법 제6조) 도소매·음식·숙박업 0.86%
      - 임금채권보장 부담금 0.09% (퇴직급여제도 설정 사업 — 주 15시간 이상 근로자에게만 반영)
-     - 2026년 최저시급 10,320원
+     - 2027년 최저시급 10,700원 (월 환산 2,236,300원, 209시간)
    ========================================================= */
 (function () {
   'use strict';
@@ -25,11 +26,18 @@
     'stable', 'injury', 'wageClaim'
   ];
 
+  var RATES_2027 = {
+    npEmp: '5', npEmpr: '5', hiEmp: '3.595', hiEmpr: '3.595',
+    ltcRate: '13.90', uiEmp: '1.0', uiEmpr: '1.0', stable: '0.25',
+    injury: '0.86', wageClaim: '0.09'
+  };
+  /* 참고용: 2026년 요율 */
   var RATES_2026 = {
     npEmp: '4.75', npEmpr: '4.75', hiEmp: '3.595', hiEmpr: '3.595',
     ltcRate: '13.14', uiEmp: '0.9', uiEmpr: '0.9', stable: '0.25',
     injury: '0.86', wageClaim: '0.09'
   };
+  var UI_INCOME_THRESHOLD = 800000; /* 2027 고용보험 소득기준(월 보수 80만원, 시행령안·공포 전) */
 
   var last = null;
 
@@ -64,7 +72,6 @@
     var eligible15 = hours >= 15;                       // 주휴·연차·퇴직금·국민연금·건강보험 경계
     var isOver5 = s.size === 'over5';
     var insured4 = eligible15;                          // 국민연금·건강보험 (월 60시간 미만 제외)
-    var employIns = eligible15 || s.duration === 'over3'; // 고용보험 (초단시간은 3개월 이상 시 적용)
     var injuryApplied = hours > 0;                      // 산재보험 (근로시간 무관)
 
     var weeklyBase = hours * s.hourlyWage;
@@ -72,9 +79,12 @@
     var monthBase = weeklyBase * WEEKS_PER_MONTH;
     var monthHoliday = weeklyHoliday * WEEKS_PER_MONTH;
     var gross = Math.round(monthBase + monthHoliday);
+    /* 2027년 고용보험: 월 보수 80만원 이상이거나 3개월 이상 계속 근로·일용근로자면 적용 */
+    var meetsIncome = gross >= UI_INCOME_THRESHOLD;
+    var employIns = gross > 0 && (meetsIncome || s.duration === 'over3');
 
     /* 국민연금·건강보험·장기요양 (주 15시간 이상만) */
-    var npBase = B.clamp(Math.floor(gross / 1000) * 1000, 410000, 6590000);
+    var npBase = B.clamp(Math.floor(gross / 1000) * 1000, 410000, 6590000); /* 2026.7~2027.6 기준소득월액 하한·상한 (2027.7~ 고시 전) */
     var empNP = 0, emprNP = 0, empHI = 0, emprHI = 0, empLTC = 0, emprLTC = 0;
     if (insured4 && gross > 0) {
       empNP = B.floor10(npBase * s.npEmp / 100);
@@ -113,7 +123,7 @@
     var effectiveHourlyCost = monthlyHours > 0 ? totalCost / monthlyHours : 0;
 
     return {
-      hours: hours, eligible15: eligible15, isOver5: isOver5, insured4: insured4, employIns: employIns,
+      hours: hours, eligible15: eligible15, isOver5: isOver5, insured4: insured4, employIns: employIns, meetsIncome: meetsIncome, incomeThreshold: UI_INCOME_THRESHOLD,
       weeklyBase: weeklyBase, weeklyHoliday: weeklyHoliday,
       monthBase: Math.round(monthBase), monthHoliday: Math.round(monthHoliday),
       gross: gross, netPay: netPay,
@@ -233,7 +243,7 @@
     rows += '<tr><td>국민연금 (사업주) <span class="muted">월 60시간 미만 제외</span></td><td class="' + (base.emprNP > 0 ? '' : 'muted') + '">' + B.fmt(base.emprNP) + '</td><td class="' + (cmp.emprNP > 0 ? '' : 'muted') + '">' + B.fmt(cmp.emprNP) + '</td></tr>';
     rows += '<tr><td>건강보험 (사업주) <span class="muted">월 60시간 미만 제외</span></td><td class="' + (base.emprHI > 0 ? '' : 'muted') + '">' + B.fmt(base.emprHI) + '</td><td class="' + (cmp.emprHI > 0 ? '' : 'muted') + '">' + B.fmt(cmp.emprHI) + '</td></tr>';
     rows += '<tr><td>장기요양보험 (사업주)</td><td class="' + (base.emprLTC > 0 ? '' : 'muted') + '">' + B.fmt(base.emprLTC) + '</td><td class="' + (cmp.emprLTC > 0 ? '' : 'muted') + '">' + B.fmt(cmp.emprLTC) + '</td></tr>';
-    rows += '<tr><td>고용보험 (사업주) <span class="muted">3개월 이상·15시간 이상</span></td><td class="' + (base.emprUI + base.emprStable > 0 ? '' : 'muted') + '">' + B.fmt(base.emprUI + base.emprStable) + '</td><td class="' + (cmp.emprUI + cmp.emprStable > 0 ? '' : 'muted') + '">' + B.fmt(cmp.emprUI + cmp.emprStable) + '</td></tr>';
+    rows += '<tr><td>고용보험 (사업주) <span class="muted">월 보수 80만원 이상 또는 3개월 이상</span></td><td class="' + (base.emprUI + base.emprStable > 0 ? '' : 'muted') + '">' + B.fmt(base.emprUI + base.emprStable) + '</td><td class="' + (cmp.emprUI + cmp.emprStable > 0 ? '' : 'muted') + '">' + B.fmt(cmp.emprUI + cmp.emprStable) + '</td></tr>';
     rows += '<tr><td>산재보험 (사업주) <span class="muted">근로시간 무관 적용</span></td><td>' + B.fmt(base.injury) + '</td><td>' + B.fmt(cmp.injury) + '</td></tr>';
     rows += '<tr><td>임금채권보장 부담금</td><td class="' + (base.wageClaim > 0 ? '' : 'muted') + '">' + B.fmt(base.wageClaim) + '</td><td class="' + (cmp.wageClaim > 0 ? '' : 'muted') + '">' + B.fmt(cmp.wageClaim) + '</td></tr>';
     rows += '<tr><td>퇴직금 월 충당금 <span class="muted">15시간 이상·1년 이상</span></td><td class="' + (base.severance > 0 ? '' : 'muted') + '">' + B.fmt(base.severance) + '</td><td class="' + (cmp.severance > 0 ? '' : 'muted') + '">' + B.fmt(cmp.severance) + '</td></tr>';
@@ -253,13 +263,13 @@
       notices +=
         '<div class="callout is-warn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>' +
         '<div><b>' + baseLbl + '은 초단시간(주 15시간 미만):</b> 주휴수당·연차유급휴가·퇴직금 대상이 아니고, 국민연금·건강보험도 직장가입 대상에서 제외됩니다. 산재보험은 적용되고, 고용보험은 ' +
-        (s.duration === 'over3' ? '3개월 이상 계속 근로이므로 적용됩니다.' : '3개월 미만이므로 제외됩니다.') + '</div></div>';
+        (base.employIns ? (base.meetsIncome ? '월 보수 ' + B.won(base.gross) + '이 2027년 소득기준(월 80만원) 이상이므로 적용됩니다.' : '3개월 이상 계속 근로 중이므로 적용됩니다.') : '월 보수 ' + B.won(base.gross) + '이 기준(월 80만원) 미만이고 3개월 미만이므로 제외됩니다.') + '</div></div>';
     }
     if (!cmp.eligible15) {
       notices +=
         '<div class="callout is-warn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>' +
         '<div><b>' + cmpLbl + '도 초단시간(주 15시간 미만):</b> 주휴수당·연차·퇴직금 대상이 아닙니다. ' +
-        (s.duration === 'over3' ? '3개월 이상 계속 근로이므로 고용보험·산재보험은 적용됩니다.' : '3개월 미만이므로 산재보험만 적용됩니다.') + '</div></div>';
+        (cmp.employIns ? (cmp.meetsIncome ? '월 보수 ' + B.won(cmp.gross) + '이 2027년 소득기준(월 80만원) 이상이므로 고용보험·산재보험이 적용됩니다.' : '3개월 이상 계속 근로이므로 고용보험·산재보험이 적용됩니다.') : '월 보수 ' + B.won(cmp.gross) + '이 기준(월 80만원) 미만이고 3개월 미만이므로 산재보험만 적용됩니다.') + '</div></div>';
     }
     if (base.eligible15 && cmp.eligible15) {
       notices +=
@@ -269,11 +279,11 @@
     if (s.duration === 'over3') {
       notices +=
         '<div class="callout is-info"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>' +
-        '<div><b>3개월 이상 계속 근로 선택:</b> 주 15시간 미만이어도 고용보험(사업주 1.15% + 알바 0.9%)이 적용됩니다. 3개월 미만이면 고용보험은 빠지고 산재보험(0.86%)만 적용됩니다.</div></div>';
+        '<div><b>3개월 이상 계속 근로 선택:</b> 2027년 1월 1일부터 고용보험은 월 보수 기준(시행령안 월 80만원)으로 바뀌지만, 기준 미만이어도 3개월 이상 계속 근로하면 고용보험(사업주 1.25% + 알바 1.0%)이 적용됩니다. 국민연금·건강보험은 월 60시간 미만이면 여전히 제외됩니다.</div></div>';
     } else {
       notices +=
         '<div class="callout is-info"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>' +
-        '<div><b>3개월 미만 근로 선택:</b> 주 15시간 미만은 고용보험·국민연금·건강보험이 모두 제외되고 산재보험만 적용됩니다. 3개월을 넘기면 고용보험이 추가됩니다.</div></div>';
+        '<div><b>3개월 미만 근로 선택:</b> 2027년 기준 고용보험은 <b>월 보수 80만원(시행령안) 미만</b>이면 제외됩니다. 월 보수가 80만원 이상이면 3개월 미만이어도 고용보험이 적용되고, 국민연금·건강보험은 월 60시간 미만이면 제외됩니다. 산재보험은 항상 적용됩니다.</div></div>';
     }
     B.setHTML($('#underNotice'), notices);
 
@@ -287,7 +297,7 @@
     if (!el) return;
     el.classList.toggle('is-highlight', !!highlight);
     var stateText = r.eligible15 ? '주휴수당·퇴직금 대상 (소정근로일 개근·1년 이상)' : '초단시간: 주휴·연차·퇴직금 대상 아님';
-    var empText = r.employIns ? (r.eligible15 ? '적용' : '적용 (3개월 이상)') : '제외 (3개월 미만)';
+    var empText = r.employIns ? (r.meetsIncome ? '적용 (월 보수 80만원 이상)' : '적용 (3개월 이상)') : '제외 (월 보수 80만원 미만·3개월 미만)';
     var html =
       '<div class="vs-title">' + lbl + ' · ' + tag + '</div>' +
       '<div class="vs-big">' + B.fmt(r.totalCost) + '<span class="unit">원</span><span style="font-size:12px;font-weight:700;color:var(--muted)"> /월</span></div>' +
@@ -362,10 +372,10 @@
     var minBtn = $('#btnMinWage');
     if (minBtn) {
       minBtn.addEventListener('click', function () {
-        $('#hourlyWage').value = B.fmt(10320);
+        $('#hourlyWage').value = B.fmt(10700);
         render();
         save();
-        B.toast('2026년 최저시급 10,320원을 적용했습니다');
+        B.toast('2027년 최저시급 10,700원을 적용했습니다');
       });
     }
 
@@ -378,7 +388,19 @@
         });
         render();
         save();
-        B.toast('2026년 요율로 되돌렸습니다');
+        B.toast('2026년 요율로 바꿨습니다 (비교용)');
+      });
+    }
+    var rate2027Btn = $('#btnRate2027');
+    if (rate2027Btn) {
+      rate2027Btn.addEventListener('click', function () {
+        Object.keys(RATES_2027).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.value = RATES_2027[id];
+        });
+        render();
+        save();
+        B.toast('2027년 요율을 적용했습니다');
       });
     }
 

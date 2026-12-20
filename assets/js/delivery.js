@@ -2,7 +2,10 @@
    1. 배달앱 실정산 · 판매가 역산 계산기
    - 배민배달(구 배민1플러스) · 가게배달(구 오픈리스트) · 픽업
    - 쿠팡이츠 상생요금제
-   2026년 12월 공개 요금 기준 프리셋 (실제 요율은 사장님 앱에서 확인)
+   2027년 기준 프리셋 (2026-12-20 공개 자료 확인, 실제 요율은 사장님 앱에서 확인)
+     - 배민·쿠팡이츠 상생요금제(2025~2027 3년 적용): 7.8% / 6.8% / 2.0%, 배달비 1,900~3,400원
+     - 수수료 산정 기준: 배민=할인 후 금액(2026.11 배달팁 할인도 제외),
+       쿠팡이츠=중개이용료는 할인 전 판매가, 결제대행 수수료는 점주부담 할인액 제외(2026.4~)
    ========================================================= */
 (function () {
   'use strict';
@@ -61,9 +64,10 @@
     var M = P - D;                       // 고객 실결제 금액(부가세 포함)
     var c = s.costRate / 100;
     var sRate = (s.brokerRate + s.payRate) / 100;
-    var base = s.feeBase === 'before' ? P : M;   // 수수료 산정 기준 금액
+    var base = s.feeBase === 'before' ? P : M;   // 중개이용료 산정 기준 금액 (배민=할인 후, 쿠팡이츠=할인 전)
+    var payBase = M;                             // 결제수수료 산정 기준: 두 플랫폼 모두 점주부담 할인액 제외
     var broker = base * s.brokerRate / 100;
-    var pay = base * s.payRate / 100;
+    var pay = payBase * s.payRate / 100;
     var feeSubtotal = broker + pay + s.deliveryFee;   // 부가세 별도 공급가 합계
     var feeVat = s.vatOnFees ? feeSubtotal * 0.1 : 0;
     var feeVatCost = s.vatOnFees && !s.inputVatCredit ? feeVat : 0;
@@ -74,7 +78,7 @@
     var netProfit = M / 1.1 - feeSubtotal - feeVatCost - cost;
     var marginRate = P > 0 ? (netProfit / P) * 100 : 0;
     return {
-      P: P, D: D, M: M, base: base, broker: broker, pay: pay, deliveryFee: s.deliveryFee,
+      P: P, D: D, M: M, base: base, payBase: payBase, broker: broker, pay: pay, deliveryFee: s.deliveryFee,
       feeSubtotal: feeSubtotal, feeVat: feeVat, feeVatCost: feeVatCost,
       deposit: deposit, depositRate: depositRate, outputVat: outputVat,
       cost: cost, netProfit: netProfit, marginRate: marginRate,
@@ -89,7 +93,9 @@
     var c = s.costRate / 100;
     var sRate = (s.brokerRate + s.payRate) / 100;
     var k = s.vatOnFees && !s.inputVatCredit ? 1.1 : 1;
-    var t = s.deliveryFee - (s.feeBase === 'after' ? sRate * s.discount : 0);
+    /* 중개이용료 기준이 할인 전(쿠팡이츠)이어도 결제수수료는 할인 후 금액 기준이므로
+       할인 1원당 수수료 감소분은 결제수수료율만큼 */
+    var t = s.deliveryFee - ((s.feeBase === 'after' ? sRate : s.payRate / 100) * s.discount);
     var denomBase = 1 / 1.1 - c - k * sRate;
     var numBase = s.discount / 1.1 + k * t;
     var denom;
@@ -195,7 +201,7 @@
 
     flow += '<tr class="sec"><th colspan="2">② 플랫폼이 떼어 가는 돈 (통장 입금 전)</th></tr>';
     flow += '<tr class="minus"><th>중개이용료 <span class="s">' + B.fmt(r.base) + '원 × ' + B.num($('#brokerRate').value) + '%' + (s.feeBase === 'before' ? ' (할인 전 기준)' : ' (할인 후 기준)') + '</span></th><td class="num">−' + B.fmt(r.broker) + '원</td></tr>';
-    flow += '<tr class="minus"><th>결제정산수수료 <span class="s">' + B.fmt(r.base) + '원 × ' + B.num($('#payRate').value) + '%</span></th><td class="num">−' + B.fmt(r.pay) + '원</td></tr>';
+    flow += '<tr class="minus"><th>결제정산수수료 <span class="s">' + B.fmt(r.payBase) + '원 × ' + B.num($('#payRate').value) + '% (점주부담 할인 제외)</span></th><td class="num">−' + B.fmt(r.pay) + '원</td></tr>';
     if (r.deliveryFee > 0) {
       flow += '<tr class="minus"><th>배달비 (사장님 부담) <span class="s">부가세 별도 금액</span></th><td class="num">−' + B.fmt(r.deliveryFee) + '원</td></tr>';
     }
