@@ -18,7 +18,7 @@
   var B = window.BizCalc;
   var $ = B.$;
   var $$ = B.$$;
-  var STORAGE_KEY = 'bizcalc:labor:v1';
+  var STORAGE_KEY = 'bizcalc:labor:v2';
   var WEEKS_PER_MONTH = 4.345; /* 365 ÷ 7 ÷ 12 */
 
   var FIELDS = [
