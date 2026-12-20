@@ -268,7 +268,7 @@
     }
     var detail = '';
     detail += '<tr class="is-current"><td>적용 요금제</td>' + results.map(function (r) {
-      return '<td><b>' + r.tier.short + '</b><span style="display:block;font-size:11px;font-weight:600;color:var(--muted)">' + (Math.round(r.rate * 10) / 10) + '%</span></td>';
+      return '<td><b>' + r.tier.short + '</b>' + (r.platform.id === 'yogiyo' && s.yogiyoMembership ? '<span style="display:block;font-size:11px;font-weight:600;color:var(--muted)">멤버십 +1.2%p 포함 · ' + (Math.round(r.rate * 10) / 10) + '%</span>' : '') + '</td>';
     }).join('') + '</tr>';
     detail += row3('주문 금액', '고객이 보는 메뉴 가격', function (r) { return B.fmt(r.P); });
     detail += row3('중개이용료', '부가세 별도', function (r) { return B.fmt(r.broker); });
@@ -315,7 +315,7 @@
     B.setHTML($('#priceTableBody'), priceRows);
     B.setText(
       $('#priceTableNote'),
-      '현재 선택한 요금제·배달비·결제수수료(' + s.payRate + '%)를 주문 금액별로 적용한 통장 입금액입니다. 배달비는 건당 고정이라 주문 금액이 작을수록 플랫폼 간 차이가 커집니다.'
+      '현재 선택한 요금제·배달비·결제수수료(' + s.payRate + '%)를 주문 금액별로 적용한 통장 입금액입니다. 배달비는 건당 고정이라 주문 금액이 작을수록 배달비 비중이 커지고, 주문 금액이 클수록 중개이용료율 차이가 커집니다.'
     );
 
     /* 상세 계산 흐름 (1위 플랫폼) */
