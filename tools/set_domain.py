@@ -14,7 +14,7 @@ if len(sys.argv) < 2:
 base = sys.argv[1].rstrip("/")
 root = Path(__file__).resolve().parent.parent
 
-for name in ["index.html", "delivery.html", "baemin-fee.html", "labor.html", "parttime-under15.html", "installment.html", "404.html"]:
+for name in ["index.html", "delivery.html", "delivery-compare.html", "baemin-fee.html", "vat-reserve.html", "labor.html", "parttime-under15.html", "installment.html", "404.html"]:
     f = root / name
     if not f.exists():
         continue
