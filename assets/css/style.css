@@ -2201,3 +2201,226 @@ table.sched td b {
   color: var(--muted);
   line-height: 1.55;
 }
+
+/* =========================================================
+   추가 확장 (delivery-compare / vat-reserve)
+   기존 디자인 토큰을 그대로 재사용하고 레이아웃 유틸만 추가
+   ========================================================= */
+body.theme-compare {
+  --accent: #d97706;
+  --accent-ink: #b45309;
+  --accent-soft: #fffbeb;
+  --accent-line: #fde68a;
+  --accent-ring: rgba(217, 119, 6, 0.18);
+}
+body.theme-vat {
+  --accent: #059669;
+  --accent-ink: #047857;
+  --accent-soft: #ecfdf5;
+  --accent-line: #a7f3d0;
+  --accent-ring: rgba(5, 150, 105, 0.18);
+}
+.tool-card.card-compare {
+  --card-accent: #d97706;
+  --card-soft: #fffbeb;
+  --card-line: #fde68a;
+}
+.tool-card.card-vat {
+  --card-accent: #059669;
+  --card-soft: #ecfdf5;
+  --card-line: #a7f3d0;
+}
+
+/* 3사 비교 카드 */
+.plat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+@media (min-width: 720px) {
+  .plat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.plat-card {
+  --plat-color: var(--accent);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--plat-color);
+  border-radius: var(--radius-md);
+  padding: 14px 15px;
+  background: #fff;
+  min-width: 0;
+}
+.plat-card.plat-baemin {
+  --plat-color: #ea580c;
+}
+.plat-card.plat-coupang {
+  --plat-color: #0ea5e9;
+}
+.plat-card.plat-yogiyo {
+  --plat-color: #e11d48;
+}
+.plat-card.is-first {
+  border-color: var(--accent-line);
+  border-top-color: var(--plat-color);
+  background: var(--accent-soft);
+}
+.plat-card .plat-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.plat-card .plat-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--plat-color);
+  flex: none;
+}
+.plat-card .rank-badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef2f7;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.plat-card.is-first .rank-badge {
+  background: var(--accent);
+  color: #fff;
+}
+.plat-card .plat-plan {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: 2px;
+  line-height: 1.45;
+}
+.plat-card .plat-big {
+  font-size: clamp(20px, 5vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-top: 6px;
+}
+.plat-card .plat-big .unit {
+  font-size: 0.55em;
+  font-weight: 700;
+  margin-left: 2px;
+}
+.plat-card .plat-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.5;
+}
+.plat-card ul {
+  list-style: none;
+  margin-top: 10px;
+  display: grid;
+  gap: 5px;
+}
+.plat-card li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 4px;
+  line-height: 1.45;
+}
+.plat-card li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.plat-card li b {
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.plat-card li.is-total {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* 요금제 설정 3사 블록 */
+.plat-setup {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+  padding: 11px 12px;
+  margin-bottom: 10px;
+}
+.plat-setup:last-of-type {
+  margin-bottom: 0;
+}
+.plat-setup .ps-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.plat-setup .ps-head .plat-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+.plat-setup.plat-baemin .plat-dot {
+  background: #ea580c;
+}
+.plat-setup.plat-coupang .plat-dot {
+  background: #0ea5e9;
+}
+.plat-setup.plat-yogiyo .plat-dot {
+  background: #e11d48;
+}
+.plat-setup .ps-head small {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.plat-setup .field {
+  margin-bottom: 8px;
+}
+.plat-setup .field:last-child {
+  margin-bottom: 0;
+}
+.plat-setup .input-wrap input[type="text"],
+.plat-setup .input-wrap select {
+  height: 42px;
+  font-size: 14px;
+}
+.plat-setup .field-row {
+  align-items: end;
+}
+
+/* 3사 비교 막대 색 */
+.bars .bar-fill.bar-baemin {
+  background: #ea580c;
+}
+.bars .bar-fill.bar-coupang {
+  background: #0ea5e9;
+}
+.bars .bar-fill.bar-yogiyo {
+  background: #e11d48;
+}
+
+/* 부가세 계산기: 적자 강조 */
+table.kv tr.total.is-neg td.num {
+  color: var(--bad);
+}
