@@ -1,0 +1,16 @@
+{
+  "name": "사장님 계산기",
+  "short_name": "사장님 계산기",
+  "description": "배달앱 실정산·판매가 역산, 주휴수당·알바 총 인건비, 무이자 할부 vs 일시불 할인 계산기",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

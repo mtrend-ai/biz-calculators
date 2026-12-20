@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mtrend-ai.github.io/biz-calculators/sitemap.xml

@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>배달앱 실정산·판매가 역산 계산기 | 배민·쿠팡이츠 수수료 | 사장님 계산기</title>
+<meta name="description" content="배민배달·가게배달·쿠팡이츠 중개수수료, 결제수수료, 배달비, 상점부담 할인, 부가세, 원가율까지 반영해 통장에 실제 입금되는 정산금(정산율)과 목표 마진을 남기는 적정 판매가를 즉시 계산합니다.">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://mtrend-ai.github.io/biz-calculators/delivery.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사장님 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="배달앱 실정산·판매가 역산 계산기 — 배민·쿠팡이츠 수수료 반영">
+<meta property="og:description" content="수수료·배달비·할인·부가세·원가까지 넣으면 통장 입금액(정산율)과 목표 마진을 남기는 판매가를 바로 계산합니다.">
+<meta property="og:url" content="https://mtrend-ai.github.io/biz-calculators/delivery.html">
+<meta property="og:image" content="https://mtrend-ai.github.io/biz-calculators/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="사장님 계산기 — 배달앱 실정산·판매가 역산 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="배달앱 실정산·판매가 역산 계산기 — 배민·쿠팡이츠 수수료 반영">
+<meta name="twitter:description" content="통장에 실제 입금되는 정산금(정산율)과 목표 마진을 남기는 판매가를 즉시 계산합니다.">
+<meta name="twitter:image" content="https://mtrend-ai.github.io/biz-calculators/assets/img/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "배달앱 실정산·판매가 역산 계산기",
+      "description": "배민·쿠팡이츠 중개수수료, 결제수수료, 배달비, 상점부담 할인, 부가세, 원가율을 반영해 통장 입금액(정산율)과 목표 마진을 남기는 적정 판매가를 계산하는 무료 웹 계산기.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "browserRequirements": "HTML5, JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "통장 입금액(정산금) 및 정산율 계산",
+        "목표 마진을 남기는 적정 판매가 역산",
+        "중개이용료·결제정산수수료·배달비·상점부담 할인·부가세·원가 반영",
+        "판매가 구성 비율 도넛 차트",
+        "배민배달·가게배달·픽업·쿠팡이츠 요금제 프리셋"
+      ],
+      "publisher": { "@type": "Organization", "name": "사장님 계산기" },
+      "dateModified": "2026-12-20"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "배민1플러스(배민배달) 수수료율은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 공개 자료 기준으로 배민배달(구 배민1플러스) 중개이용료는 상생요금제에 따라 매출 구간별 2.0~7.8%(부가세 별도)이고, 결제정산수수료는 보통 3.0%(연매출 3억 이하 카드 우대 1.4%)입니다. 사장님 부담 배달비는 지역·구간별 1,900~3,400원입니다. 실제 적용 요율은 배민 사장님 앱에서 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "정산율과 실제 순이익은 왜 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "통장 입금액(정산금)은 판매가에서 수수료·배달비·할인·부가세를 뺀 현금이지만, 여기서 매출 부가세 납부와 식자재 원가를 빼야 실제 순이익이 됩니다. 이 계산기는 정산금과 건당 순이익을 함께 보여 줍니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "부가세 10%는 어떻게 반영되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "플랫폼은 중개이용료·결제수수료·배달비에 부가세 10%를 더해 청구합니다. 일반과세자는 이 부가세를 매입세액으로 공제받을 수 있어 순이익 계산에서는 비용에서 빼고, 통장 입금액 계산에는 그대로 반영합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "목표 마진을 남기려면 판매가를 얼마로 해야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "목표 마진 역산에서 원하는 순이익률(판매가 기준)이나 건당 순이익을 넣으면, 수수료·배달비·할인·원가·부가세를 모두 반영한 권장 판매가를 100·500·1,000원 단위로 올림해 알려 줍니다. 손익분기 판매가도 함께 표시합니다." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "사장님 계산기", "item": "index.html" },
+        { "@type": "ListItem", "position": 2, "name": "배달앱 실정산·판매가 역산 계산기", "item": "delivery.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-delivery has-mobile-bar">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html" aria-label="사장님 계산기 홈">
+      <img class="logo" src="assets/img/favicon.svg" alt="" width="32" height="32">
+      <span class="brand-text">사장님 계산기<small>통장에 남는 돈을 계산합니다</small></span>
+    </a>
+    <nav class="tabs" aria-label="계산기 메뉴">
+      <a class="tab is-active" href="delivery.html" aria-current="page">배달앱 정산</a>
+      <a class="tab" href="labor.html">주휴·인건비</a>
+      <a class="tab" href="installment.html">할부 vs 할인</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <p class="eyebrow">자영업 실전 계산기</p>
+      <h1>배달앱 실정산·판매가 역산 계산기</h1>
+      <p class="lead">배민·쿠팡이츠 <strong>중개수수료·결제수수료·배달비·상점부담 할인·부가세·원가</strong>까지 모두 넣고, <strong>통장에 실제로 입금되는 정산금(정산율)</strong>과 <strong>목표 마진을 남기는 적정 판매가</strong>를 바로 확인하세요.</p>
+      <p class="updated"><span>기준일 2026-12-20</span><span class="dot-sep"></span><span>배민배달·가게배달·픽업·쿠팡이츠</span><span class="dot-sep"></span><span>무료 · 회원가입 없음</span></p>
+
+      <div class="preset">
+        <span class="preset-label">요금제 예시 불러오기</span>
+        <div class="chip-row" role="group" aria-label="배달앱 요금제 예시 선택">
+          <button type="button" class="chip is-active" data-preset="baemin-78" aria-pressed="true">배민배달 7.8%</button>
+          <button type="button" class="chip" data-preset="baemin-68" aria-pressed="false">배민배달 6.8%</button>
+          <button type="button" class="chip" data-preset="baemin-20" aria-pressed="false">배민배달 2.0%</button>
+          <button type="button" class="chip" data-preset="baemin-store" aria-pressed="false">가게배달(구 오픈리스트)</button>
+          <button type="button" class="chip" data-preset="baemin-pickup" aria-pressed="false">픽업(포장)</button>
+          <button type="button" class="chip" data-preset="coupang-78" aria-pressed="false">쿠팡이츠 7.8%</button>
+          <button type="button" class="chip" data-preset="coupang-68" aria-pressed="false">쿠팡이츠 6.8%</button>
+          <button type="button" class="chip" data-preset="coupang-20" aria-pressed="false">쿠팡이츠 2.0%</button>
+        </div>
+        <p class="preset-note">2026년 12월 공개 자료 기준 예시입니다. 중개이용료는 매출 구간별(상위 35% 이내·신규 7.8% / 35~80% 6.8% / 하위 20% 2.0%), 배달비는 경기 안성 등 중소 도시 기준(지역별 1,900~3,400원)으로 넣었습니다. 쿠팡이츠는 2025년 4월부터 상생요금제(2.0~7.8%)가 적용되어 기존 스마트요금제(9.8%)를 대체했습니다. <b>실제 적용 요율과 배달비는 사장님 앱에서 확인하고, 아래 입력칸에서 자유롭게 수정하세요.</b></p>
+      </div>
+    </div>
+
+    <div class="calc-layout">
+      <!-- ============ 입력 ============ -->
+      <section class="panel panel-inputs" aria-labelledby="inputTitle">
+        <h2 class="panel-title" id="inputTitle">조건 입력 <span class="step">주문 1건 기준</span></h2>
+
+        <div class="form-section">
+          <h3><span class="num">1</span>판매가와 원가</h3>
+          <div class="field">
+            <label for="price">판매가 (고객이 보는 메뉴 가격)</label>
+            <div class="input-wrap">
+              <input id="price" data-num="int" type="text" value="20,000" data-default="20,000" placeholder="0">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">배달팁(고객 부담)을 뺀 <b>메뉴 판매가</b>입니다. 부가세 포함 금액으로 입력하세요.</p>
+          </div>
+          <div class="field">
+            <label for="discount">상점부담 할인·쿠폰 (1건당)</label>
+            <div class="input-wrap">
+              <input id="discount" data-num="int" type="text" value="3,000" data-default="3,000" placeholder="0">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">내가 부담하는 즉시할인·쿠폰·배달팁 할인 등. 없으면 0으로 두세요.</p>
+          </div>
+          <div class="field">
+            <label for="costRate">원가율</label>
+            <div class="input-wrap">
+              <input id="costRate" data-num="decimal" type="text" value="32" data-default="32" placeholder="0">
+              <span class="unit">%</span>
+            </div>
+            <p class="hint">식자재·포장재 등 변동원가 ÷ 판매가. 예: 20,000원 팔아 6,400원 들면 32%.</p>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3><span class="num">2</span>플랫폼 수수료</h3>
+          <div class="field">
+            <label for="brokerRate">중개이용료율</label>
+            <div class="input-wrap">
+              <input id="brokerRate" data-num="decimal" type="text" value="7.8" data-default="7.8" placeholder="0">
+              <span class="unit">%</span>
+            </div>
+            <p class="hint">부가세 별도 금액 기준입니다. 위 요금제 칩을 누르면 자동으로 채워집니다.</p>
+          </div>
+          <div class="field">
+            <label for="payRate">결제정산수수료율</label>
+            <div class="input-wrap">
+              <input id="payRate" data-num="decimal" type="text" value="3" data-default="3" placeholder="0">
+              <span class="unit">%</span>
+            </div>
+            <p class="hint">배민 결제정산수수료·쿠팡이츠 결제대행 수수료(부가세 별도). 연매출 3억 이하 카드 우대 적용 시 <b>1.4%</b> — <button type="button" class="link-btn" id="btnPay14">1.4% 우대 적용</button></p>
+          </div>
+          <div class="field">
+            <label for="deliveryFee">사장님 부담 배달비 (1건당)</label>
+            <div class="input-wrap">
+              <input id="deliveryFee" data-num="int" type="text" value="3,100" data-default="3,100" placeholder="0">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">부가세 별도 금액. 가게배달·픽업은 0원으로 두고, 배달대행사 비용은 이 칸에 직접 넣으세요.</p>
+          </div>
+          <div class="field">
+            <label for="feeBase">수수료 산정 기준 금액</label>
+            <div class="input-wrap">
+              <select id="feeBase" data-default="after">
+                <option value="after" selected>할인 후 금액 기준 (배민 방식)</option>
+                <option value="before">할인 전 판매가 기준 (쿠팡이츠 방식)</option>
+              </select>
+            </div>
+            <p class="hint">배민은 점주부담 할인을 뺀 금액, 쿠팡이츠는 할인 전 판매가 기준으로 수수료를 계산합니다.</p>
+          </div>
+
+          <label class="check" for="vatOnFees">
+            <input type="checkbox" id="vatOnFees" checked data-default="true">
+            <span class="txt"><strong>수수료·배달비 부가세 10% 반영</strong><small>플랫폼은 중개이용료·결제수수료·배달비에 부가세 10%를 더해 청구합니다.</small></span>
+          </label>
+          <label class="check" for="inputVatCredit">
+            <input type="checkbox" id="inputVatCredit" checked data-default="true">
+            <span class="txt"><strong>수수료 부가세 매입세액 공제 (일반과세자)</strong><small>일반과세자는 수수료 부가세를 부가세 신고 때 돌려받으므로 순이익에서는 비용으로 보지 않습니다.</small></span>
+          </label>
+        </div>
+
+        <div class="form-section">
+          <h3><span class="num">3</span>목표 마진 역산</h3>
+          <div class="field-row">
+            <div class="field">
+              <label for="targetMode">목표 기준</label>
+              <div class="input-wrap">
+                <select id="targetMode" data-default="margin">
+                  <option value="margin" selected>순이익률 (판매가 %)</option>
+                  <option value="profit">건당 순이익 (원)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="targetValue">목표 값</label>
+              <div class="input-wrap">
+                <input id="targetValue" data-num="decimal" type="text" value="15" data-default="15" placeholder="0">
+                <span class="unit" id="targetUnit">%</span>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="rounding">판매가 끝수 처리</label>
+            <div class="input-wrap">
+              <select id="rounding" data-default="100">
+                <option value="100" selected>100원 단위로 올림</option>
+                <option value="500">500원 단위로 올림</option>
+                <option value="1000">1,000원 단위로 올림</option>
+              </select>
+            </div>
+          </div>
+          <p class="hint">목표 순이익률은 판매가(부가세 포함) 기준입니다. 현재 판매가와 비교해 얼마를 올리거나 내려야 하는지도 알려 드립니다.</p>
+        </div>
+
+        <div class="form-section">
+          <h3><span class="num">4</span>월 환산 (선택)</h3>
+          <div class="field">
+            <label for="monthlyOrders">월 주문 건수</label>
+            <div class="input-wrap">
+              <input id="monthlyOrders" data-num="int" type="text" value="300" data-default="300" placeholder="0">
+              <span class="unit">건</span>
+            </div>
+            <p class="hint">월 정산금과 월 순이익을 함께 계산합니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 결과 ============ -->
+      <section class="panel-results" id="resultTop" aria-label="계산 결과">
+        <div class="result-hero" id="heroCard">
+          <div class="hero-top">
+            <span class="hero-label">통장에 실제로 입금되는 금액 (1건)</span>
+            <span class="badge" id="resDepositRate">정산율 0%</span>
+          </div>
+          <div class="big" id="resDeposit">0<span class="unit">원</span></div>
+          <p class="hero-sub" id="resDepositSub">—</p>
+        </div>
+
+        <div class="callout is-warn" id="deliveryNotice" hidden></div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-label">건당 순이익 (부가세·원가 반영)</div>
+            <div class="k-val" id="kpiProfit">0원</div>
+            <div class="k-sub" id="kpiProfitSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">총 차감액 (할인+수수료+배달비+VAT)</div>
+            <div class="k-val" id="kpiDeduct">0원</div>
+            <div class="k-sub" id="kpiDeductSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">수수료·배달비 합계 (부가세 별도)</div>
+            <div class="k-val" id="kpiFees">0원</div>
+            <div class="k-sub" id="kpiFeesSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">월 순이익</div>
+            <div class="k-val" id="kpiMonthly">0원</div>
+            <div class="k-sub" id="kpiMonthlySub">—</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h2>판매가, 어디로 가나요? <span class="sub">판매가 100% 기준 구성</span></h2>
+          <div class="donut-row">
+            <svg class="donut" id="donut" viewBox="0 0 200 200" role="img" aria-label="판매가 구성 차트"></svg>
+            <div class="legend" id="legend"></div>
+          </div>
+          <p class="legend-note" id="legendNote"></p>
+        </div>
+
+        <div class="res-card">
+          <h2>목표 마진을 남기는 적정 판매가</h2>
+          <div class="reverse-box" id="revBox">
+            <div class="rev-label" id="revTitle">목표 순이익률을 남기는 적정 판매가</div>
+            <div class="rev-price" id="revPrice">—</div>
+            <div class="rev-diff" id="revDiff">—</div>
+            <div class="bars" id="revBars" style="margin-top:14px"></div>
+            <div class="rev-meta">
+              <div><span>권장 판매가의 예상 순이익</span><b id="revProfit">—</b></div>
+              <div><span>권장 판매가의 예상 통장 입금</span><b id="revDeposit">—</b></div>
+              <div><span>손익분기 판매가 (순이익 0원)</span><b id="revBreakEven">—</b></div>
+            </div>
+          </div>
+          <p class="fineprint" style="margin-top:10px">목표 값을 바꾸려면 <b>목표 마진 역산</b> 항목에서 순이익률 또는 건당 순이익을 조정하세요. 권장 판매가는 선택한 끝수 단위로 <b>올림</b>한 금액입니다.</p>
+        </div>
+
+        <div class="res-card">
+          <h2>상세 계산 흐름 <span class="sub">1건 기준 · 원 단위 반올림</span></h2>
+          <div class="table-wrap">
+            <table class="kv">
+              <tbody id="flowBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn is-primary" id="btnCopy">결과 복사</button>
+          <button type="button" class="btn" id="btnPrint">인쇄 / PDF</button>
+          <button type="button" class="btn" id="btnReset">입력 초기화</button>
+        </div>
+        <p class="fineprint">모든 계산은 이 브라우저 안에서만 처리됩니다. 입력값은 이 기기에만 저장되며 서버로 전송되지 않습니다.</p>
+      </section>
+    </div>
+
+    <!-- [제휴 자리] 이 체크리스트 카드 하단(.checklist-card)에 매장용품·POS·사업자 카드 등 제휴 링크를 자연스럽게 덧붙일 수 있습니다.
+         지금은 실제 도움이 되는 체크리스트와 안내 문구만 들어 있으며, 더미 광고 문구는 넣지 않았습니다. -->
+    <section class="content-section" aria-labelledby="checkTitle">
+      <div class="checklist-card">
+        <div class="cl-head">
+          <h2 id="checkTitle">정산명세서, 이 6가지는 꼭 확인하세요</h2>
+          <span class="cl-tag">사장님 체크리스트</span>
+        </div>
+        <p class="cl-desc">배달앱 정산에서 돈이 새는 곳은 대부분 이 여섯 줄입니다. 매달 정산명세서와 이 계산기를 대조해 보세요.</p>
+        <ul class="checklist">
+          <li><b>배달비 정액 부담</b> — 배달비는 주문 금액과 상관없이 정액이라 객단가가 낮을수록 비중이 커집니다. 최소주문금액을 배달비의 3~4배 이상으로 두는 것이 안전합니다.</li>
+          <li><b>상점부담 할인 내역</b> — 즉시할인·쿠폰·배달팁 할인은 매출을 깎는 가장 큰 항목입니다. 할인을 줄일 때는 주문 수 변화를 2주 정도 지켜보며 판단하세요.</li>
+          <li><b>수수료 산정 기준</b> — 배민은 점주부담 할인을 뺀 금액, 쿠팡이츠는 할인 전 판매가 기준으로 수수료를 매깁니다. 같은 할인도 실제 부담이 달라집니다.</li>
+          <li><b>수수료 부가세 10%</b> — 통장 입금 때는 수수료에 부가세가 붙어 빠지지만, 일반과세자는 부가세 신고 때 매입세액으로 돌려받습니다. 신고 자료에서 빠뜨리지 마세요.</li>
+          <li><b>결제정산수수료 우대</b> — 연매출 3억 원 이하 카드 결제는 1.4% 우대(배민 기준)입니다. 3.0%로 잘못 빠지고 있지 않은지 확인하세요.</li>
+          <li><b>요금제 구간 변동</b> — 배민배달은 3개월, 쿠팡이츠는 매월 매출 구간이 바뀝니다. 구간이 내려가면 중개이용료 6.8%·2.0% 환급이 반영됐는지 확인하세요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="tipsTitle">
+      <h2 id="tipsTitle">사장님이 꼭 알아 두면 좋은 것</h2>
+      <p class="sec-desc">숫자를 해석할 때 헷갈리기 쉬운 부분만 골랐습니다.</p>
+      <div class="tips-grid">
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">1</span>
+          <div>
+            <h3>‘정산율’만 보고 마진을 판단하면 안 돼요</h3>
+            <p>통장 입금액(정산금)에는 <b>내가 나중에 낼 매출 부가세</b>와 아직 빼지 않은 <b>식자재 원가</b>가 섞여 있습니다. 실질적인 수익은 이 계산기의 ‘건당 순이익’으로 보세요.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">2</span>
+          <div>
+            <h3>배달비는 ‘두 번’ 나갑니다</h3>
+            <p>사장님 부담 배달비는 플랫폼 정산에서 나가고, 가게배달(구 오픈리스트)은 배달대행사에 따로 냅니다. 가게배달을 쓸 때는 <b>대행사 비용을 ‘사장님 부담 배달비’ 칸에 직접</b> 넣어야 정확합니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">3</span>
+          <div>
+            <h3>할인 1,000원이 만드는 착시</h3>
+            <p>상점부담 할인 1,000원은 매출만 1,000원 줄이는 게 아니라 <b>수수료 기준 금액과 부가세까지</b> 함께 줄여서 실제 부담은 더 작아질 수 있습니다(배민 방식). 반대로 쿠팡이츠는 할인 전 가격에 수수료가 붙습니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">4</span>
+          <div>
+            <h3>메뉴별로 원가율이 다릅니다</h3>
+            <p>배달비·포장비는 모든 주문에 똑같이 붙기 때문에 <b>저가 메뉴일수록 남는 돈이 급격히 줄어듭니다</b>. 메뉴별로 이 계산기에 한 번씩 넣어 보고, 적자 나는 메뉴는 가격·구성을 조정하세요.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">5</span>
+          <div>
+            <h3>간이과세자는 부가세 공제가 없어요</h3>
+            <p>간이과세자는 수수료 부가세를 매입세액으로 돌려받지 못합니다. 입력창의 <b>‘수수료 부가세 매입세액 공제’ 체크를 해제</b>하면 더 보수적인 순이익을 볼 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">6</span>
+          <div>
+            <h3>요율은 계약·시점마다 달라요</h3>
+            <p>상생요금제는 2028년 2월까지 운영 예정이지만 요율·배달비·우대 기준은 바뀔 수 있습니다. 계산기 프리셋은 <b>2026년 12월 공개 자료</b> 기준이니, 분기마다 사장님 앱의 실제 요율로 다시 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">자주 묻는 질문</h2>
+      <p class="sec-desc">계산 방식과 기준을 투명하게 안내합니다.</p>
+      <div class="faq">
+        <details>
+          <summary>배민1플러스(배민배달) 수수료율은 얼마인가요?</summary>
+          <div class="a">2026년 12월 공개 자료 기준으로 배민배달(구 배민1플러스) 중개이용료는 상생요금제에 따라 매출 구간별 <b>2.0~7.8%</b>(부가세 별도)이고, 결제정산수수료는 보통 <b>3.0%</b>(연매출 3억 이하 카드 우대 1.4%)입니다. 사장님 부담 배달비는 지역·구간별 <b>1,900~3,400원</b>입니다. 실제 적용 요율은 배민 사장님 앱에서 확인하세요. (2026년 2월 26일부터 배민1플러스는 ‘배민배달’, 오픈리스트는 ‘가게배달’, 포장주문은 ‘픽업’으로 이름이 바뀌었습니다.)</div>
+        </details>
+        <details>
+          <summary>정산율과 실제 순이익은 왜 다른가요?</summary>
+          <div class="a">통장 입금액(정산금)은 판매가에서 수수료·배달비·할인·부가세를 뺀 <b>현금</b>이지만, 여기서 매출 부가세 납부와 식자재 원가를 빼야 실제 순이익이 됩니다. 이 계산기는 정산금(정산율)과 건당 순이익을 나란히 보여 주고, 상세 계산 흐름에서 어디서 얼마가 빠지는지 한 줄씩 보여 줍니다.</div>
+        </details>
+        <details>
+          <summary>부가세 10%는 어떻게 반영되나요?</summary>
+          <div class="a">플랫폼은 중개이용료·결제수수료·배달비에 <b>부가세 10%를 더해 청구</b>합니다. 일반과세자는 이 부가세를 매입세액으로 공제받을 수 있어 순이익 계산에서는 비용에서 빼고, 통장 입금액 계산에는 그대로 반영합니다. 판매가에 포함된 매출 부가세도 매출의 1/11로 따로 표시합니다.</div>
+        </details>
+        <details>
+          <summary>목표 마진을 남기려면 판매가를 얼마로 해야 하나요?</summary>
+          <div class="a">‘목표 마진 역산’에서 원하는 순이익률(판매가 기준)이나 건당 순이익을 넣으면, 수수료·배달비·할인·원가·부가세를 모두 반영한 <b>권장 판매가</b>를 100·500·1,000원 단위로 올림해 알려 줍니다. <b>손익분기 판매가</b>(순이익 0원이 되는 가격)도 함께 표시하니, 그 아래로는 팔지 않는 기준선으로 삼으세요.</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="sources">
+        <h3>적용 기준과 출처 (기준일 2026-12-20)</h3>
+        <ul>
+          <li>배민배달(구 배민1플러스)·가게배달(구 오픈리스트)·픽업 요금: 배민 사장님 사이트 요금 안내(상생요금제 중개이용료 2.0~7.8%, 사장님 부담 배달비 1,900~3,400원, 결제정산수수료 3.0%·카드 우대 1.40%, 부가세 별도) — <a href="https://ceo.baemin.com/affiliates/14477" target="_blank" rel="noopener nofollow">ceo.baemin.com</a></li>
+          <li>쿠팡이츠 상생요금제(중개이용료 2.0~7.8%, 배달비 1,900~3,400원) 및 결제대행사 수수료 3%(부가세 별도), 주문금액은 할인 전 판매가 기준 — <a href="https://store.coupangeats.com/merchant/app/fee" target="_blank" rel="noopener nofollow">쿠팡이츠 사장님 포털</a></li>
+          <li>요금·정책은 수시로 바뀔 수 있습니다. 이 계산기의 결과는 참고용 추정치이며, 실제 정산은 사장님 앱의 계약·정산명세서가 우선합니다.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-top">
+      <a class="foot-brand" href="index.html"><img src="assets/img/favicon.svg" alt="" width="26" height="26">사장님 계산기</a>
+      <nav class="foot-links" aria-label="다른 계산기">
+        <a href="delivery.html">배달앱 실정산</a>
+        <a href="labor.html">주휴·인건비</a>
+        <a href="installment.html">할부 vs 할인</a>
+      </nav>
+    </div>
+    <p><b>안내</b> — 계산 결과는 입력값과 공개된 요금·법령을 바탕으로 한 참고용 추정치입니다. 실제 정산·보험료·세금은 플랫폼 계약, 공단 고지, 세무 처리에 따라 달라질 수 있으니 중요한 결정 전에는 공식 자료나 전문가와 함께 확인하세요.</p>
+    <p><b>개인정보</b> — 모든 계산은 브라우저에서만 처리됩니다. 입력값은 서버로 전송되지 않으며, 편의를 위해 이 기기의 브라우저에만 저장됩니다(‘입력 초기화’로 삭제 가능).</p>
+    <p>기준일 2026-12-20 · 무료 · 회원가입 없음</p>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="region" aria-label="계산 요약">
+  <div class="m-text">
+    <span class="m-main" id="mbMain">—</span>
+    <span class="m-sub" id="mbSub">—</span>
+  </div>
+  <a href="#resultTop">결과 보기</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/delivery.js"></script>
+</body>
+</html>
