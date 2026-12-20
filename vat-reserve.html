@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사장님 부가세 적립금 · 일일 손익분기점 계산기 | 사장님 계산기</title>
+<meta name="description" content="2027년 부가세 기준으로 월 카드·배달 매출, 매입세액 공제 비중(과세 매입·의제매입·카드 매출세액공제), 월 고정비를 넣으면 매달 통장에 따로 떼어둘 부가세 적립금과 하루 최소 얼마를 팔아야 적자가 안 나는지(일일 손익분기 매출)를 계산합니다.">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://mtrend-ai.github.io/biz-calculators/vat-reserve.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사장님 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="사장님 부가세 적립금 · 일일 손익분기점 계산기 — 매달 떼어둘 부가세와 하루 최소 매출">
+<meta property="og:description" content="월 매출·매입세액 공제·고정비를 넣으면 매달 따로 떼어둘 부가세 적립금과 하루 최소 매출(손익분기)을 2027년 세법 기준으로 계산합니다.">
+<meta property="og:url" content="https://mtrend-ai.github.io/biz-calculators/vat-reserve.html">
+<meta property="og:image" content="https://mtrend-ai.github.io/biz-calculators/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="사장님 계산기 — 부가세 적립금 · 일일 손익분기점 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="사장님 부가세 적립금 · 일일 손익분기점 계산기">
+<meta name="twitter:description" content="매달 떼어둘 부가세 적립금과 하루 최소 매출(손익분기)을 2027년 세법 기준으로 계산합니다.">
+<meta name="twitter:image" content="https://mtrend-ai.github.io/biz-calculators/assets/img/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "사장님 부가세 적립금 · 일일 손익분기점 계산기",
+      "description": "2027년 부가세 기준으로 월 카드·배달 매출, 과세 매입·의제매입세액·카드 매출세액 공제, 월 고정비를 반영해 매달 떼어둘 부가세 적립금과 일일 손익분기 매출·주문 수를 계산하는 무료 웹 계산기.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "browserRequirements": "HTML5, JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "매달 통장에 따로 떼어둘 부가세 적립금 계산",
+        "과세 매입·의제매입세액(9/109)·카드 매출세액(1.3%) 공제 반영",
+        "일반과세자·간이과세자(음식점업 부가가치율 15%) 전환",
+        "일일·월 손익분기 매출과 하루 최소 주문 수 계산",
+        "월 매출별 부가세 적립금 비교표"
+      ],
+      "publisher": { "@type": "Organization", "name": "사장님 계산기" },
+      "dateModified": "2026-12-20"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 부가세 신고 일정은 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "개인 일반과세자는 1기(2027년 1~6월)를 2027년 7월 26일까지, 2기(7~12월)를 2028년 1월 25일까지 확정신고·납부합니다. 2027년 4월 26일과 10월 25일에는 직전 과세기간 납부세액의 50%가 예정고지(50만 원 미만 제외)됩니다. 간이과세자는 2027년분을 2028년 1월 25일까지 한 번에 신고하며, 7월 26일 예정부과 고지가 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "음식점 의제매입세액공제는 2027년에도 받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 개인 음식점은 해당 과세기간 과세표준이 2억 원 이하이면 면세 농산물 매입액에 9/109를 곱해 공제받습니다(9/109 우대 공제율은 2028년 12월 31일까지 연장). 공제 한도는 2027년 12월 31일까지 반기 과세표준 1억 원 이하 75%, 1억 초과~2억 원 이하 70%, 2억 원 초과 60%가 적용됩니다. 계산서합계표·카드전표 등 증빙을 신고 때 제출해야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "신용카드 매출세액공제는 2027년에도 유지되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "유지됩니다. 소매업·음식점업 등 주로 소비자에게 판매하는 개인사업자(법인과 직전 연도 공급가액 10억 원 초과 개인사업자 제외)는 카드매출전표·현금영수증·전자결제금액의 1.3%를 납부세액에서 공제받습니다. 연간 한도는 1,000만 원이며, 2027년 12월 31일까지 1년 연장되었습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "일일 손익분기 매출은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "공헌이익률 = 1 − 음식 원가율 − 카드·배달 수수료율 − 부가세 부담률로 구합니다. 월 고정비를 공헌이익률로 나누면 월 손익분기 매출, 이를 영업일수로 나누면 일일 손익분기 매출, 다시 평균 객단가로 나누면 하루 최소 주문 수가 나옵니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자는 부가세를 얼마나 내나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "간이과세자는 공급대가 × 업종별 부가가치율(음식점업 15%) × 10%(실효 1.5%)에서 매입 공제(매입 공급대가 × 0.5%)와 카드·현금영수증 매출세액공제(1.3%)를 뺀 금액을 냅니다. 연 매출 4,800만 원 미만이면 납부가 면제되지만 신고서는 제출해야 하고, 연 매출 1억 400만 원 이상이면 일반과세자 대상입니다." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "사장님 계산기", "item": "index.html" },
+        { "@type": "ListItem", "position": 2, "name": "부가세 적립금 · 일일 손익분기점 계산기", "item": "vat-reserve.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-vat has-mobile-bar">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html" aria-label="사장님 계산기 홈">
+      <img class="logo" src="assets/img/favicon.svg" alt="" width="32" height="32">
+      <span class="brand-text">사장님 계산기<small>통장에 남는 돈을 계산합니다</small></span>
+    </a>
+    <nav class="tabs" aria-label="계산기 메뉴">
+      <a class="tab" href="delivery.html">배달앱 정산</a>
+      <a class="tab" href="baemin-fee.html">배민 수수료</a>
+      <a class="tab" href="delivery-compare.html">3사 비교</a>
+      <a class="tab is-active" href="vat-reserve.html" aria-current="page">부가세 적립</a>
+      <a class="tab" href="labor.html">주휴·인건비</a>
+      <a class="tab" href="parttime-under15.html">15시간 미만</a>
+      <a class="tab" href="installment.html">할부 vs 할인</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <p class="eyebrow">부가세·손익분기 전용 계산기 · 2027년 기준</p>
+      <h1>사장님 부가세 적립금 · 일일 손익분기점 계산기</h1>
+      <p class="lead">부가세는 한 번에 나가서 부담이 큽니다. 월 <strong>카드·배달 매출</strong>과 <strong>매입세액 공제 비중(과세 매입·의제매입·카드 매출세액공제)</strong>, <strong>월 고정비</strong>를 넣으면 매달 통장에 따로 떼어둬야 할 <strong>부가세 예상 적립금</strong>과, 하루 최소 얼마를 팔아야 적자가 안 나는지(<strong>일일 손익분기 매출</strong>)를 한 번에 계산합니다.</p>
+      <p class="updated"><span>기준일 2026-12-20</span><span class="dot-sep"></span><span>2027년 세법·요율 적용</span><span class="dot-sep"></span><span>일반과세자 · 간이과세자</span><span class="dot-sep"></span><span>무료 · 회원가입 없음</span></p>
+
+      <div class="preset">
+        <span class="preset-label">과세 유형 빠른 선택</span>
+        <div class="chip-row" role="group" aria-label="과세 유형 선택">
+          <button type="button" class="chip is-active" data-txtype="general" aria-pressed="true">일반과세자</button>
+          <button type="button" class="chip" data-txtype="simple" aria-pressed="false">간이과세자 (연 매출 1억 400만 원 미만)</button>
+        </div>
+        <p class="preset-note">음식점업 기준입니다. 처음에는 <b>일반과세자·월 매출 3,000만 원</b> 예시로 계산됩니다. 과세 유형과 실제 숫자는 아래 입력칸에서 바꿔 주세요.</p>
+      </div>
+    </div>
+
+    <div class="calc-layout">
+      <!-- ============ 입력 ============ -->
+      <section class="panel panel-inputs" aria-labelledby="inputTitle">
+        <h2 class="panel-title" id="inputTitle">가게 조건 입력 <span class="step">월 기준</span></h2>
+
+        <div class="form-section">
+          <h3><span class="num">1</span>과세 유형과 월 매출</h3>
+          <div class="field">
+            <label for="taxType">과세 유형</label>
+            <div class="input-wrap">
+              <select id="taxType" data-default="general">
+                <option value="general" selected>일반과세자 (연매출 1억 400만 원 이상)</option>
+                <option value="simple">간이과세자 (연매출 1억 400만 원 미만)</option>
+              </select>
+            </div>
+            <p class="hint">직전 연도 공급대가 <b>1억 400만 원</b> 미만이면 간이과세자 대상입니다. 간이과세 납부세액은 <b>공급대가 × 음식점업 부가가치율 15% × 10%(실효 1.5%)</b>로 계산합니다.</p>
+          </div>
+          <div class="field">
+            <label for="monthlySales">월 카드·배달 매출 (부가세 포함)</label>
+            <div class="input-wrap">
+              <input id="monthlySales" data-num="int" type="text" value="30,000,000" data-default="30,000,000" placeholder="0">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">카드·배달앱 등 신용카드매출전표·현금영수증이 발급되는 과세 매출의 월 합계(부가세 포함)입니다.</p>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3><span class="num">2</span>매입세액 공제 비중</h3>
+          <div class="field">
+            <label for="costRate">음식 원가율</label>
+            <div class="input-wrap">
+              <input id="costRate" data-num="decimal" type="text" value="38" data-default="38" placeholder="0">
+              <span class="unit">%</span>
+            </div>
+            <p class="hint">식자재·포장재 등 원가가 월 매출에서 차지하는 비율입니다.</p>
+          </div>
+          <div class="field">
+            <label for="taxablePurchaseRate">원가 중 세금계산서 받는 과세 매입 비중</label>
+            <div class="input-wrap">
+              <input id="taxablePurchaseRate" data-num="decimal" type="text" value="35" data-default="35" placeholder="0">
+              <span class="unit">%</span>
+            </div>
+            <p class="hint">포장재·음료·가공식품 등 <b>부가세가 붙은 매입</b>의 비중입니다. 면세 농산물·축산물·수산물은 아래 <b>의제매입세액공제</b> 칸에 따로 입력하세요.</p>
+          </div>
+          <div class="only-general">
+            <label class="check" for="deemedOn">
+              <input type="checkbox" id="deemedOn" checked data-default="true">
+              <span class="txt"><strong>면세 식재료 의제매입세액공제 반영 (개인 음식점)</strong><small>과세기간 과세표준 2억 원 이하 9/109(2028.12.31까지). 한도는 반기 과세표준 1억 이하 75%·1억 초과~2억 70%·2억 초과 60%(2027.12.31까지)입니다.</small></span>
+            </label>
+            <div class="field" style="margin-top:8px">
+              <label for="deemedPurchase">월 면세 농산물·축산물·수산물 매입액</label>
+              <div class="input-wrap">
+                <input id="deemedPurchase" data-num="int" type="text" value="3,500,000" data-default="3,500,000" placeholder="0">
+                <span class="unit">원</span>
+              </div>
+              <p class="hint">쌀·채소·고기·생선 등 부가세가 면제되는 식재료의 월 매입액입니다. 이 금액 × <b>9/109</b>를 매입세액으로 공제받습니다(한도 적용).</p>
+            </div>
+          </div>
+          <label class="check" for="cardCreditOn" style="margin-top:8px">
+            <input type="checkbox" id="cardCreditOn" checked data-default="true">
+            <span class="txt"><strong>신용카드등 매출세액공제 반영 (개인사업자 1.3%)</strong><small>카드·배달 매출 × 1.3%, 연간 1,000만 원 한도(2027.12.31까지). 법인과 직전 연도 공급가액 10억 원 초과 개인사업자는 대상이 아닙니다.</small></span>
+          </label>
+        </div>
+
+        <div class="form-section">
+          <h3><span class="num">3</span>수수료와 월 고정비</h3>
+          <div class="field">
+            <label for="payRate">카드·배달 수수료율 (공급가 대비, 부가세 별도)</label>
+            <div class="input-wrap">
+              <input id="payRate" data-num="decimal" type="text" value="10" data-default="10" placeholder="0">
+              <span class="unit">%</span>
+            </div>
+            <p class="hint">배달앱 중개·결제수수료와 카드 수수료를 합친 대략의 비율입니다. 부가세 별도 금액 기준이며, 실제 지출은 여기에 부가세 10%가 붙습니다(일반과세자는 매입세액으로 공제).</p>
+          </div>
+          <div class="field">
+            <label for="fixedCost">월 고정비 (임대료·관리비·인건비 등, 부가세 별도)</label>
+            <div class="input-wrap">
+              <input id="fixedCost" data-num="int" type="text" value="9,000,000" data-default="9,000,000" placeholder="0">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">매출과 상관없이 매달 나가는 돈입니다. 주휴수당·4대보험 포함 인건비, 임대료, 관리비, 공과금, 각종 고정비를 넣으세요.</p>
+          </div>
+          <div class="field">
+            <label for="fixedTaxableRate">고정비 중 부가세 공제 가능 비중</label>
+            <div class="input-wrap">
+              <input id="fixedTaxableRate" data-num="decimal" type="text" value="20" data-default="20" placeholder="0">
+              <span class="unit">%</span>
+            </div>
+            <p class="hint">임대료·관리비·가스비 등 부가세 포함·세금계산서를 받는 비중입니다. 인건비·면세 항목은 공제 대상이 아니므로 제외하고 넣으세요.</p>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3><span class="num">4</span>손익분기 기준</h3>
+          <div class="field-row">
+            <div class="field">
+              <label for="workDays">월 영업일수</label>
+              <div class="input-wrap">
+                <input id="workDays" data-num="decimal" type="text" value="26" data-default="26" placeholder="0">
+                <span class="unit">일</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="avgTicket">평균 객단가</label>
+              <div class="input-wrap">
+                <input id="avgTicket" data-num="int" type="text" value="25,000" data-default="25,000" placeholder="0">
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint">일일 손익분기 매출을 영업일수로 나누고, 평균 객단가로 나누면 <b>하루 최소 주문 수</b>가 나옵니다.</p>
+        </div>
+      </section>
+
+      <!-- ============ 결과 ============ -->
+      <section class="panel-results" id="resultTop" aria-label="계산 결과">
+        <div class="result-hero" id="heroCard">
+          <div class="hero-top">
+            <span class="hero-label">매달 통장에 따로 떼어둘 부가세 (월 적립금)</span>
+            <span class="badge" id="resVatBadge">매출의 0%</span>
+          </div>
+          <div class="big" id="resVat">0<span class="unit">원</span></div>
+          <p class="hero-sub" id="resVatSub">—</p>
+        </div>
+
+        <div class="callout is-warn" id="vatNotice" hidden></div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-label">일일 손익분기 매출</div>
+            <div class="k-val" id="kpiDailyBep">0원</div>
+            <div class="k-sub" id="kpiDailyBepSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">일일 손익분기 주문 수</div>
+            <div class="k-val" id="kpiDailyOrders">0건</div>
+            <div class="k-sub" id="kpiDailyOrdersSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">월 손익분기 매출</div>
+            <div class="k-val" id="kpiMonthlyBep">0원</div>
+            <div class="k-sub" id="kpiMonthlyBepSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">월 예상 영업이익</div>
+            <div class="k-val" id="kpiProfit">0원</div>
+            <div class="k-sub" id="kpiProfitSub">—</div>
+          </div>
+        </div>
+
+        <div class="res-card">
+          <h2>부가세 적립금 계산 내역 <span class="sub">월 기준 · 원 단위 반올림</span></h2>
+          <div class="table-wrap">
+            <table class="kv">
+              <tbody id="vatFlowBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="res-card">
+          <h2>일일 손익분기점 계산 내역 <span class="sub">하루 최소 얼마를 팔아야 적자가 아닐까</span></h2>
+          <div class="table-wrap">
+            <table class="kv">
+              <tbody id="bepFlowBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="res-card">
+          <h2>신고·납부 일정과 모아둘 금액 <span class="sub">2027년 기준</span></h2>
+          <div class="table-wrap">
+            <table class="sched">
+              <thead>
+                <tr>
+                  <th>신고·납부 기한</th>
+                  <th>내용</th>
+                  <th>모아둘 금액 (현재 매출 기준)</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleBody"></tbody>
+            </table>
+          </div>
+          <p class="legend-note">개인 일반과세자는 4월·10월에 직전 과세기간 납부세액의 50%가 예정고지됩니다(50만 원 미만 제외). 사업이 크게 부진하면 예정신고로 바꿔 덜 낼 수 있습니다. 기한이 주말·공휴일이면 다음 영업일까지입니다.</p>
+        </div>
+
+        <div class="res-card">
+          <h2>월 매출별 부가세 적립금 <span class="sub">같은 조건 · 현재 과세 유형</span></h2>
+          <div class="table-wrap">
+            <table class="sched">
+              <thead>
+                <tr>
+                  <th>월 매출</th>
+                  <th>매출세액</th>
+                  <th>매입세액·공제</th>
+                  <th>월 적립금</th>
+                  <th>매출 대비</th>
+                  <th>연간 적립</th>
+                </tr>
+              </thead>
+              <tbody id="salesTableBody"></tbody>
+            </table>
+          </div>
+          <p class="legend-note" id="salesTableNote"></p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn is-primary" id="btnCopy">결과 복사</button>
+          <button type="button" class="btn" id="btnPrint">인쇄 / PDF</button>
+          <button type="button" class="btn" id="btnReset">입력 초기화</button>
+        </div>
+        <p class="fineprint">모든 계산은 이 브라우저 안에서만 처리됩니다. 입력값은 이 기기에만 저장되며 서버로 전송되지 않습니다.</p>
+        <p class="fineprint"><b>초보 사장의 양해 말씀</b> — 매장과 배달을 직접 운영하는 초보 사장이 정리한 계산기라 세법·계산식에 틀리거나 빠진 부분이 있을 수 있습니다. 너그럽게 이해해 주시고, 이상한 점이 있으면 알려 주세요. 결과는 참고용 추정치이며 실제 세액은 세무사·국세청 신고 안내로 확인하세요.</p>
+      </section>
+    </div>
+
+    <!-- [제휴 자리] 이 체크리스트 카드 하단(.checklist-card)에 세무·장부 서비스나 사업자 카드 등 제휴 링크를 자연스럽게 붙일 수 있습니다. -->
+    <section class="content-section" aria-labelledby="checkTitle">
+      <div class="checklist-card">
+        <div class="cl-head">
+          <h2 id="checkTitle">부가세 적립·손익분기, 이 6가지는 꼭 확인하세요</h2>
+          <span class="cl-tag">사장님 체크리스트</span>
+        </div>
+        <p class="cl-desc">부가세는 매달 조금씩 떼어두지 않으면 신고 달에 통장이 크게 흔들립니다. 공제로 챙길 돈과 적립 비율을 함께 확인하세요.</p>
+        <ul class="checklist">
+          <li><b>매달 매출의 3~6%는 부가세 통장으로</b> — 일반과세자 음식점은 매입·의제·카드 공제를 챙겨도 매출의 3~6% 안팎이 부가세로 나갑니다. 이 계산기의 <b>월 적립금</b>을 매달 자동이체나 별도 통장으로 옮겨 두세요.</li>
+          <li><b>의제매입세액공제는 개인 음식점만</b> — 면세 농산물·축산물·수산물을 사서 음식을 팔면 매입액의 <b>9/109</b>(과세기간 과세표준 2억 원 이하, 2028.12.31까지)를 공제받습니다. 법인(6/106)이나 간이과세자는 적용되지 않습니다.</li>
+          <li><b>증빙 없으면 공제도 없어요</b> — 면세 식재료도 계산서합계표·신용카드매출전표·매입자발행계산서 중 하나가 있어야 공제됩니다. 현금으로 사고 영수증을 못 받은 매입은 챙기기 어렵습니다.</li>
+          <li><b>카드 매출세액공제 1.3% 챙기기</b> — 카드·배달 매출의 1.3%(연 1,000만 원 한도, 2027.12.31까지)를 납부세액에서 공제받습니다. 매출이 30,000,000원이면 월 <b>390,000원</b>가량 줄어듭니다.</li>
+          <li><b>예정고지는 ‘선납’입니다</b> — 개인 일반과세자는 4월·10월에 직전 6개월 납부세액의 50%를 예정고지받고, 확정신고 때 기납부세액으로 차감합니다. 고지서가 왔다고 따로 신고하는 것이 아닙니다.</li>
+          <li><b>손익분기점은 매달 다시 계산</b> — 임대료·인건비·배달 수수료율·원가율이 바뀌면 하루 최소 매출도 달라집니다. 이 계산기의 <b>일일 손익분기 매출</b>을 영업판 옆에 적어 두고 하루 마감 때 비교해 보세요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="tipsTitle">
+      <h2 id="tipsTitle">숫자를 볼 때 헷갈리기 쉬운 것</h2>
+      <p class="sec-desc">부가세 적립금과 손익분기점에서 가장 자주 오해하는 부분만 골랐습니다.</p>
+      <div class="tips-grid">
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">1</span>
+          <div>
+            <h3>매출 부가세는 ‘매출 ÷ 11’</h3>
+            <p>손님이 낸 30,000,000원에는 부가세가 포함되어 있어 <b>30,000,000 ÷ 11 = 2,727,273원</b>이 매출세액입니다. 공급가액은 27,272,727원입니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">2</span>
+          <div>
+            <h3>기본 예시: 월 매출 3,000만 원이면</h3>
+            <p>원가율 38%·과세 매입 35%·면세 매입 350만 원·수수료율 10%·고정비 900만 원 기준으로 매출세액 2,727,273원에서 공제 1,530,718원을 빼면 <b>월 적립금 1,196,555원</b>(매출의 3.99%)입니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">3</span>
+          <div>
+            <h3>수수료 부가세도 돌려받아요</h3>
+            <p>배달앱 중개·결제수수료와 카드 수수료에 붙은 부가세 10%는 일반과세자라면 <b>매입세액으로 공제</b>됩니다. 수수료율 10%면 월 272,727원가량이 여기에 해당합니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">4</span>
+          <div>
+            <h3>하루 최소 매출은 ‘고정비 ÷ 공헌이익률’</h3>
+            <p>월 고정비 900만 원, 공헌이익률 48.4%면 월 손익분기 매출은 약 <b>18,603,088원</b>, 월 26일 영업 기준 하루 <b>715,503원</b>입니다. 평균 객단가 25,000원이면 하루 약 <b>28.6건</b>을 팔아야 합니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">5</span>
+          <div>
+            <h3>간이과세는 세금이 훨씬 적어요</h3>
+            <p>간이과세자는 공급대가의 1.5%에서 공제를 뺀 금액만 냅니다. 대신 매입세액 공제가 0.5%로 제한되고, 연 매출 <b>4,800만 원 미만</b>이면 납부 면제(신고는 필요), <b>1억 400만 원 이상</b>이면 일반과세자로 전환됩니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">6</span>
+          <div>
+            <h3>공제·한도는 2027년 12월 31일까지</h3>
+            <p>의제매입세액 우대 공제율 9/109는 2028년 12월 31일까지 연장됐지만, 한도(75%·70%·60%)와 카드 매출세액공제 1.3%·연 1,000만 원은 <b>2027년 12월 31일까지</b>입니다. 2028년 이후는 다시 입법·시행령을 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">자주 묻는 질문</h2>
+      <p class="sec-desc">부가세 신고·공제·손익분기 기준을 투명하게 안내합니다.</p>
+      <div class="faq">
+        <details>
+          <summary>2027년 부가세 신고 일정은 어떻게 되나요?</summary>
+          <div class="a">개인 일반과세자는 1기(2027년 1~6월)를 <b>2027년 7월 26일</b>까지, 2기(7~12월)를 <b>2028년 1월 25일</b>까지 확정신고·납부합니다. 2027년 4월 26일과 10월 25일에는 직전 과세기간 납부세액의 50%가 예정고지(50만 원 미만 제외)됩니다. 간이과세자는 2027년분을 2028년 1월 25일까지 한 번에 신고하며, 7월 26일 예정부과 고지가 있습니다.</div>
+        </details>
+        <details>
+          <summary>음식점 의제매입세액공제는 2027년에도 받을 수 있나요?</summary>
+          <div class="a">네. 개인 음식점은 해당 과세기간 과세표준이 2억 원 이하이면 면세 농산물 매입액에 <b>9/109</b>를 곱해 공제받습니다(2028년 12월 31일까지 연장). 공제 한도는 2027년 12월 31일까지 반기 과세표준 1억 원 이하 75%, 1억 초과~2억 원 이하 70%, 2억 원 초과 60%입니다. 계산서합계표·카드전표 등 증빙을 신고 때 제출해야 합니다.</div>
+        </details>
+        <details>
+          <summary>신용카드 매출세액공제는 2027년에도 유지되나요?</summary>
+          <div class="a">유지됩니다. 소매업·음식점업 등 주로 소비자에게 판매하는 개인사업자(법인과 직전 연도 공급가액 10억 원 초과 개인사업자 제외)는 카드매출전표·현금영수증·전자결제금액의 <b>1.3%</b>를 납부세액에서 공제받습니다. 연간 한도는 <b>1,000만 원</b>이며, 2027년 12월 31일까지 1년 연장되었습니다.</div>
+        </details>
+        <details>
+          <summary>일일 손익분기 매출은 어떻게 계산하나요?</summary>
+          <div class="a">공헌이익률 = 1 − 음식 원가율 − 카드·배달 수수료율 − 부가세 부담률로 구합니다. 월 고정비를 공헌이익률로 나누면 월 손익분기 매출, 이를 영업일수로 나누면 <b>일일 손익분기 매출</b>, 다시 평균 객단가로 나누면 하루 최소 주문 수가 나옵니다.</div>
+        </details>
+        <details>
+          <summary>간이과세자는 부가세를 얼마나 내나요?</summary>
+          <div class="a">간이과세자는 공급대가 × 업종별 부가가치율(음식점업 15%) × 10%(실효 1.5%)에서 매입 공제(매입 공급대가 × 0.5%)와 카드·현금영수증 매출세액공제(1.3%)를 뺀 금액을 냅니다. 연 매출 4,800만 원 미만이면 납부가 면제되지만 신고서는 제출해야 하고, 연 매출 1억 400만 원 이상이면 일반과세자 대상입니다.</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="relatedTitle">
+      <h2 id="relatedTitle">함께 보면 좋은 계산기</h2>
+      <p class="sec-desc">매출·수수료·인건비를 함께 계산해 통장에 남는 돈을 확인해 보세요.</p>
+      <div class="related-grid">
+        <a class="related-link" href="delivery-compare.html">
+          <b>배민·쿠팡이츠·요기요 배달 3사 실수령 비교 계산기</b>
+          <span>같은 주문 금액을 팔 때 3사 통장 입금액·실제 마진·실질 수수료율을 나란히 비교합니다.</span>
+        </a>
+        <a class="related-link" href="delivery.html">
+          <b>배달앱 실정산·판매가 역산 계산기</b>
+          <span>배민배달·가게배달·픽업·쿠팡이츠의 수수료·배달비·할인·부가세·원가까지 넣어 통장 입금액과 적정 판매가를 계산합니다.</span>
+        </a>
+        <a class="related-link" href="baemin-fee.html">
+          <b>2027 배민 상생요금제 수수료·정산 계산기</b>
+          <span>상생요금제 구간(7.8%·6.8%·2.0%)별 중개이용료·결제수수료·배달비와 구간별 월 수수료 차이를 비교합니다.</span>
+        </a>
+        <a class="related-link" href="labor.html">
+          <b>주휴수당·알바 총 인건비 계산기</b>
+          <span>2027년 최저시급 10,700원과 4대보험 요율로 주휴수당·사업주 부담·퇴직금 충당까지 계산합니다.</span>
+        </a>
+        <a class="related-link" href="parttime-under15.html">
+          <b>주 15시간 미만 알바 주휴수당·4대보험 계산기</b>
+          <span>주 14시간 vs 15시간 경계 비교와 2027년 고용보험 월 보수 기준(80만원) 적용을 계산합니다.</span>
+        </a>
+        <a class="related-link" href="installment.html">
+          <b>무이자 할부 vs 일시불 할인 계산기</b>
+          <span>무이자 할부의 기회비용과 일시불 할인을 원 단위까지 비교합니다.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="sources">
+        <h3>적용 기준과 출처 (기준일 2026-12-20 · 2027년 적용)</h3>
+        <ul>
+          <li>부가가치세율 10%, 일반과세자 매출세액·매입세액 공제 — <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7693&amp;mi=2269" target="_blank" rel="noopener nofollow">국세청 부가가치세 안내</a></li>
+          <li>의제매입세액공제(개인 음식점 과세표준 2억 이하 9/109, 2028.12.31까지 연장 / 한도 2027.12.31까지 75%·70%·60%) — 부가가치세법 제42조, 같은 법 시행령 제84조, <a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148969942" target="_blank" rel="noopener nofollow">정책브리핑(2026-08-12)</a></li>
+          <li>신용카드등 매출세액공제 1.3%·연 1,000만 원(2027.12.31까지 연장) — 부가가치세법 제46조, <a href="https://www.newsis.com/view/NISX20261202_0003892714" target="_blank" rel="noopener nofollow">뉴시스(2026-12-02)</a></li>
+          <li>간이과세 기준(연 매출 1억 400만 원 미만), 음식점업 부가가치율 15%, 매입 공제 0.5%, 연 4,800만 원 미만 납부 면제 — 부가가치세법 제63조·제69조, 같은 법 시행령 제111조</li>
+          <li>2027년 신고·납부 기한: 1월 25일(월)·4월 26일(월)·7월 26일(월)·10월 25일(월)·2028년 1월 25일(화) — 국세기본법 제5조(주말·공휴일 순연)</li>
+          <li>결과는 참고용 추정치입니다. 실제 세액·환급 여부는 세무사·국세청 신고 안내와 공식 고지로 확인하세요.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-top">
+      <a class="foot-brand" href="index.html"><img src="assets/img/favicon.svg" alt="" width="26" height="26">사장님 계산기</a>
+      <nav class="foot-links" aria-label="다른 계산기">
+        <a href="delivery.html">배달앱 실정산</a>
+        <a href="baemin-fee.html">배민 상생요금제</a>
+        <a href="delivery-compare.html">3사 비교</a>
+        <a href="vat-reserve.html">부가세 적립</a>
+        <a href="labor.html">주휴·인건비</a>
+        <a href="parttime-under15.html">주 15시간 미만</a>
+        <a href="installment.html">할부 vs 할인</a>
+      </nav>
+    </div>
+    <p><b>안내</b> — 계산 결과는 입력값과 공개된 요금·법령을 바탕으로 한 참고용 추정치입니다. 실제 정산·보험료·세금은 플랫폼 계약, 공단 고지, 세무 처리에 따라 달라질 수 있으니 중요한 결정 전에는 공식 자료나 전문가와 함께 확인하세요.</p>
+    <p><b>양해</b> — 매장과 배달을 운영하는 초보 사장이 정리한 계산기라 틀리거나 빠진 부분이 있을 수 있습니다. 너그럽게 이해해 주세요.</p>
+    <p><b>개인정보</b> — 모든 계산은 브라우저에서만 처리됩니다. 입력값은 서버로 전송되지 않으며, 편의를 위해 이 기기의 브라우저에만 저장됩니다(‘입력 초기화’로 삭제 가능).</p>
+    <p>기준일 2026-12-20 · 2027년 적용 · 무료 · 회원가입 없음</p>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="region" aria-label="계산 요약">
+  <div class="m-text">
+    <span class="m-main" id="mbMain">—</span>
+    <span class="m-sub" id="mbSub">—</span>
+  </div>
+  <a href="#resultTop">결과 보기</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/vat-reserve.js"></script>
+</body>
+</html>

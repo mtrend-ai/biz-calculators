@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>배민·쿠팡이츠·요기요 배달 3사 실수령 비교 계산기 | 사장님 계산기</title>
+<meta name="description" content="주문 금액·음식 원가율·배달비만 넣으면 배민배달·쿠팡이츠·요기요의 2027년 상생요금제·요금제 구간과 결제수수료·부가세 10%를 반영해 3사 건당 실수령액·실제 마진액·실질 수수료율을 한눈에 나란히 비교합니다.">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://mtrend-ai.github.io/biz-calculators/delivery-compare.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사장님 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="배민·쿠팡이츠·요기요 배달 3사 실수령 비교 계산기 — 어느 플랫폼이 더 남을까">
+<meta property="og:description" content="같은 주문 금액이라도 배민배달·쿠팡이츠·요기요 수수료·배달비·부가세가 달라 통장 입금액이 달라집니다. 3사 실수령·마진·실질 수수료율을 나란히 비교하세요.">
+<meta property="og:url" content="https://mtrend-ai.github.io/biz-calculators/delivery-compare.html">
+<meta property="og:image" content="https://mtrend-ai.github.io/biz-calculators/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="사장님 계산기 — 배민·쿠팡이츠·요기요 배달 3사 실수령 비교 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="배민·쿠팡이츠·요기요 배달 3사 실수령 비교 계산기">
+<meta name="twitter:description" content="주문 금액·원가율·배달비를 넣으면 3사 통장 입금액·실제 마진·실질 수수료율을 나란히 비교합니다.">
+<meta name="twitter:image" content="https://mtrend-ai.github.io/biz-calculators/assets/img/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "배민·쿠팡이츠·요기요 배달 3사 실수령 비교 계산기",
+      "description": "배민배달·쿠팡이츠·요기요의 2027년 상생요금제·요금제 구간, 결제수수료, 사장님 부담 배달비, 부가세 10%, 음식 원가율을 반영해 3사 건당 실수령액·실제 마진액·실질 수수료율을 나란히 비교하는 무료 웹 계산기.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "browserRequirements": "HTML5, JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "배민배달·쿠팡이츠·요기요 3사 통장 입금액(실수령액) 나란히 비교",
+        "음식 원가율 반영 실제 마진액·실질 수수료율 계산",
+        "2027년 상생요금제 구간(7.8%·6.8%·2.0%)·요기요라이트(9.7%~4.7%) 선택",
+        "부가세 10%·결제수수료(3%·우대 1.4%) 반영",
+        "주문 금액별 3사 실수령액 비교표"
+      ],
+      "publisher": { "@type": "Organization", "name": "사장님 계산기" },
+      "dateModified": "2026-12-20"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "배민·쿠팡이츠·요기요 수수료는 2027년에도 그대로인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 공개 자료 기준으로 배민배달·쿠팡이츠는 2024년 상생협의체 합의에 따른 상생요금제(상위 35% 7.8%, 35~80% 6.8%, 하위 20% 2.0%)를 2025년부터 3년간 적용하며 2027년에도 이어집니다. 요기요는 요기요라이트 기본 9.7%(요기배달 배달비 2,900원)로, 주문 성과에 따라 최저 4.7%까지 인하되고 요기패스(멤버십) 혜택 주문에는 1.2%p가 더해집니다. 실제 적용 요율은 각 사 사장님 앱에서 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "같은 주문 금액인데 왜 플랫폼마다 통장 입금액이 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "중개이용료율과 사장님 부담 배달비가 플랫폼·구간마다 다르고, 여기에 결제수수료(약 3%, 카드 우대 1.4%)와 수수료·배달비 부가세 10%가 붙기 때문입니다. 예를 들어 2027년 최저 기준 주문 25,000원·결제수수료 3%에서 배민배달·쿠팡이츠 기본 7.8%·배달비 3,100원이면 18,620원, 요기요 9.7%·배달비 2,900원이면 18,318원이 남습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "실제 마진액과 통장 입금액(실수령액)은 어떻게 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "통장 입금액은 플랫폼이 수수료·배달비·부가세를 떼고 실제로 넣어 주는 돈입니다. 실제 마진액은 여기서 음식 원가와 매출 부가세를 빼고 수수료·배달비 부가세 매입세액 공제를 더한 일반과세자 기준의 '진짜 남는 돈'입니다. 광고비·상점부담 할인·카드 매출세액공제는 별도입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "요기요가 하위 20% 구간(2.0%)보다 유리할 때도 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "있습니다. 요기요라이트 성과 인하 최저 구간은 4.7%로 요기배달 배달비가 2,900원입니다. 주문 금액이 크면 2.0% 구간(배달비 2,600원 예시)이 유리하지만, 요기요 성과 인하나 첫 주문·쿠폰 조건에 따라 달라지므로 계산기에 내 주문 금액과 실제 배달비를 넣어 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "상생요금제 구간과 배달비는 어떻게 확인하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "배민은 배민셀프서비스의 '배민배달 매출 규모 분류', 쿠팡이츠는 사장님 앱의 요금제·정산 화면, 요기요는 사장님 앱 '가게관리 > 기본설정'에서 확인할 수 있습니다. 배달비는 같은 구간이라도 지역·거리에 따라 1,900~3,400원 범위에서 달라지므로 사장님 앱의 실제 금액을 입력하세요." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "사장님 계산기", "item": "index.html" },
+        { "@type": "ListItem", "position": 2, "name": "배달 3사 실수령 비교 계산기", "item": "delivery-compare.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-compare has-mobile-bar">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html" aria-label="사장님 계산기 홈">
+      <img class="logo" src="assets/img/favicon.svg" alt="" width="32" height="32">
+      <span class="brand-text">사장님 계산기<small>통장에 남는 돈을 계산합니다</small></span>
+    </a>
+    <nav class="tabs" aria-label="계산기 메뉴">
+      <a class="tab" href="delivery.html">배달앱 정산</a>
+      <a class="tab" href="baemin-fee.html">배민 수수료</a>
+      <a class="tab is-active" href="delivery-compare.html" aria-current="page">3사 비교</a>
+      <a class="tab" href="vat-reserve.html">부가세 적립</a>
+      <a class="tab" href="labor.html">주휴·인건비</a>
+      <a class="tab" href="parttime-under15.html">15시간 미만</a>
+      <a class="tab" href="installment.html">할부 vs 할인</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <p class="eyebrow">배달 3사 비교 전용 계산기 · 2027년 기준</p>
+      <h1>배민·쿠팡이츠·요기요 배달 3사 실수령 비교 계산기</h1>
+      <p class="lead">같은 <strong>주문 금액</strong>을 팔아도 플랫폼마다 <strong>중개이용료·배달비·부가세</strong>가 달라 통장에 들어오는 돈이 달라집니다. 3사 요금제와 배달비, 음식 원가율을 넣으면 <strong>건당 실수령액·실제 마진액·실질 수수료율</strong>을 한눈에 나란히 비교합니다.</p>
+      <p class="updated"><span>기준일 2026-12-20</span><span class="dot-sep"></span><span>2027년 적용 기준</span><span class="dot-sep"></span><span>배민배달 · 쿠팡이츠 · 요기요</span><span class="dot-sep"></span><span>무료 · 회원가입 없음</span></p>
+
+      <div class="preset">
+        <span class="preset-label">3사 요금제 한 번에 맞추기</span>
+        <div class="chip-row" role="group" aria-label="3사 요금제 시나리오 선택">
+          <button type="button" class="chip is-active" data-scenario="top" aria-pressed="true">기본요금제 (최고 구간)</button>
+          <button type="button" class="chip" data-scenario="mid" aria-pressed="false">중간 구간</button>
+          <button type="button" class="chip" data-scenario="low" aria-pressed="false">최저 구간</button>
+        </div>
+        <p class="preset-note">처음에는 3사 <b>기본요금제</b>(배민·쿠팡이츠 상생요금제 7.8% / 요기요라이트 9.7%)로 계산됩니다. 아래에서 각 사 사장님 앱에서 확인한 <b>실제 구간·요금제와 배달비</b>로 바꿔 주세요. 배달비 예시값은 경기 안성 등 중소 도시 기준입니다.</p>
+      </div>
+    </div>
+
+    <div class="calc-layout">
+      <!-- ============ 입력 ============ -->
+      <section class="panel panel-inputs" aria-labelledby="inputTitle">
+        <h2 class="panel-title" id="inputTitle">주문 조건 입력 <span class="step">대표 메뉴 1개 기준</span></h2>
+
+        <div class="form-section">
+          <h3><span class="num">1</span>주문 금액과 음식 원가</h3>
+          <div class="field">
+            <label for="price">주문 금액 (고객이 보는 메뉴 가격)</label>
+            <div class="input-wrap">
+              <input id="price" data-num="int" type="text" value="25,000" data-default="25,000" placeholder="0">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">배달팁(고객 부담)을 뺀 <b>메뉴 판매가</b>입니다. 부가세 포함 금액으로 입력하세요.</p>
+          </div>
+          <div class="field">
+            <label for="costRate">음식 원가율</label>
+            <div class="input-wrap">
+              <input id="costRate" data-num="decimal" type="text" value="35" data-default="35" placeholder="0">
+              <span class="unit">%</span>
+            </div>
+            <p class="hint">식자재·포장재 등 원가가 주문 금액에서 차지하는 비율입니다. 원가율 35%면 25,000원 주문의 원가는 <b>8,750원</b>입니다.</p>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3><span class="num">2</span>결제·외부결제 수수료와 부가세</h3>
+          <div class="field">
+            <label for="payRate">결제·외부결제 수수료율</label>
+            <div class="input-wrap">
+              <input id="payRate" data-num="decimal" type="text" value="3" data-default="3" placeholder="0">
+              <span class="unit">%</span>
+            </div>
+            <p class="hint">부가세 별도. 배민 결제정산수수료·쿠팡이츠 결제대행 수수료 기준 3.0%이며, 연매출 3억 원 이하 카드 우대 적용 시 <b>1.4%</b> — <button type="button" class="link-btn" id="btnPay14">1.4% 우대 적용</button></p>
+          </div>
+          <label class="check" for="vatOnFees">
+            <input type="checkbox" id="vatOnFees" checked data-default="true">
+            <span class="txt"><strong>수수료·배달비 부가세 10% 반영</strong><small>플랫폼은 중개이용료·결제수수료·배달비에 부가세 10%를 더해 통장 입금 전에 차감합니다.</small></span>
+          </label>
+        </div>
+
+        <div class="form-section">
+          <h3><span class="num">3</span>3사 요금제·배달비</h3>
+
+          <div class="plat-setup plat-baemin">
+            <div class="ps-head"><span class="plat-dot" aria-hidden="true"></span>배민배달 <small>상생요금제</small></div>
+            <div class="field">
+              <label for="tier-baemin">요금제 구간</label>
+              <div class="input-wrap">
+                <select id="tier-baemin" data-default="78">
+                  <option value="78" selected>상생 기본(상위 35% 이내·신규) · 7.8%</option>
+                  <option value="68">상생 35% 초과~80% 이하 · 6.8%</option>
+                  <option value="20">상생 하위 20%(80% 초과) · 2.0%</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fee-baemin">사장님 부담 배달비 (1건당)</label>
+              <div class="input-wrap">
+                <input id="fee-baemin" data-num="int" type="text" value="3,100" data-default="3,100" placeholder="0">
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="plat-setup plat-coupang">
+            <div class="ps-head"><span class="plat-dot" aria-hidden="true"></span>쿠팡이츠 <small>상생요금제</small></div>
+            <div class="field">
+              <label for="tier-coupang">요금제 구간</label>
+              <div class="input-wrap">
+                <select id="tier-coupang" data-default="78">
+                  <option value="78" selected>1구간 기본(상위 35% 이내) · 7.8%</option>
+                  <option value="68a">2구간(35% 초과~50% 이하) · 6.8%</option>
+                  <option value="68b">3구간(50% 초과~80% 이하) · 6.8%</option>
+                  <option value="20">4구간(하위 20%) · 2.0%</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fee-coupang">사장님 부담 배달비 (1건당)</label>
+              <div class="input-wrap">
+                <input id="fee-coupang" data-num="int" type="text" value="3,100" data-default="3,100" placeholder="0">
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="plat-setup plat-yogiyo">
+            <div class="ps-head"><span class="plat-dot" aria-hidden="true"></span>요기요 <small>요기요라이트</small></div>
+            <div class="field">
+              <label for="tier-yogiyo">요금제</label>
+              <div class="input-wrap">
+                <select id="tier-yogiyo" data-default="97">
+                  <option value="97" selected>요기요라이트 기본 · 9.7%</option>
+                  <option value="47">요기요라이트 성과 인하(최저) · 4.7%</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fee-yogiyo">사장님 부담 배달비 (요기배달)</label>
+              <div class="input-wrap">
+                <input id="fee-yogiyo" data-num="int" type="text" value="2,900" data-default="2,900" placeholder="0">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <label class="check" for="yogiyoMembership">
+              <input type="checkbox" id="yogiyoMembership" data-default="false">
+              <span class="txt"><strong>요기패스(멤버십) 혜택 주문 +1.2%p 반영</strong><small>요기패스X 무제한 무료배달·포장 즉시할인 등 멤버십 회원 전용 혜택이 적용된 주문에만 1.2%p가 추가됩니다.</small></span>
+            </label>
+          </div>
+          <p class="hint" style="margin-top:8px">배달비는 구간·지역별 <b>1,900~3,400원</b> 범위입니다(요기배달 배달대행 이용료 2,900원). 사장님 앱의 실제 금액으로 바꿔 계산하세요. 구간을 바꾸면 배달비 예시값이 자동으로 채워집니다.</p>
+        </div>
+
+        <div class="form-section">
+          <h3><span class="num">4</span>월 환산</h3>
+          <div class="field">
+            <label for="monthlyOrders">월 주문 건수</label>
+            <div class="input-wrap">
+              <input id="monthlyOrders" data-num="int" type="text" value="300" data-default="300" placeholder="0">
+              <span class="unit">건</span>
+            </div>
+            <p class="hint">월 차이 금액과 월 마진을 계산합니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 결과 ============ -->
+      <section class="panel-results" id="resultTop" aria-label="계산 결과">
+        <div class="result-hero" id="heroCard">
+          <div class="hero-top">
+            <span class="hero-label">3사 중 통장에 가장 많이 남는 플랫폼</span>
+            <span class="badge" id="resBestBadge">1위 —</span>
+          </div>
+          <div class="big" id="resBestDeposit">0<span class="unit">원</span></div>
+          <p class="hero-sub" id="resBestSub">—</p>
+        </div>
+
+        <div class="callout is-warn" id="compareNotice" hidden></div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-label">1위 통장 입금액 (실수령)</div>
+            <div class="k-val" id="kpiBestDeposit">0원</div>
+            <div class="k-sub" id="kpiBestDepositSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">1위 실제 마진액</div>
+            <div class="k-val" id="kpiBestMargin">0원</div>
+            <div class="k-sub" id="kpiBestMarginSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">1위 실질 수수료율</div>
+            <div class="k-val" id="kpiBestFeeRate">0%</div>
+            <div class="k-sub" id="kpiBestFeeRateSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">1위 ↔ 최하위 건당 차이</div>
+            <div class="k-val" id="kpiDiff">0원</div>
+            <div class="k-sub" id="kpiDiffSub">—</div>
+          </div>
+        </div>
+
+        <div class="res-card">
+          <h2>대표 메뉴 1개 판매 — 3사 실수령·마진 비교 <span class="sub">통장 입금 기준</span></h2>
+          <div class="plat-grid" id="platCards"></div>
+          <div class="bars" id="compareBars" style="margin-top:16px"></div>
+        </div>
+
+        <div class="res-card">
+          <h2>1위 대비 얼마 차이? <span class="sub">순위·건당 차이·월 환산</span></h2>
+          <div class="table-wrap">
+            <table class="sched">
+              <thead>
+                <tr>
+                  <th>순위</th>
+                  <th>플랫폼 · 요금제</th>
+                  <th>통장 입금액</th>
+                  <th>1위 대비<br>건당 차이</th>
+                  <th>월 차이<br>(<span id="thMonthlyOrders">300</span>건)</th>
+                  <th>실제 마진액</th>
+                  <th>실질 수수료율</th>
+                  <th>수수료율 차이</th>
+                </tr>
+              </thead>
+              <tbody id="diffTableBody"></tbody>
+            </table>
+          </div>
+          <p class="legend-note" id="diffTableNote"></p>
+        </div>
+
+        <div class="res-card">
+          <h2>항목별 3사 상세 비교 <span class="sub">같은 주문 금액 · 단위: 원</span></h2>
+          <div class="table-wrap">
+            <table class="sched">
+              <thead>
+                <tr>
+                  <th>항목</th>
+                  <th>배민배달</th>
+                  <th>쿠팡이츠</th>
+                  <th>요기요</th>
+                </tr>
+              </thead>
+              <tbody id="detailTableBody"></tbody>
+            </table>
+          </div>
+          <p class="legend-note">실제 마진액 = 통장 입금액 − 음식 원가 − 매출 부가세(주문 금액 ÷ 11) + 수수료·배달비 부가세 매입세액 공제(일반과세자 기준). 상점부담 할인·광고비·카드 매출세액공제·영세 가맹점 차액 환급은 반영하지 않았습니다.</p>
+        </div>
+
+        <div class="res-card">
+          <h2>주문 금액별 3사 통장 입금액 <span class="sub">현재 요금제·배달비 기준</span></h2>
+          <div class="table-wrap">
+            <table class="sched">
+              <thead>
+                <tr>
+                  <th>주문 금액</th>
+                  <th>배민배달</th>
+                  <th>쿠팡이츠</th>
+                  <th>요기요</th>
+                  <th>가장 유리</th>
+                  <th>1·3위 차이</th>
+                </tr>
+              </thead>
+              <tbody id="priceTableBody"></tbody>
+            </table>
+          </div>
+          <p class="legend-note" id="priceTableNote"></p>
+        </div>
+
+        <div class="res-card">
+          <h2>상세 계산 흐름 <span class="sub" id="flowTitleName">1위 플랫폼</span></h2>
+          <div class="table-wrap">
+            <table class="kv">
+              <tbody id="flowBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn is-primary" id="btnCopy">결과 복사</button>
+          <button type="button" class="btn" id="btnPrint">인쇄 / PDF</button>
+          <button type="button" class="btn" id="btnReset">입력 초기화</button>
+        </div>
+        <p class="fineprint">모든 계산은 이 브라우저 안에서만 처리됩니다. 입력값은 이 기기에만 저장되며 서버로 전송되지 않습니다.</p>
+        <p class="fineprint"><b>초보 사장의 양해 말씀</b> — 매장과 배달을 직접 운영하는 초보 사장이 정리한 계산기라 요금제·계산식에 틀리거나 빠진 부분이 있을 수 있습니다. 너그럽게 이해해 주시고, 이상한 점이 있으면 알려 주세요. 결과는 참고용 추정치이며 실제 정산은 각 사 사장님 앱의 계약·정산명세서가 우선합니다.</p>
+      </section>
+    </div>
+
+    <!-- [제휴 자리] 이 체크리스트 카드 하단(.checklist-card)에 배달 매장용품·POS·사업자 카드 등 제휴 링크를 자연스럽게 붙일 수 있습니다. -->
+    <section class="content-section" aria-labelledby="checkTitle">
+      <div class="checklist-card">
+        <div class="cl-head">
+          <h2 id="checkTitle">3사 비교할 때 꼭 확인할 6가지</h2>
+          <span class="cl-tag">배달 3사 체크리스트</span>
+        </div>
+        <p class="cl-desc">중개이용료율만 보고 플랫폼을 고르면 배달비·결제수수료·부가세에서 결론이 뒤집힐 수 있습니다. 비교 전에 아래 여섯 가지를 확인하세요.</p>
+        <ul class="checklist">
+          <li><b>내 구간·요금제부터 확인</b> — 배민은 <b>배민셀프서비스 &gt; 배민배달 매출 규모 분류</b>, 쿠팡이츠는 사장님 앱 요금제 화면, 요기요는 <b>가게관리 &gt; 기본설정</b>에서 지금 적용 중인 요율을 확인합니다.</li>
+          <li><b>배달비는 지역·구간마다 다릅니다</b> — 배민배달·쿠팡이츠 사장님 부담 배달비는 <b>1,900~3,400원</b> 범위입니다. 같은 7.8% 구간이라도 500원 차이가 나면 통장 입금액이 그만큼 달라집니다.</li>
+          <li><b>결제수수료 1.4% 우대 여부</b> — 배민 결제정산수수료는 보통 3.0%지만 연매출 3억 원 이하 카드 우대(1.4%)를 받으면 건당 수수료가 크게 줄어듭니다. 쿠팡이츠는 3%로 떼고 영세·중소 차액을 환급합니다.</li>
+          <li><b>할인·쿠폰 산정 기준</b> — 배민은 상점부담 할인(2026.11 배달팁 할인 포함)을 뺀 금액이 중개이용료 기준이고, 쿠팡이츠는 중개이용료는 할인 전 판매가, 결제대행 수수료는 점주부담 할인액을 뺀 금액이 기준입니다. 이 계산기는 할인 0원을 가정합니다.</li>
+          <li><b>요기요 멤버십 주문은 +1.2%p</b> — 요기요는 기본 9.7%에서 주문 성과에 따라 최저 4.7%까지 내려가지만, 요기패스 등 멤버십 회원 전용 혜택이 적용된 주문에는 1.2%p가 더해집니다.</li>
+          <li><b>실수령액보다 실제 마진으로 비교</b> — 통장 입금액이 같아도 원가율과 매출 부가세를 빼면 실제 마진이 달라집니다. 이 계산기의 <b>실제 마진액·실질 수수료율</b>로 한 번 더 확인하세요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="tipsTitle">
+      <h2 id="tipsTitle">숫자를 볼 때 헷갈리기 쉬운 것</h2>
+      <p class="sec-desc">3사 수수료를 비교할 때 가장 자주 오해하는 부분만 골랐습니다.</p>
+      <div class="tips-grid">
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">1</span>
+          <div>
+            <h3>기본요금제 3사 비교</h3>
+            <p>주문 25,000원·원가율 35%·결제수수료 3% 기준으로 배민배달·쿠팡이츠 기본(7.8%, 배달비 3,100원)은 <b>18,620원</b>, 요기요 기본(9.7%, 배달비 2,900원)은 <b>18,318원</b>이 들어옵니다. 요기요 성과 인하 최저(4.7%)라면 <b>19,693원</b>, 배민·쿠팡이츠 하위 20%(2.0%)라면 <b>20,765원</b>까지 올라갑니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">2</span>
+          <div>
+            <h3>주문 금액이 작을수록 배달비가 더 아파요</h3>
+            <p>배달비는 주문 금액과 상관없이 건당 고정입니다. 10,000원 주문에서는 배달비 비중이 20%를 넘지만 40,000원 주문에서는 5%대로 떨어집니다. <b>주문 금액별 표</b>에서 내 평균 객단가를 확인하세요.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">3</span>
+          <div>
+            <h3>실질 수수료율은 ‘차감 합계 ÷ 주문 금액’</h3>
+            <p>중개이용료율 7.8%만 보면 낮아 보이지만, 결제수수료 3%·배달비·부가세 10%까지 더하면 25,000원 주문에서 실제로 빠지는 돈은 <b>25.5%</b>에 달합니다. 이것이 ‘실질 수수료율’입니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">4</span>
+          <div>
+            <h3>실제 마진은 매출 부가세까지 빼야 맞아요</h3>
+            <p>주문 금액에는 부가세가 포함되어 있어 나중에 <b>주문 금액 ÷ 11</b>을 매출 부가세로 내야 합니다. 대신 수수료·배달비에 붙은 부가세 10%는 일반과세자라면 매입세액으로 돌려받습니다. 이 계산기의 ‘실제 마진액’이 이 둘을 반영합니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">5</span>
+          <div>
+            <h3>요기요는 요금제가 한 가지만이 아니에요</h3>
+            <p>요기요라이트는 기본 9.7%에서 월 주문 실적에 따라 <b>최저 4.7%</b>까지 인하됩니다. 적용 요율은 매월 달라질 수 있고 가게마다 다르므로, 사장님 앱에서 확인한 현재 요율로 계산해야 정확합니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">6</span>
+          <div>
+            <h3>2027년에도 상생요금제는 이어집니다</h3>
+            <p>배민·쿠팡이츠 상생요금제(7.8%·6.8%·2.0%)는 2024년 상생협의체 합의에 따라 2025년부터 3년간 적용되어 <b>2027년에도 유지</b>됩니다. 다만 2027년 재협상과 수수료 상한 법안 논의가 진행 중이라, 바뀌면 계산기 기준일과 함께 업데이트하겠습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">자주 묻는 질문</h2>
+      <p class="sec-desc">3사 수수료 비교 기준과 계산 방법을 투명하게 안내합니다.</p>
+      <div class="faq">
+        <details>
+          <summary>배민·쿠팡이츠·요기요 수수료는 2027년에도 그대로인가요?</summary>
+          <div class="a">2026년 12월 공개 자료 기준으로 배민배달·쿠팡이츠는 2024년 상생협의체 합의에 따른 <b>상생요금제</b>(상위 35% 7.8%, 35~80% 6.8%, 하위 20% 2.0%)를 2025년부터 3년간 적용하며 <b>2027년에도 이어집니다</b>. 요기요는 요기요라이트 기본 9.7%(요기배달 배달비 2,900원)로, 주문 성과에 따라 최저 4.7%까지 인하되고 요기패스(멤버십) 혜택 주문에는 1.2%p가 더해집니다. 실제 적용 요율은 각 사 사장님 앱에서 확인하세요.</div>
+        </details>
+        <details>
+          <summary>같은 주문 금액인데 왜 플랫폼마다 통장 입금액이 다른가요?</summary>
+          <div class="a">중개이용료율과 사장님 부담 배달비가 플랫폼·구간마다 다르고, 여기에 결제수수료(약 3%, 카드 우대 1.4%)와 수수료·배달비 부가세 10%가 붙기 때문입니다. 예를 들어 2027년 기준 주문 25,000원·결제수수료 3%에서 배민배달·쿠팡이츠 기본 7.8%·배달비 3,100원이면 <b>18,620원</b>, 요기요 9.7%·배달비 2,900원이면 <b>18,318원</b>이 남습니다.</div>
+        </details>
+        <details>
+          <summary>실제 마진액과 통장 입금액(실수령액)은 어떻게 다른가요?</summary>
+          <div class="a">통장 입금액은 플랫폼이 수수료·배달비·부가세를 떼고 실제로 넣어 주는 돈입니다. <b>실제 마진액</b>은 여기서 음식 원가와 매출 부가세(주문 금액 ÷ 11)를 빼고 수수료·배달비 부가세 매입세액 공제를 더한 일반과세자 기준의 ‘진짜 남는 돈’입니다. 광고비·상점부담 할인·카드 매출세액공제는 별도입니다.</div>
+        </details>
+        <details>
+          <summary>요기요가 하위 20% 구간(2.0%)보다 유리할 때도 있나요?</summary>
+          <div class="a">있습니다. 요기요라이트 성과 인하 최저 구간은 4.7%로 요기배달 배달비가 2,900원입니다. 주문 금액이 크면 2.0% 구간(배달비 2,600원 예시)이 유리하지만, 요기요 성과 인하나 첫 주문·쿠폰 조건에 따라 달라지므로 계산기에 내 주문 금액과 실제 배달비를 넣어 확인하세요.</div>
+        </details>
+        <details>
+          <summary>상생요금제 구간과 배달비는 어떻게 확인하나요?</summary>
+          <div class="a">배민은 배민셀프서비스의 <b>배민배달 매출 규모 분류</b>, 쿠팡이츠는 사장님 앱의 요금제·정산 화면, 요기요는 사장님 앱 <b>가게관리 &gt; 기본설정</b>에서 확인할 수 있습니다. 배달비는 같은 구간이라도 지역·거리에 따라 1,900~3,400원 범위에서 달라지므로 사장님 앱의 실제 금액을 입력하세요.</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="relatedTitle">
+      <h2 id="relatedTitle">함께 보면 좋은 계산기</h2>
+      <p class="sec-desc">배달 정산·부가세·인건비를 함께 계산해 통장에 남는 돈을 확인해 보세요.</p>
+      <div class="related-grid">
+        <a class="related-link" href="delivery.html">
+          <b>배달앱 실정산·판매가 역산 계산기</b>
+          <span>배민배달·가게배달·픽업·쿠팡이츠의 수수료·배달비·할인·부가세·원가까지 넣어 통장 입금액과 적정 판매가를 계산합니다.</span>
+        </a>
+        <a class="related-link" href="baemin-fee.html">
+          <b>2027 배민 상생요금제 수수료·정산 계산기</b>
+          <span>상위 35% 7.8% · 35~80% 6.8% · 하위 20% 2.0% 구간을 골라 주문 금액별 수수료·통장 입금액과 구간별 월 수수료 차이를 비교합니다.</span>
+        </a>
+        <a class="related-link" href="vat-reserve.html">
+          <b>사장님 부가세 적립금 · 일일 손익분기점 계산기</b>
+          <span>매달 통장에 따로 떼어둘 부가세 적립금과 하루 최소 매출(손익분기)을 계산합니다.</span>
+        </a>
+        <a class="related-link" href="labor.html">
+          <b>주휴수당·알바 총 인건비 계산기</b>
+          <span>2027년 최저시급 10,700원과 4대보험 요율로 주휴수당·사업주 부담·퇴직금 충당까지 계산합니다.</span>
+        </a>
+        <a class="related-link" href="parttime-under15.html">
+          <b>주 15시간 미만 알바 주휴수당·4대보험 계산기</b>
+          <span>주 14시간 vs 15시간 경계 비교와 2027년 고용보험 월 보수 기준(80만원) 적용을 계산합니다.</span>
+        </a>
+        <a class="related-link" href="installment.html">
+          <b>무이자 할부 vs 일시불 할인 계산기</b>
+          <span>무이자 할부의 기회비용과 일시불 할인을 원 단위까지 비교합니다.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="sources">
+        <h3>적용 기준과 출처 (기준일 2026-12-20 · 2027년 적용)</h3>
+        <ul>
+          <li>배민배달 상생요금제(상위 35% 7.8% / 35~80% 6.8% / 하위 20% 2.0%, 사장님 부담 배달비 1,900~3,400원, 2025.2.26~2028.2.25 3년 적용) 및 결제정산수수료 3.0%·카드 우대 1.40% — <a href="https://ceo.baemin.com/affiliates/14477" target="_blank" rel="noopener nofollow">배민 사장님 사이트</a>, <a href="https://ceo.baemin.com/guide/13419" target="_blank" rel="noopener nofollow">지역별 할인 배달비</a></li>
+          <li>쿠팡이츠 상생요금제(1구간 기본 7.80% / 2·3구간 6.80% / 4구간 2.00%, 배달비 1,900~3,400원) 및 결제대행사 수수료 3% — <a href="https://partners.coupangeats.com/wp-content/uploads/2026/02/250401_%EC%8B%9C%ED%96%89%EC%BF%A0%ED%8C%A1%EC%9D%B4%EC%B8%A0-%EC%82%AC%EC%9E%A5%EB%8B%98-%EC%9A%94%EA%B8%88%EC%A0%9C-%EC%A0%95%EC%B1%85.pdf" target="_blank" rel="noopener nofollow">쿠팡이츠 사장님 요금제 정책</a></li>
+          <li>요기요라이트(요기배달·가게배달 9.7%부터 주문 성과에 따라 최저 4.7%, 포장 7.7%, 요기배달 배달대행 이용료 2,900원, 멤버십 회원 전용 혜택 주문 +1.2%p) — <a href="https://partner.yogiyo.co.kr/partner" target="_blank" rel="noopener nofollow">요기요 사장님 사이트</a></li>
+          <li>배민은 상점부담 할인(2026.11 배달팁 할인 포함)을 뺀 금액, 쿠팡이츠는 중개이용료 할인 전 판매가·결제대행 수수료 할인 후 금액이 기준입니다(2026.4 쿠팡이츠 약관 시정 포함).</li>
+          <li>요금·정책은 수시로 바뀔 수 있습니다. 결과는 참고용 추정치이며, 실제 정산은 사장님 앱의 계약·정산명세서가 우선합니다.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-top">
+      <a class="foot-brand" href="index.html"><img src="assets/img/favicon.svg" alt="" width="26" height="26">사장님 계산기</a>
+      <nav class="foot-links" aria-label="다른 계산기">
+        <a href="delivery.html">배달앱 실정산</a>
+        <a href="baemin-fee.html">배민 상생요금제</a>
+        <a href="delivery-compare.html">3사 비교</a>
+        <a href="vat-reserve.html">부가세 적립</a>
+        <a href="labor.html">주휴·인건비</a>
+        <a href="parttime-under15.html">주 15시간 미만</a>
+        <a href="installment.html">할부 vs 할인</a>
+      </nav>
+    </div>
+    <p><b>안내</b> — 계산 결과는 입력값과 공개된 요금·법령을 바탕으로 한 참고용 추정치입니다. 실제 정산·보험료·세금은 플랫폼 계약, 공단 고지, 세무 처리에 따라 달라질 수 있으니 중요한 결정 전에는 공식 자료나 전문가와 함께 확인하세요.</p>
+    <p><b>양해</b> — 매장과 배달을 운영하는 초보 사장이 정리한 계산기라 틀리거나 빠진 부분이 있을 수 있습니다. 너그럽게 이해해 주세요.</p>
+    <p><b>개인정보</b> — 모든 계산은 브라우저에서만 처리됩니다. 입력값은 서버로 전송되지 않으며, 편의를 위해 이 기기의 브라우저에만 저장됩니다(‘입력 초기화’로 삭제 가능).</p>
+    <p>기준일 2026-12-20 · 2027년 적용 · 무료 · 회원가입 없음</p>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="region" aria-label="계산 요약">
+  <div class="m-text">
+    <span class="m-main" id="mbMain">—</span>
+    <span class="m-sub" id="mbSub">—</span>
+  </div>
+  <a href="#resultTop">결과 보기</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/delivery-compare.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>주휴수당·알바 총 인건비 계산기 | 사장님 실제 부담 한눈에 | 사장님 계산기</title>
-<meta name="description" content="시급과 주 근무시간만 넣으면 주휴수당, 알바 실수령액, 사업주 4대보험(2026년 요율), 퇴직금·연차 충당금까지 포함한 사장님 총 인건비를 한눈에 계산합니다.">
+<meta name="description" content="시급과 주 근무시간만 넣으면 주휴수당, 알바 실수령액, 사업주 4대보험(2027년 요율), 퇴직금·연차 충당금까지 포함한 사장님 총 인건비를 한눈에 계산합니다.">
 <meta name="theme-color" content="#0f172a">
 <link rel="canonical" href="https://mtrend-ai.github.io/biz-calculators/labor.html">
 <meta property="og:type" content="website">
@@ -32,7 +32,7 @@
     {
       "@type": "WebApplication",
       "name": "주휴수당·알바 총 인건비 계산기",
-      "description": "시급과 주 근무시간으로 주휴수당, 알바 실수령액, 사업주 4대보험(2026년 요율), 퇴직금·연차유급휴가 월 충당금까지 포함한 사장님 총 인건비를 계산하는 무료 웹 계산기.",
+      "description": "시급과 주 근무시간으로 주휴수당, 알바 실수령액, 사업주 4대보험(2027년 요율), 퇴직금·연차유급휴가 월 충당금까지 포함한 사장님 총 인건비를 계산하는 무료 웹 계산기.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any (웹 브라우저)",
       "browserRequirements": "HTML5, JavaScript",
@@ -45,7 +45,7 @@
         "사장님 부담 총 인건비 (사업주 4대보험·부담금)",
         "퇴직금·연차유급휴가 월 충당금",
         "5인 이상/미만 사업장 구분",
-        "2026년 요율 반영 · 2027년 예상 요율 미리 계산"
+        "2027년 최저시급 10,700원·4대보험 요율 반영 · 2026년 요율 비교"
       ],
       "publisher": { "@type": "Organization", "name": "사장님 계산기" },
       "dateModified": "2026-12-20"
@@ -66,7 +66,12 @@
         {
           "@type": "Question",
           "name": "4대보험 사업주 부담은 얼마나 되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "2026년 기준 사업주 부담은 국민연금 4.75%, 건강보험 3.595%, 장기요양(건강보험료의 13.14%), 고용보험 1.15%(실업급여 0.9% + 고용안정·직업능력개발 0.25%), 산재보험(도소매·음식·숙박업 0.86%), 임금채권보장 부담금 0.09%입니다. 산재보험료율은 업종별로 다릅니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "2027년 기준 사업주 부담은 국민연금 5.0%, 건강보험 3.595%, 장기요양(건강보험료의 13.90%), 고용보험 1.25%(실업급여 1.0% + 고용안정·직업능력개발 0.25%, 실업급여 인상분은 시행령 개정안), 산재보험(도소매·음식·숙박업 0.86%), 임금채권보장 부담금 0.09%입니다. 산재보험료율은 업종별로 다릅니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 4대보험은 2026년과 무엇이 달라지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "국민연금은 9.5%에서 10.0%(근로자·사업주 각 5.0%)로 확정 인상됩니다. 건강보험은 7.19%로 동결됐고, 장기요양보험료율은 건강보험료의 13.14%에서 13.90%(소득 대비 0.9994%)로 인상이 의결됐습니다(시행령 국무회의 의결, 공포 전). 고용보험 실업급여는 1.8%에서 2.0%(각 1.0%)로 올리는 시행령 개정안이 입법예고되어 있습니다. 산재보험은 도소매·음식·숙박업 0.86%로 2026년과 같습니다." }
         },
         {
           "@type": "Question",
@@ -98,6 +103,8 @@
     <nav class="tabs" aria-label="계산기 메뉴">
       <a class="tab" href="delivery.html">배달앱 정산</a>
       <a class="tab" href="baemin-fee.html">배민 수수료</a>
+      <a class="tab" href="delivery-compare.html">3사 비교</a>
+      <a class="tab" href="vat-reserve.html">부가세 적립</a>
       <a class="tab is-active" href="labor.html" aria-current="page">주휴·인건비</a>
       <a class="tab" href="parttime-under15.html">15시간 미만</a>
       <a class="tab" href="installment.html">할부 vs 할인</a>
@@ -111,7 +118,7 @@
       <p class="eyebrow">사장님·알바 모두를 위한 계산기</p>
       <h1>주휴수당·알바 총 인건비 계산기</h1>
       <p class="lead">시급과 주 근무시간만 넣으면 <strong>주휴수당</strong>과 <strong>알바 실수령액</strong>, 그리고 사장님이 실제로 부담하는 <strong>총 인건비(주휴수당 + 사업주 4대보험 + 퇴직금·연차 충당금)</strong>를 한눈에 비교할 수 있습니다.</p>
-      <p class="updated"><span>기준일 2026-12-20</span><span class="dot-sep"></span><span>2026년 최저시급 10,320원</span><span class="dot-sep"></span><span>2026년 4대보험 요율</span></p>
+      <p class="updated"><span>기준일 2026-12-20</span><span class="dot-sep"></span><span>2027년 적용 기준</span><span class="dot-sep"></span><span>2027년 최저시급 10,700원</span><span class="dot-sep"></span><span>2027년 4대보험 요율</span></p>
     </div>
 
     <div class="calc-layout">
@@ -124,10 +131,10 @@
           <div class="field">
             <label for="hourlyWage">시급</label>
             <div class="input-wrap">
-              <input id="hourlyWage" data-num="int" type="text" value="10,320" data-default="10,320" placeholder="0">
+              <input id="hourlyWage" data-num="int" type="text" value="10,700" data-default="10,700" placeholder="0">
               <span class="unit">원</span>
             </div>
-            <p class="hint">2026년 최저시급은 <b>10,320원</b>입니다. — <button type="button" class="link-btn" id="btnMinWage">최저시급 적용</button></p>
+            <p class="hint">2027년 최저시급은 <b>10,700원</b>(월 환산 2,236,300원, 209시간 기준)입니다. — <button type="button" class="link-btn" id="btnMinWage">최저시급 적용</button></p>
           </div>
           <div class="field">
             <label for="weeklyHours">1주 소정근로시간</label>
@@ -201,16 +208,16 @@
         </div>
 
         <details class="adv">
-          <summary>요율 상세 · 2026년 기준 (고급)</summary>
+          <summary>요율 상세 · 2027년 기준 (고급)</summary>
           <div class="adv-body">
             <div class="field-row">
               <div class="field">
                 <label for="npEmp">국민연금 근로자</label>
-                <div class="input-wrap"><input id="npEmp" data-num="decimal" type="text" value="4.75" data-default="4.75"><span class="unit">%</span></div>
+                <div class="input-wrap"><input id="npEmp" data-num="decimal" type="text" value="5" data-default="5"><span class="unit">%</span></div>
               </div>
               <div class="field">
                 <label for="npEmpr">국민연금 사업주</label>
-                <div class="input-wrap"><input id="npEmpr" data-num="decimal" type="text" value="4.75" data-default="4.75"><span class="unit">%</span></div>
+                <div class="input-wrap"><input id="npEmpr" data-num="decimal" type="text" value="5" data-default="5"><span class="unit">%</span></div>
               </div>
             </div>
             <div class="field-row">
@@ -225,16 +232,16 @@
             </div>
             <div class="field">
               <label for="ltcRate">장기요양보험 (건강보험료의 %)</label>
-              <div class="input-wrap"><input id="ltcRate" data-num="decimal" type="text" value="13.14" data-default="13.14"><span class="unit">%</span></div>
+              <div class="input-wrap"><input id="ltcRate" data-num="decimal" type="text" value="13.90" data-default="13.90"><span class="unit">%</span></div>
             </div>
             <div class="field-row">
               <div class="field">
                 <label for="uiEmp">고용보험 근로자</label>
-                <div class="input-wrap"><input id="uiEmp" data-num="decimal" type="text" value="0.9" data-default="0.9"><span class="unit">%</span></div>
+                <div class="input-wrap"><input id="uiEmp" data-num="decimal" type="text" value="1.0" data-default="1.0"><span class="unit">%</span></div>
               </div>
               <div class="field">
                 <label for="uiEmpr">고용보험 사업주(실업급여)</label>
-                <div class="input-wrap"><input id="uiEmpr" data-num="decimal" type="text" value="0.9" data-default="0.9"><span class="unit">%</span></div>
+                <div class="input-wrap"><input id="uiEmpr" data-num="decimal" type="text" value="1.0" data-default="1.0"><span class="unit">%</span></div>
               </div>
             </div>
             <div class="field-row">
@@ -253,13 +260,14 @@
             </div>
             <label class="check" for="includeWageClaim" style="margin-top:8px">
               <input type="checkbox" id="includeWageClaim" checked data-default="true">
-              <span class="txt"><strong>임금채권보장 부담금 포함</strong><small>2026년부터 0.09%로 인상된 사업주 부담금입니다.</small></span>
+              <span class="txt"><strong>임금채권보장 부담금 포함</strong><small>2026년부터 0.09%로 인상되어 2027년에도 유지되는 사업주 부담금입니다.</small></span>
             </label>
             <div class="field-row" style="margin-top:12px">
-              <button type="button" class="adv-btn" id="btnRate2026">2026년 요율로 되돌리기</button>
-              <button type="button" class="adv-btn" id="btnRate2027">2027년 예상 적용 (국민연금 각 5%)</button>
+              <button type="button" class="adv-btn" id="btnRate2027">2027년 요율로 되돌리기</button>
+              <button type="button" class="adv-btn" id="btnRate2026">2026년 요율로 보기</button>
+              <button type="button" class="adv-btn" id="btnUi18">고용보험 1.8% 기준 (공포 전 현행)</button>
             </div>
-            <p class="mini-note">2026년: 국민연금 9.5%(각 4.75%) · 건강보험 7.19%(각 3.595%) · 장기요양 건강보험료의 13.14% · 고용보험 실업급여 1.8%(각 0.9%) + 고용안정 0.25%(150인 미만) · 산재 도소매·음식·숙박업 0.8% + 출퇴근재해 0.06%. 2027년 1월부터 국민연금은 10%(각 5.0%)로 인상 예정이고 건강보험료율은 7.19% 동결이 확정됐습니다. 산재보험료율은 실제 업종·개별실적요율에 따라 다릅니다.</p>
+            <p class="mini-note"><b>2027년(기본값):</b> 국민연금 10%(각 5.0%, 법률 확정) · 건강보험 7.19%(각 3.595%, 동결 확정) · 장기요양 건강보험료의 13.90%(장기요양위원회 의결·시행령 국무회의 의결, 공포 전) · 고용보험 실업급여 2.0%(각 1.0%, 시행령 개정안 입법예고·공포 전) + 고용안정 0.25%(150인 미만) · 산재 도소매·음식·숙박업 0.8% + 출퇴근재해 0.06% = 0.86%(2027년 고시안 행정예고, 2026년과 동일) · 임금채권보장 0.09%. 기준소득월액 상·하한은 2026.7~2027.6 기준 410,000~6,590,000원이며 2027년 7월 이후는 고시 전입니다. 산재보험료율은 실제 업종·개별실적요율에 따라 다릅니다.</p>
           </div>
         </details>
       </section>
@@ -343,6 +351,7 @@
           <button type="button" class="btn" id="btnReset">입력 초기화</button>
         </div>
         <p class="fineprint">모든 계산은 이 브라우저 안에서만 처리됩니다. 입력값은 이 기기에만 저장되며 서버로 전송되지 않습니다. 10원 미만 절사·원 단위 반올림 때문에 공단 고지액과 수십 원 차이가 날 수 있습니다.</p>
+        <p class="fineprint"><b>초보 사장의 양해 말씀</b> — 매장과 배달을 직접 운영하는 초보 사장이 정리한 계산기라 틀리거나 빠진 부분이 있을 수 있습니다. 너그럽게 이해해 주세요. 결과는 참고용 추정치이며 실제 보험료·세금은 공단 고지와 노무 상담으로 확인하세요.</p>
       </section>
     </div>
 
@@ -357,7 +366,7 @@
         <ul class="checklist">
           <li><b>주 15시간 기준</b> — 4주 평균 주 소정근로시간이 15시간 미만이면 주휴수당·퇴직금·연차유급휴가 대상이 아닙니다. 계약서에 적은 ‘소정근로시간’이 기준입니다.</li>
           <li><b>근로계약서 서면 작성·교부</b> — 시급, 근무시간, 근무일, 주휴일, 연차 등을 적어 근로자에게 한 부는 반드시 줍니다(미교부 시 과태료).</li>
-          <li><b>최저시급 10,320원 이상</b> — 2026년 최저임금은 시급 10,320원(월 209시간 기준 2,156,880원)입니다. 주휴수당을 포함해도 시급 환산이 최저임금 이상이어야 합니다.</li>
+          <li><b>최저시급 10,700원 이상</b> — 2027년 최저임금은 시급 10,700원(월 209시간 기준 2,236,300원)입니다. 주휴수당을 포함해도 시급 환산이 최저임금 이상이어야 합니다.</li>
           <li><b>4대보험 취득신고 기한</b> — 건강보험은 사유 발생일부터 14일 이내, 국민연금·고용·산재는 사유 발생 달의 다음 달 15일까지 신고합니다.</li>
           <li><b>월 60시간 미만 단시간 근로자</b> — 국민연금·건강보험은 직장가입 대상에서 제외될 수 있지만, 고용보험·산재보험은 적용됩니다. 공단(1355·1577-1000)에 확인하세요.</li>
           <li><b>임금명세서 교부</b> — 5인 미만 포함 모든 사업장에서 임금 지급 시 항목별 금액(주휴수당·4대보험 공제 등)을 적은 임금명세서를 교부해야 합니다.</li>
@@ -400,8 +409,8 @@
         <div class="tip">
           <span class="t-ico" aria-hidden="true">5</span>
           <div>
-            <h3>2027년 국민연금 인상 예정</h3>
-            <p>2027년 1월부터 국민연금 요율이 9.5%에서 <b>10%(근로자·사업주 각 5.0%)</b>로 오릅니다. 요율 상세의 ‘2027년 예상 적용’ 버튼으로 내년 인건비를 미리 계산해 볼 수 있습니다.</p>
+            <h3>2027년 4대보험, 이것이 바뀝니다</h3>
+            <p>2027년 1월부터 국민연금이 9.5%→<b>10%(각 5.0%)</b>로 오르고, 장기요양은 건강보험료의 13.14%→<b>13.90%</b>로 오릅니다. 고용보험 실업급여는 1.8%→<b>2.0%(각 1.0%)</b> 인상안이 입법예고(공포 전)되어 있습니다. 요율 상세에서 2026년·고용보험 1.8% 기준과 비교해 볼 수 있습니다.</p>
           </div>
         </div>
         <div class="tip">
@@ -428,7 +437,11 @@
         </details>
         <details>
           <summary>4대보험 사업주 부담은 얼마나 되나요?</summary>
-          <div class="a">2026년 기준 사업주 부담은 국민연금 4.75%, 건강보험 3.595%, 장기요양(건강보험료의 13.14%), 고용보험 1.15%(실업급여 0.9% + 고용안정·직업능력개발 0.25%), 산재보험(도소매·음식·숙박업 0.86%), 임금채권보장 부담금 0.09%입니다. 산재보험료율은 업종별로 다르니 ‘요율 상세’에서 실제 요율로 바꿔 계산하세요.</div>
+          <div class="a">2027년 기준 사업주 부담은 국민연금 <b>5.0%</b>, 건강보험 3.595%, 장기요양(건강보험료의 <b>13.90%</b>), 고용보험 <b>1.25%</b>(실업급여 1.0% + 고용안정·직업능력개발 0.25%), 산재보험(도소매·음식·숙박업 0.86%), 임금채권보장 부담금 0.09%입니다. 고용보험 실업급여 2.0%와 장기요양 13.90%는 2026-12-20 기준 시행령 공포 전(개정안·의결)이므로 확정 시 변동될 수 있습니다. 산재보험료율은 업종별로 다르니 ‘요율 상세’에서 실제 요율로 바꿔 계산하세요.</div>
+        </details>
+        <details>
+          <summary>2027년 4대보험은 2026년과 무엇이 달라지나요?</summary>
+          <div class="a">국민연금은 법 개정 일정에 따라 9.5%에서 <b>10.0%(근로자·사업주 각 5.0%)</b>로 확정 인상됩니다. 건강보험은 7.19%로 동결됐고, 장기요양보험료율은 건강보험료의 13.14%에서 <b>13.90%</b>(소득 대비 0.9994%)로 인상이 의결됐습니다(시행령 국무회의 의결, 공포 전). 고용보험 실업급여는 1.8%에서 <b>2.0%(각 1.0%)</b>로 올리는 시행령 개정안이 입법예고되어 있습니다. 산재보험은 도소매·음식·숙박업 0.86%로 2026년과 같습니다.</div>
         </details>
         <details>
           <summary>퇴직금과 연차 충당금은 어떻게 계산했나요?</summary>
@@ -439,25 +452,34 @@
 
     <section class="content-section" aria-labelledby="relatedTitle">
       <h2 id="relatedTitle">주 15시간 미만 알바라면</h2>
-      <p class="sec-desc">주휴수당 경계선(14시간 vs 15시간)과 초단시간 고용보험·산재보험 적용을 전용 페이지에서 비교할 수 있습니다.</p>
+      <p class="sec-desc">주휴수당 경계선(14시간 vs 15시간)과 2027년 고용보험 월 보수 기준(80만 원) 적용을 전용 페이지에서 비교할 수 있습니다.</p>
       <div class="related-grid">
         <a class="related-link" href="parttime-under15.html">
           <b>주 15시간 미만 알바 주휴수당·4대보험 계산기</b>
-          <span>주 14시간 vs 15시간의 월 인건비 차이와 3개월 이상 초단시간 근로자의 고용보험·산재보험 적용을 한눈에 계산합니다.</span>
+          <span>주 14시간 vs 15시간의 월 인건비 차이와 2027년 고용보험 월 보수 기준·산재보험 적용을 한눈에 계산합니다.</span>
         </a>
         <a class="related-link" href="baemin-fee.html">
-          <b>2026 배민 상생요금제 수수료·정산 계산기</b>
+          <b>2027 배민 상생요금제 수수료·정산 계산기</b>
           <span>배민 상생요금제 구간(7.8%·6.8%·2.0%)별 중개이용료·결제수수료·배달비와 구간별 월 수수료 차이를 비교합니다.</span>
+        </a>
+        <a class="related-link" href="vat-reserve.html">
+          <b>사장님 부가세 적립금 · 일일 손익분기점 계산기</b>
+          <span>월 매출·매입세액 공제·고정비로 매달 떼어둘 부가세와 하루 최소 매출(손익분기)을 계산합니다.</span>
+        </a>
+        <a class="related-link" href="delivery-compare.html">
+          <b>배민·쿠팡이츠·요기요 배달 3사 실수령 비교 계산기</b>
+          <span>같은 주문 금액을 팔 때 3사 통장 입금액·실제 마진·실질 수수료율을 나란히 비교합니다.</span>
         </a>
       </div>
     </section>
 
     <section class="content-section">
       <div class="sources">
-        <h3>적용 기준과 출처 (기준일 2026-12-20)</h3>
+        <h3>적용 기준과 출처 (기준일 2026-12-20 · 2027년 적용)</h3>
         <ul>
-          <li>2026년 최저임금 시급 10,320원(월 2,156,880원, 209시간 기준) — <a href="https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20250800898" target="_blank" rel="noopener nofollow">고용노동부</a></li>
-          <li>2026년 4대보험료율: 국민연금 9.5%(근로자·사용자 각 4.75%), 건강보험 7.19%(각 3.595%), 노인장기요양보험(건강보험료의 13.14%), 고용보험 실업급여 1.8%(각 0.9%), 산재보험 사용자 전액 부담 — <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0097M0.do" target="_blank" rel="noopener nofollow">국민연금공단</a></li>
+          <li>2027년 최저임금 시급 10,700원(월 2,236,300원, 209시간 기준) — <a href="https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4774" target="_blank" rel="noopener nofollow">최저임금위원회·고용노동부고시 제2026-60호</a></li>
+          <li>2027년 4대보험료율: 국민연금 10.0%(근로자·사용자 각 5.0%, 국민연금법 부칙으로 확정), 건강보험 7.19%(각 3.595%, 2026.9.8 건강보험정책심의위원회 동결), 노인장기요양보험(건강보험료의 13.90%, 2026.10.30 장기요양위원회 의결·시행령 국무회의 의결 2026.12.17, 공포 전), 고용보험 실업급여 2.0%(각 1.0%, 시행령 개정안 입법예고·공포 전) + 고용안정·직업능력개발 0.25%, 산재보험 도소매·음식·숙박업 0.8%+출퇴근재해 0.06%(2027년 고시안 행정예고, 2026년과 동일) — <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0097M0.do" target="_blank" rel="noopener nofollow">국민연금공단</a>, <a href="https://www.mohw.go.kr/gallery.es?act=view&amp;b_list=12&amp;bid=0003&amp;list_no=380579&amp;mid=a10606030000" target="_blank" rel="noopener nofollow">보건복지부 장기요양위원회</a></li>
+          <li>국민연금 기준소득월액 하한·상한 410,000~6,590,000원(2026.7~2027.6, 2027.7 이후는 고시 전), 건강보험료 상·하한 고시는 2027년분 발표 전이어서 2026년 값(월 10,080~4,591,740원)을 기준으로 계산합니다.</li>
           <li>주휴수당 요건(4주 평균 주 15시간 이상, 소정근로일 개근, 5인 미만 사업장에도 적용) — <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202408261129180740838" target="_blank" rel="noopener nofollow">고용노동부 빠른인터넷상담</a></li>
           <li>결과는 참고용 추정치입니다. 실제 보험료·세금은 공단 고지와 세무·노무 상담으로 확인하세요.</li>
         </ul>
@@ -473,14 +495,17 @@
       <nav class="foot-links" aria-label="다른 계산기">
         <a href="delivery.html">배달앱 실정산</a>
         <a href="baemin-fee.html">배민 상생요금제</a>
+        <a href="delivery-compare.html">3사 비교</a>
+        <a href="vat-reserve.html">부가세 적립</a>
         <a href="labor.html">주휴·인건비</a>
         <a href="parttime-under15.html">주 15시간 미만</a>
         <a href="installment.html">할부 vs 할인</a>
       </nav>
     </div>
     <p><b>안내</b> — 계산 결과는 입력값과 공개된 요금·법령을 바탕으로 한 참고용 추정치입니다. 실제 정산·보험료·세금은 플랫폼 계약, 공단 고지, 세무 처리에 따라 달라질 수 있으니 중요한 결정 전에는 공식 자료나 전문가와 함께 확인하세요.</p>
+    <p><b>양해</b> — 매장과 배달을 운영하는 초보 사장이 정리한 계산기라 틀리거나 빠진 부분이 있을 수 있습니다. 너그럽게 이해해 주세요.</p>
     <p><b>개인정보</b> — 모든 계산은 브라우저에서만 처리됩니다. 입력값은 서버로 전송되지 않으며, 편의를 위해 이 기기의 브라우저에만 저장됩니다(‘입력 초기화’로 삭제 가능).</p>
-    <p>기준일 2026-12-20 · 무료 · 회원가입 없음</p>
+    <p>기준일 2026-12-20 · 2027년 적용 · 무료 · 회원가입 없음</p>
   </div>
 </footer>
 
