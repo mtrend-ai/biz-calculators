@@ -168,6 +168,73 @@
   width: 14px;
   height: 14px;
 }
+/* 배너 광고 · 스폰서 모집 슬롯 */
+.ad-slot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  background: var(--surface);
+  border: 1px dashed var(--warn-line);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.ad-slot-ico {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  display: grid;
+  place-items: center;
+}
+.ad-slot-ico svg {
+  width: 21px;
+  height: 21px;
+}
+.ad-slot-text {
+  flex: 1 1 240px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ad-slot h2 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.ad-slot-desc {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.ad-slot-btn {
+  margin-left: auto;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ad-slot-btn:hover {
+  background: var(--accent-ink);
+}
+.ad-slot-btn svg {
+  width: 14px;
+  height: 14px;
+}
 </style>
 <script type="application/ld+json">
 {
@@ -477,6 +544,21 @@
         </a>
       </div>
       <p class="partner-slot-note">일부 링크는 제휴 링크로, 추천을 통해 가입 시 운영자에게 소정의 수수료가 지급될 수 있습니다.</p>
+    </section>
+
+    <section class="content-section" aria-labelledby="adSlotTitle">
+      <div class="ad-slot">
+        <span class="ad-slot-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M14 8a5 5 0 0 1 0 8"/><path d="M17 5a9 9 0 0 1 0 14"/></svg>
+        </span>
+        <div class="ad-slot-text">
+          <h2 id="adSlotTitle">이 자리에 사장님 대상 서비스를 소개해 보세요 (배너 광고 · 제휴 모집)</h2>
+          <p class="ad-slot-desc">자영업자·실무 방문자가 찾는 페이지입니다. 상단 띠 배너(월 5만 원) · 추천 카드 배너(월 9만 원) · 1주 무료 테스트 노출 협의 가능.</p>
+        </div>
+        <a class="ad-slot-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfax7p4cJbgPzBzXBObIC17jljGrnyxjvDEOmFDYaV_eaYI-g/viewform" target="_blank" rel="noopener noreferrer">광고 · 제휴 문의하기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
     </section>
 
     <section class="content-section" aria-labelledby="pickleInviteTitle">
