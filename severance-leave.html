@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>퇴직금·연차수당 정산 계산기 | 평균임금·통상임금 비교 2027 | 사장님 계산기</title>
+<meta name="description" content="입사일·퇴사일, 주 소정근로시간, 최근 3개월 급여·상여, 5인 이상·미만 구분을 넣으면 2027년 기준 퇴직금(평균임금 vs 통상임금 하한 자동 비교)과 미사용 연차일수·연차수당을 한 번에 정산합니다.">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://mtrend-ai.github.io/biz-calculators/severance-leave.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사장님 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="퇴직금·연차수당 정산 계산기 — 평균임금·통상임금 자동 비교">
+<meta property="og:description" content="최근 3개월 급여·상여로 퇴직금(평균임금·통상임금 중 큰 값)과 미사용 연차수당을 2027년 기준으로 정산합니다. 주 15시간·1년·5인 이상 경계 자동 반영.">
+<meta property="og:url" content="https://mtrend-ai.github.io/biz-calculators/severance-leave.html">
+<meta property="og:image" content="https://mtrend-ai.github.io/biz-calculators/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="사장님 계산기 — 퇴직금·연차수당 정산 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="퇴직금·연차수당 정산 계산기 — 평균임금·통상임금 자동 비교">
+<meta name="twitter:description" content="최근 3개월 급여·상여로 퇴직금과 미사용 연차수당을 2027년 기준으로 정산하는 무료 웹 계산기.">
+<meta name="twitter:image" content="https://mtrend-ai.github.io/biz-calculators/assets/img/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "퇴직금·연차수당 정산 계산기",
+      "description": "입사일·퇴사일, 주 소정근로시간, 최근 3개월 급여·상여, 5인 이상·미만 구분으로 퇴직금(평균임금 vs 통상임금 하한 자동 비교)과 미사용 연차수당을 계산하는 무료 웹 계산기.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "browserRequirements": "HTML5, JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "퇴직금 계산 (평균임금 × 30일 × 재직일수/365)",
+        "평균임금 vs 통상임금 하한 자동 비교 (근로기준법 제2조②)",
+        "최근 3개월 총일수(89~92일) 자동 계산",
+        "정기상여금 12개월 합계의 3/12 반영",
+        "미사용 연차일수·연차수당 계산 (1년 미만 월 1일, 1년 이상 15일, 최대 25일)",
+        "주 15시간·1년·5인 이상 경계 자동 안내, 2027년 최저시급 10,700원 확인"
+      ],
+      "publisher": { "@type": "Organization", "name": "사장님 계산기" },
+      "dateModified": "2026-12-27"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "퇴직금은 누구에게 얼마가 발생하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "4주를 평균한 1주 소정근로시간이 15시간 이상이고 1년 이상 계속 근로한 근로자에게 퇴직금이 발생합니다. 금액은 1일 평균임금 × 30일 × (재직일수 ÷ 365)이며, 5인 미만 사업장에도 적용됩니다(근로자퇴직급여 보장법 제4조·제8조)." }
+        },
+        {
+          "@type": "Question",
+          "name": "평균임금과 통상임금 중 무엇으로 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "원칙은 평균임금입니다. 평균임금은 퇴직일 이전 3개월 동안 지급된 임금 총액을 그 기간의 총일수(89~92일)로 나눈 금액이고, 이것이 통상임금보다 적으면 근로기준법 제2조②에 따라 통상임금을 평균임금으로 합니다. 통상임금은 정기적·일률적으로 지급하기로 정한 임금으로, 월 급여를 월 소정근로시간(주 40시간이면 209시간)으로 나눈 시급을 기준으로 계산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "1년 미만 근로자의 연차는 며칠인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "상시 5인 이상 사업장에서 주 15시간 이상 근로자는 계속 근로 1년 미만 동안 1개월 개근 시 1일의 유급휴가가 발생하며 최대 11일입니다. 1년 이상 근속하면 연 15일이 발생하고, 3년 이상부터는 최초 1년을 초과하는 2년마다 1일씩 가산되어 최대 25일입니다(근로기준법 제60조)." }
+        },
+        {
+          "@type": "Question",
+          "name": "5인 미만 사업장도 연차수당을 줘야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "연차유급휴가는 상시 5명 이상 사업장에만 적용하는 근로기준법 규정이라 5인 미만 사업장에는 의무가 없고, 연차수당도 지급할 법적 의무가 없습니다. 다만 퇴직금과 주휴수당은 5인 미만에도 적용됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "미사용 연차수당은 어떻게 계산하고 언제 주나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "연차수당은 미사용 일수 × 1일 소정근로시간 × 통상임금 시급으로 계산합니다. 근로자가 연차를 사용하지 못한 것이 사용자의 귀책사유이거나 퇴직으로 사용하지 못한 경우에는 미사용 연차수당을 지급해야 하며, 퇴직금은 퇴직일부터 14일 이내에 지급합니다(당사자 합의로 연장 가능)." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "사장님 계산기", "item": "index.html" },
+        { "@type": "ListItem", "position": 2, "name": "퇴직금·연차수당 정산 계산기", "item": "severance-leave.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-sl has-mobile-bar">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html" aria-label="사장님 계산기 홈">
+      <img class="logo" src="assets/img/favicon.svg" alt="" width="32" height="32">
+      <span class="brand-text">사장님 계산기<small>통장에 남는 돈을 계산합니다</small></span>
+    </a>
+    <nav class="tabs" aria-label="계산기 메뉴">
+      <a class="tab" href="delivery.html">배달앱 정산</a>
+      <a class="tab" href="baemin-fee.html">배민 수수료</a>
+      <a class="tab" href="delivery-compare.html">3사 비교</a>
+      <a class="tab" href="vat-reserve.html">부가세 적립</a>
+      <a class="tab" href="simplified-vs-general.html">간이vs일반</a>
+      <a class="tab" href="labor.html">주휴·인건비</a>
+      <a class="tab" href="parttime-under15.html">15시간 미만</a>
+      <a class="tab is-active" href="severance-leave.html" aria-current="page">퇴직·연차</a>
+      <a class="tab" href="installment.html">할부 vs 할인</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <p class="eyebrow">퇴사 정산 전용 계산기 · 2027년 기준</p>
+      <h1>퇴직금·연차수당 정산 계산기</h1>
+      <p class="lead">입사일·퇴사일과 <strong>최근 3개월 급여·상여</strong>만 넣으면 <strong>퇴직금</strong>과 <strong>미사용 연차수당</strong>을 정산합니다. 평균임금이 통상임금보다 낮으면 <strong>통상임금 하한을 자동 적용</strong>하고, 주 15시간·1년·5인 이상 여부에 따라 대상 여부를 자동으로 판단합니다.</p>
+      <p class="updated"><span>기준일 2026-12-27</span><span class="dot-sep"></span><span>근로기준법 · 근로자퇴직급여 보장법 적용</span><span class="dot-sep"></span><span>2027년 최저시급 10,700원</span><span class="dot-sep"></span><span>무료 · 회원가입 없음</span></p>
+
+      <div class="callout is-info" style="margin-top:12px;max-width:760px" role="note" aria-label="항목별 발생 조건">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+        <div>
+          <b>항목별 발생 조건</b>
+          <ul style="margin:4px 0 0;padding-left:18px;display:grid;gap:2px">
+            <li><b>퇴직금</b> — 주 15시간 이상 · 1년 이상 계속 근로 (5인 미만도 적용)</li>
+            <li><b>연차유급휴가</b> — 상시 5인 이상 · 주 15시간 이상 · 1년 미만은 월 1일(최대 11일), 1년 이상은 연 15일(3년 이상 2년마다 +1일, 최대 25일)</li>
+            <li><b>적용 임금</b> — 평균임금(최근 3개월 임금 ÷ 3개월 총일수)이 통상임금보다 적으면 통상임금을 평균임금으로 계산</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-layout">
+      <!-- ============ 입력 ============ -->
+      <section class="panel panel-inputs" aria-labelledby="inputTitle">
+        <h2 class="panel-title" id="inputTitle">근무·급여 조건 입력 <span class="step">1명 기준</span></h2>
+
+        <div class="form-section">
+          <h3><span class="num">1</span>재직 기간과 근무시간</h3>
+          <div class="field-row">
+            <div class="field">
+              <label for="slHireDate">입사일</label>
+              <div class="input-wrap">
+                <input id="slHireDate" type="date" value="2025-01-01" data-default="2025-01-01">
+              </div>
+            </div>
+            <div class="field">
+              <label for="slRetireDate">퇴사일 (퇴직일)</label>
+              <div class="input-wrap">
+                <input id="slRetireDate" type="date" value="2027-01-01" data-default="2027-01-01">
+              </div>
+            </div>
+          </div>
+          <p class="hint">퇴사일에는 <b>마지막 근무일의 다음 날</b>을 넣습니다(예: 12월 30일까지 근무 → 12월 31일). 재직일수 = 퇴사일 − 입사일입니다. 육아휴직 등 제외기간은 빼고 입력하세요.</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="slWeeklyHours">1주 소정근로시간</label>
+              <div class="input-wrap">
+                <input id="slWeeklyHours" data-num="decimal" type="text" value="40" data-default="40" placeholder="0">
+                <span class="unit">시간</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="slSize">사업장 규모 (상시근로자)</label>
+              <div class="input-wrap">
+                <select id="slSize" data-default="over5">
+                  <option value="over5" selected>5인 이상 (연차 적용)</option>
+                  <option value="under5">5인 미만 (연차 없음)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <p class="hint">4주를 평균한 1주 소정근로시간이 <b>15시간 이상</b>이면 퇴직금·연차 대상입니다. 연차유급휴가는 상시 <b>5인 이상</b> 사업장만 적용되고, 퇴직금은 5인 미만도 적용됩니다.</p>
+        </div>
+
+        <div class="form-section">
+          <h3><span class="num">2</span>급여 (최근 3개월 기준)</h3>
+          <div class="field">
+            <label for="slMonthlyWage">월 급여 (세전 · 기본급 + 고정수당)</label>
+            <div class="input-wrap">
+              <input id="slMonthlyWage" data-num="int" type="text" value="2,500,000" data-default="2,500,000" placeholder="0">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">통상임금의 기준이 되는 <b>매달 똑같이 나오는 급여</b>입니다. 2027년 최저시급 10,700원 기준 주 40시간 월 환산액은 <b>2,236,300원</b>(209시간)입니다. — <button type="button" class="link-btn" id="btnMinWageMonthly">2027년 최저시급 기준 월급 적용</button></p>
+          </div>
+          <div class="field">
+            <label for="slAnnualBonus">최근 1년간 상여금 총액 (세전, 연간)</label>
+            <div class="input-wrap">
+              <input id="slAnnualBonus" data-num="int" type="text" value="0" data-default="0" placeholder="0">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">정기상여금은 퇴직일 이전 12개월 동안 받은 전액의 <b>3/12</b>을 최근 3개월 임금에 더합니다(고용노동부 계산 기준). 매달 받는 상여라면 월 급여에 포함해 넣고, 이 칸에는 연간 별도 상여만 넣으세요. 퇴직 전년도에 받은 미사용 연차수당도 3/12이 평균임금에 들어가니 있으면 합산해도 됩니다.</p>
+          </div>
+          <div class="field">
+            <label for="slDailyHours">1일 소정근로시간</label>
+            <div class="input-wrap">
+              <input id="slDailyHours" data-num="decimal" type="text" value="8" data-default="8" placeholder="0">
+              <span class="unit">시간</span>
+            </div>
+            <p class="hint">연차 1일분 수당과 통상임금 일급 계산에 씁니다. 주 5일·40시간이면 8시간입니다.</p>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3><span class="num">3</span>연차 (미사용 일수)</h3>
+          <div class="field">
+            <label for="slUnusedDays">미사용 연차일수</label>
+            <div class="input-wrap">
+              <input id="slUnusedDays" data-num="decimal" type="text" value="5" data-default="5" placeholder="0">
+              <span class="unit">일</span>
+            </div>
+            <p class="hint">발생 연차는 근속기간으로 자동 계산됩니다(1년 미만 월 1일·최대 11일, 1년 이상 15일, 3년 이상 2년마다 +1일·최대 25일). — <button type="button" class="link-btn" id="btnFillAccrued">발생 연차 전부 미사용으로 채우기</button></p>
+          </div>
+        </div>
+
+        <details class="adv">
+          <summary>계산 기준 상세 (근로기준법)</summary>
+          <div class="adv-body">
+            <label class="check" for="slUseFloor" style="margin-top:0">
+              <input type="checkbox" id="slUseFloor" checked data-default="true">
+              <span class="txt"><strong>평균임금이 통상임금보다 낮으면 통상임금 적용</strong><small>근로기준법 제2조②·법제처 법령해석 26-0209(2026.5.26). 해제하면 평균임금만으로 계산합니다.</small></span>
+            </label>
+            <p class="mini-note"><b>평균임금</b> = 퇴직일 이전 3개월 동안 지급된 임금 총액 ÷ 그 기간의 총일수. 3개월 총일수는 퇴직일 전날부터 소급해 3개월(89~92일)이며, 지급사유 발생 당일은 산입하지 않습니다.</p>
+            <p class="mini-note"><b>통상임금</b> = 정기적·일률적으로 지급하기로 정한 임금(시행령 제6조). 월 급여 ÷ 월 소정근로시간(주 40시간 209시간, 그 외 (주 소정근로시간 + 주휴시간) × 4.345주) × 1일 소정근로시간으로 일급을 구합니다.</p>
+            <p class="mini-note"><b>퇴직금</b> = 적용 1일 임금 × 30일 × (재직일수 ÷ 365). 근로자퇴직급여 보장법 제8조①.</p>
+            <p class="mini-note"><b>연차수당</b> = 미사용 일수 × 1일 소정근로시간 × 통상임금 시급. 근로기준법 제60조.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- ============ 결과 ============ -->
+      <section class="panel-results" id="resultTop" aria-label="계산 결과">
+        <div class="result-hero" id="heroCard">
+          <div class="hero-top">
+            <span class="hero-label">퇴사 정산 예상액 (퇴직금 + 연차수당 · 세전)</span>
+            <span class="badge" id="resBadge">—</span>
+          </div>
+          <div class="big" id="resTotal">0<span class="unit">원</span></div>
+          <p class="hero-sub" id="resSub">—</p>
+        </div>
+
+        <div id="slNotice"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-label">퇴직금</div>
+            <div class="k-val" id="kpiSeverance">0원</div>
+            <div class="k-sub" id="kpiSeveranceSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">미사용 연차수당</div>
+            <div class="k-val" id="kpiAnnual">0원</div>
+            <div class="k-sub" id="kpiAnnualSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">재직일수</div>
+            <div class="k-val" id="kpiPeriod">—</div>
+            <div class="k-sub" id="kpiPeriodSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">1일 평균임금</div>
+            <div class="k-val" id="kpiAvg">0원</div>
+            <div class="k-sub" id="kpiAvgSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">1일 통상임금</div>
+            <div class="k-val" id="kpiOrdinary">0원</div>
+            <div class="k-sub" id="kpiOrdinarySub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">적용 임금</div>
+            <div class="k-val" id="kpiFloor">—</div>
+            <div class="k-sub" id="kpiFloorSub">—</div>
+          </div>
+        </div>
+
+        <div class="res-card">
+          <h2>퇴직금 계산 내역 <span class="sub">평균임금 vs 통상임금 하한</span></h2>
+          <div class="table-wrap">
+            <table class="kv">
+              <tbody id="sevBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="res-card">
+          <h2>연차수당 계산 내역 <span class="sub">발생 연차 자동 · 미사용 일수 입력</span></h2>
+          <div class="table-wrap">
+            <table class="kv">
+              <tbody id="annualBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="res-card">
+          <h2>근속 기간별 예상 퇴직금·연차 <span class="sub">같은 월 급여·상여 기준</span></h2>
+          <div class="table-wrap">
+            <table class="sched">
+              <thead>
+                <tr>
+                  <th>근속</th>
+                  <th>재직일수</th>
+                  <th>퇴직금</th>
+                  <th>연차 발생</th>
+                  <th>연차 전액 미사용 시 수당</th>
+                </tr>
+              </thead>
+              <tbody id="tenureBody"></tbody>
+            </table>
+          </div>
+          <p class="legend-note" id="tenureNote"></p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn is-primary" id="btnCopy">결과 복사</button>
+          <button type="button" class="btn" id="btnPrint">인쇄 / PDF</button>
+          <button type="button" class="btn" id="btnReset">입력 초기화</button>
+        </div>
+        <p class="fineprint">모든 계산은 이 브라우저 안에서만 처리됩니다. 입력값은 이 기기에만 저장되며 서버로 전송되지 않습니다. 결과는 <b>세전</b> 기준이며 퇴직금에는 퇴직소득세·지방소득세가 별도로 원천징수됩니다. 원 단위 반올림 때문에 실제 지급액과 수십 원 차이가 날 수 있습니다.</p>
+        <p class="fineprint"><b>초보 사장의 양해 말씀</b> — 매장과 배달을 직접 운영하는 초보 사장이 정리한 계산기라 노무·계산식에 틀리거나 빠진 부분이 있을 수 있습니다. 너그럽게 이해해 주시고, 이상한 점이 있으면 알려 주세요. 결과는 참고용 추정치이며 실제 지급액은 노무사·고용노동부(1350) 상담으로 확인하세요.</p>
+      </section>
+    </div>
+
+    <!-- [제휴 자리] 이 체크리스트 카드 하단(.checklist-card)에 노무·급여 서비스나 퇴직연금 관련 제휴 링크를 자연스럽게 붙일 수 있습니다. -->
+    <section class="content-section" aria-labelledby="checkTitle">
+      <div class="checklist-card">
+        <div class="cl-head">
+          <h2 id="checkTitle">퇴사 정산, 이 6가지는 꼭 확인하세요</h2>
+          <span class="cl-tag">사장님 체크리스트</span>
+        </div>
+        <p class="cl-desc">퇴직금·연차수당은 나중에 한꺼번에 청구되면 부담이 커집니다. 퇴사 통보를 받으면 바로 확인하세요.</p>
+        <ul class="checklist">
+          <li><b>퇴직금 지급 기한은 퇴직일부터 14일</b> — 근로자퇴직급여 보장법 제9조에 따라 지급사유가 발생한 날부터 14일 이내에 지급해야 합니다. 근로자와 합의하면 기일을 연장할 수 있습니다.</li>
+          <li><b>주 15시간 이상·1년 이상이면 퇴직금</b> — 4주를 평균한 1주 소정근로시간이 15시간 이상이고 계속근로기간이 1년 이상이면 퇴직금이 발생합니다. 5인 미만 사업장도 같습니다.</li>
+          <li><b>3개월 총일수는 달력 기준 89~92일</b> — 퇴직일 전날부터 소급한 3개월의 총일수로 나눕니다. 이 계산기는 퇴사일을 넣으면 3개월 총일수를 자동으로 계산합니다.</li>
+          <li><b>상여금은 12개월 합계의 3/12</b> — 정기상여금은 퇴직 전 12개월 동안 지급된 전액을 12개월로 나눠 3개월분을 평균임금에 넣습니다.</li>
+          <li><b>미사용 연차수당은 퇴직 시 정산</b> — 발생한 연차를 쓰지 못했고 사용자의 귀책사유가 있거나 퇴직으로 사용하지 못하면 미사용 일수만큼 연차수당을 지급합니다. 1일분은 통상임금 시급 × 1일 소정근로시간입니다.</li>
+          <li><b>5인 미만이면 연차 의무 없음</b> — 연차유급휴가는 상시 5명 이상 사업장에만 적용됩니다. 다만 주휴수당과 퇴직금은 5인 미만에도 적용됩니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="tipsTitle">
+      <h2 id="tipsTitle">숫자를 볼 때 헷갈리기 쉬운 것</h2>
+      <p class="sec-desc">퇴직금·연차수당 계산에서 가장 자주 오해하는 부분만 골랐습니다.</p>
+      <div class="tips-grid">
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">1</span>
+          <div>
+            <h3>기본 예시: 월급 250만 원·2년 근속</h3>
+            <p>2025-01-01 입사·2027-01-01 퇴사(재직 730일) 기준으로 1일 평균임금 81,522원, 1일 통상임금 95,694원입니다. 평균임금이 더 낮아 <b>통상임금을 적용</b>하면 퇴직금은 <b>5,741,627원</b>입니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">2</span>
+          <div>
+            <h3>평균임금이 통상임금보다 낮으면 통상임금</h3>
+            <p>근로기준법 제2조②은 평균임금이 통상임금보다 적으면 그 통상임금액을 평균임금으로 한다고 정합니다. 퇴직금에도 적용된다는 법제처 해석(26-0209, 2026.5.26)이 있습니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">3</span>
+          <div>
+            <h3>1년 미만 연차는 최대 11일</h3>
+            <p>1개월 개근할 때마다 1일, 최초 1년이 끝나기 전까지 최대 11일이 발생합니다. 1년 이상이면 15일, 3년 이상부터 2년마다 1일씩 가산돼 최대 25일입니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">4</span>
+          <div>
+            <h3>주 14시간과 15시간은 하늘과 땅</h3>
+            <p>주 소정근로시간이 14시간이면 퇴직금·연차 대상이 아니고, 15시간이면 주휴수당·퇴직금·연차 대상이 됩니다. 4주를 평균해 판단합니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">5</span>
+          <div>
+            <h3>5인 미만은 연차만 빠집니다</h3>
+            <p>5인 미만 사업장에서 적용되지 않는 것은 연차유급휴가·가산수당·해고 제한 등입니다. 퇴직금과 주휴수당은 그대로 적용됩니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">6</span>
+          <div>
+            <h3>2027년 최저시급 10,700원</h3>
+            <p>2027년 최저시급은 10,700원(월 환산 2,236,300원, 209시간)입니다. 주휴수당을 포함해 시급 환산이 최저임금 이상이어야 합니다. 이 계산기에서 시급 환산이 더 낮으면 경고가 뜹니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">자주 묻는 질문</h2>
+      <p class="sec-desc">퇴직금·연차수당 기준을 투명하게 안내합니다.</p>
+      <div class="faq">
+        <details>
+          <summary>퇴직금은 누구에게 얼마가 발생하나요?</summary>
+          <div class="a">4주를 평균한 1주 소정근로시간이 <b>15시간 이상</b>이고 <b>1년 이상</b> 계속 근로한 근로자에게 퇴직금이 발생합니다. 금액은 1일 평균임금 × 30일 × (재직일수 ÷ 365)이며, 5인 미만 사업장에도 적용됩니다(근로자퇴직급여 보장법 제4조·제8조).</div>
+        </details>
+        <details>
+          <summary>평균임금과 통상임금 중 무엇으로 계산하나요?</summary>
+          <div class="a">원칙은 평균임금입니다. 평균임금은 퇴직일 이전 <b>3개월 동안 지급된 임금 총액 ÷ 그 기간의 총일수(89~92일)</b>이고, 이것이 통상임금보다 적으면 근로기준법 제2조②에 따라 <b>통상임금</b>을 평균임금으로 합니다. 통상임금은 정기적·일률적으로 지급하기로 정한 임금으로, 월 급여를 월 소정근로시간(주 40시간이면 209시간)으로 나눈 시급을 기준으로 계산합니다.</div>
+        </details>
+        <details>
+          <summary>1년 미만 근로자의 연차는 며칠인가요?</summary>
+          <div class="a">상시 5인 이상 사업장에서 주 15시간 이상 근로자는 계속 근로 1년 미만 동안 1개월 개근 시 1일의 유급휴가가 발생하며 <b>최대 11일</b>입니다. 1년 이상 근속하면 연 15일이 발생하고, 3년 이상부터는 최초 1년을 초과하는 2년마다 1일씩 가산되어 최대 25일입니다(근로기준법 제60조).</div>
+        </details>
+        <details>
+          <summary>5인 미만 사업장도 연차수당을 줘야 하나요?</summary>
+          <div class="a">연차유급휴가는 상시 5명 이상 사업장에만 적용하는 근로기준법 규정이라 5인 미만 사업장에는 의무가 없고, 연차수당도 지급할 법적 의무가 없습니다. 다만 퇴직금과 주휴수당은 5인 미만에도 적용됩니다.</div>
+        </details>
+        <details>
+          <summary>미사용 연차수당은 어떻게 계산하고 언제 주나요?</summary>
+          <div class="a">연차수당은 <b>미사용 일수 × 1일 소정근로시간 × 통상임금 시급</b>으로 계산합니다. 근로자가 연차를 사용하지 못한 것이 사용자의 귀책사유이거나 퇴직으로 사용하지 못한 경우에는 미사용 연차수당을 지급해야 하며, 퇴직금은 퇴직일부터 14일 이내에 지급합니다(당사자 합의로 연장 가능).</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="relatedTitle">
+      <h2 id="relatedTitle">함께 보면 좋은 계산기</h2>
+      <p class="sec-desc">인건비와 사업자 부가세를 함께 계산해 통장에 남는 돈을 확인해 보세요.</p>
+      <div class="related-grid">
+        <a class="related-link" href="labor.html">
+          <b>주휴수당·알바 총 인건비 계산기</b>
+          <span>2027년 최저시급 10,700원과 4대보험 요율로 주휴수당·사업주 부담·퇴직금 충당까지 계산합니다.</span>
+        </a>
+        <a class="related-link" href="parttime-under15.html">
+          <b>주 15시간 미만 알바 주휴수당·4대보험 계산기</b>
+          <span>주 14시간 vs 15시간 경계 비교와 2027년 고용보험 월 보수 기준(80만 원) 적용을 계산합니다.</span>
+        </a>
+        <a class="related-link" href="simplified-vs-general.html">
+          <b>간이과세 vs 일반과세 유불리 비교 계산기</b>
+          <span>연 매출·업종·매입 비중으로 간이과세와 일반과세의 부가세 부담을 나란히 비교합니다.</span>
+        </a>
+        <a class="related-link" href="vat-reserve.html">
+          <b>사장님 부가세 적립금 · 일일 손익분기점 계산기</b>
+          <span>월 매출·매입세액 공제·고정비로 매달 떼어둘 부가세와 하루 최소 매출을 계산합니다.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="sources">
+        <h3>적용 기준과 출처 (기준일 2026-12-27 · 2027년 적용)</h3>
+        <ul>
+          <li>평균임금(“사유가 발생한 날 이전 3개월 동안 지급된 임금 총액 ÷ 그 기간의 총일수”), 평균임금이 통상임금보다 적으면 통상임금액을 평균임금으로 함 — <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95" target="_blank" rel="noopener nofollow">근로기준법 제2조①6호·②</a>, 같은 법 시행령 제2조·제6조</li>
+          <li>퇴직금(계속근로기간 1년에 대하여 30일분 이상의 평균임금), 설정 대상(1년 미만·주 15시간 미만 제외), 지급 기한 14일 — <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EC%9E%90%ED%87%B4%EC%A7%81%EA%B8%89%EC%97%AC%EB%B3%B4%EC%9E%A5%EB%B2%95" target="_blank" rel="noopener nofollow">근로자퇴직급여 보장법 제4조·제8조·제9조</a></li>
+          <li>평균임금이 통상임금보다 적은 경우 퇴직금 산정에도 통상임금을 적용 — <a href="https://www.law.go.kr/expcInfoP.do?expcSeq=343227" target="_blank" rel="noopener nofollow">법제처 법령해석 26-0209(2026.5.26)</a></li>
+          <li>3개월 총일수(89~92일, 지급사유 발생일 미산입), 정기상여금 12개월 합계의 3/12 반영, 재직일수(퇴사일 − 입사일) — <a href="https://1350.moel.go.kr/rtmview.do?id=1000324379" target="_blank" rel="noopener nofollow">고용노동부 1350 상담(2026.6.22)</a>, <a href="https://moel.go.kr/retirementpayCal.do" target="_blank" rel="noopener nofollow">고용노동부 퇴직금 계산기</a></li>
+          <li>연차유급휴가(1년 80% 이상 15일, 1년 미만 1개월 개근 시 1일, 3년 이상 2년마다 1일 가산 최대 25일), 상시 5명 이상 적용, 주 15시간 기준 — 근로기준법 제11조·제60조, <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202107071506079371000" target="_blank" rel="noopener nofollow">고용노동부 빠른인터넷상담</a></li>
+          <li>2027년 최저임금 시급 10,700원(월 2,236,300원, 209시간) — <a href="https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4774" target="_blank" rel="noopener nofollow">고용노동부고시 제2026-60호(2026.8.5)</a></li>
+          <li>퇴직급여 사외적립 의무화(2028~2030년 단계 시행)는 2026-12-23 기준 국회 계류 중인 개정안으로, 현행 퇴직금제도가 그대로 적용됩니다. 결과는 참고용 추정치이며 실제 지급액은 노무 상담과 공단 안내로 확인하세요.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-top">
+      <a class="foot-brand" href="index.html"><img src="assets/img/favicon.svg" alt="" width="26" height="26">사장님 계산기</a>
+      <nav class="foot-links" aria-label="다른 계산기">
+        <a href="delivery.html">배달앱 실정산</a>
+        <a href="baemin-fee.html">배민 상생요금제</a>
+        <a href="delivery-compare.html">3사 비교</a>
+        <a href="vat-reserve.html">부가세 적립</a>
+        <a href="simplified-vs-general.html">간이vs일반</a>
+        <a href="labor.html">주휴·인건비</a>
+        <a href="parttime-under15.html">주 15시간 미만</a>
+        <a href="severance-leave.html">퇴직·연차</a>
+        <a href="installment.html">할부 vs 할인</a>
+      </nav>
+    </div>
+    <p><b>안내</b> — 계산 결과는 입력값과 공개된 요금·법령을 바탕으로 한 참고용 추정치입니다. 실제 정산·보험료·세금은 플랫폼 계약, 공단 고지, 세무 처리에 따라 달라질 수 있으니 중요한 결정 전에는 공식 자료나 전문가와 함께 확인하세요.</p>
+    <p><b>양해</b> — 매장과 배달을 운영하는 초보 사장이 정리한 계산기라 틀리거나 빠진 부분이 있을 수 있습니다. 너그럽게 이해해 주세요.</p>
+    <p><b>개인정보</b> — 모든 계산은 브라우저에서만 처리됩니다. 입력값은 서버로 전송되지 않으며, 편의를 위해 이 기기의 브라우저에만 저장됩니다(‘입력 초기화’로 삭제 가능).</p>
+    <p>기준일 2026-12-27 · 2027년 적용 · 무료 · 회원가입 없음</p>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="region" aria-label="계산 요약">
+  <div class="m-text">
+    <span class="m-main" id="mbMain">—</span>
+    <span class="m-sub" id="mbSub">—</span>
+  </div>
+  <a href="#resultTop">결과 보기</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/severance-leave.js"></script>
+</body>
+</html>

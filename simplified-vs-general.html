@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>간이과세 vs 일반과세 유불리 비교 계산기 | 2027 부가세 부담 비교 | 사장님 계산기</title>
+<meta name="description" content="연 매출(공급대가)과 업종, 매입·수수료·카드 매출 비중을 넣으면 간이과세와 일반과세의 2027년 부가세 납부세액을 나란히 비교합니다. 4,800만 원 납부면제·1억 400만 원 전환 기준, 업종별 부가가치율, 의제매입 9/109, 카드 매출세액공제 1.3% 반영.">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://mtrend-ai.github.io/biz-calculators/simplified-vs-general.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사장님 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="간이과세 vs 일반과세 유불리 비교 계산기 — 2027 부가세 부담 비교">
+<meta property="og:description" content="연 매출·업종·매입 비중만 넣으면 간이과세와 일반과세의 연간 부가세 차이를 계산합니다. 4,800만 원 납부면제, 1억 400만 원 전환 기준 반영.">
+<meta property="og:url" content="https://mtrend-ai.github.io/biz-calculators/simplified-vs-general.html">
+<meta property="og:image" content="https://mtrend-ai.github.io/biz-calculators/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="사장님 계산기 — 간이과세 vs 일반과세 유불리 비교 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="간이과세 vs 일반과세 유불리 비교 계산기 — 2027 부가세 부담 비교">
+<meta name="twitter:description" content="연 매출·업종·매입 비중으로 간이과세와 일반과세의 2027년 부가세 납부세액을 나란히 비교하는 무료 웹 계산기.">
+<meta name="twitter:image" content="https://mtrend-ai.github.io/biz-calculators/assets/img/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "간이과세 vs 일반과세 유불리 비교 계산기",
+      "description": "연 매출(공급대가)·업종·매입·수수료·카드 매출 비중으로 간이과세와 일반과세의 2027년 부가가치세 납부세액을 비교하는 무료 웹 계산기.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "browserRequirements": "HTML5, JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "간이과세·일반과세 납부세액 나란히 비교",
+        "간이과세 기준 1억 400만 원·납부면제 4,800만 원 경계 안내",
+        "업종별 부가가치율(15%·20%·25%·30%·40%) 반영",
+        "개인 음식점 의제매입세액 9/109·한도 반영",
+        "매입 공제 0.5%·카드 매출세액공제 1.3%(연 1,000만 원 한도) 반영",
+        "연 매출 구간별 유불리 비교표"
+      ],
+      "publisher": { "@type": "Organization", "name": "사장님 계산기" },
+      "dateModified": "2026-12-27"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "간이과세자 기준금액은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "직전 연도 공급대가(부가세 포함 매출) 합계가 1억 400만 원 미만인 개인사업자가 간이과세자입니다. 부동산임대업과 과세유흥장소는 4,800만 원 미만이어야 합니다. 도매업·전문직·복식부기의무자 등은 매출과 관계없이 간이과세 대상에서 제외됩니다(부가가치세법 제61조, 시행령 제109조)." }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세 납부면제 기준은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "간이과세자의 해당 과세기간 공급대가 합계가 4,800만 원 미만이면 부가가치세 납부의무가 면제됩니다. 정확히 4,800만 원이면 '미만'이 아니어서 면제되지 않으며, 면제 대상도 신고서는 제출해야 합니다(부가가치세법 제69조)." }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자는 부가세를 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "납부세액 = 과세표준(공급대가) × 업종별 부가가치율 × 10% − 공제세액입니다. 음식점업·소매업은 부가가치율 15%로 공급대가의 1.5%가 매출세액이고, 여기서 세금계산서·카드 등 적격증빙 매입 공급대가의 0.5%와 신용카드·현금영수증 매출의 1.3%(연 1,000만 원 한도)를 뺍니다. 의제매입세액공제는 간이과세자는 받지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 카드 매출세액공제와 의제매입세액공제는 유지되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "유지됩니다. 2026년 12월 22일 공포된 부가가치세법 개정(법률 제22149호)으로 신용카드 등 매출세액공제 1.3%·연 1,000만 원 한도가 2027년 12월 31일까지 연장됐고, 개인 음식점 의제매입세액공제 9/109(과세표준 2억 원 이하)는 2028년 12월 31일까지 연장됐습니다. 의제매입 공제 한도(75%·70%·60%)는 2027년 12월 31일까지입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "일반과세로 전환되면 언제부터 바뀌나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "1월 1일부터 12월 31일까지의 공급대가 합계가 기준금액(일반 업종 1억 400만 원) 이상이면, 그 다음 해 7월 1일부터 1년간 일반과세자가 됩니다(부가가치세법 제62조). 예를 들어 2027년 매출이 1억 2천만 원이면 2028년 7월 1일부터 일반과세입니다." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "사장님 계산기", "item": "index.html" },
+        { "@type": "ListItem", "position": 2, "name": "간이과세 vs 일반과세 유불리 비교 계산기", "item": "simplified-vs-general.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-sg has-mobile-bar">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html" aria-label="사장님 계산기 홈">
+      <img class="logo" src="assets/img/favicon.svg" alt="" width="32" height="32">
+      <span class="brand-text">사장님 계산기<small>통장에 남는 돈을 계산합니다</small></span>
+    </a>
+    <nav class="tabs" aria-label="계산기 메뉴">
+      <a class="tab" href="delivery.html">배달앱 정산</a>
+      <a class="tab" href="baemin-fee.html">배민 수수료</a>
+      <a class="tab" href="delivery-compare.html">3사 비교</a>
+      <a class="tab" href="vat-reserve.html">부가세 적립</a>
+      <a class="tab is-active" href="simplified-vs-general.html" aria-current="page">간이vs일반</a>
+      <a class="tab" href="labor.html">주휴·인건비</a>
+      <a class="tab" href="parttime-under15.html">15시간 미만</a>
+      <a class="tab" href="severance-leave.html">퇴직·연차</a>
+      <a class="tab" href="installment.html">할부 vs 할인</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <p class="eyebrow">부가세 과세유형 비교 · 2027년 기준</p>
+      <h1>간이과세 vs 일반과세 유불리 비교 계산기</h1>
+      <p class="lead">연 매출(공급대가)과 업종, <strong>매입·수수료·카드 매출 비중</strong>만 넣으면 간이과세와 일반과세 중 어느 쪽이 <strong>부가세를 얼마나 덜 내는지</strong>를 나란히 비교합니다. 간이과세 <strong>납부면제 4,800만 원</strong>, <strong>일반과세 전환 1억 400만 원</strong>, 업종별 부가가치율, 의제매입 9/109, 카드 매출세액공제 1.3%까지 2027년 기준으로 반영했습니다.</p>
+      <p class="updated"><span>기준일 2026-12-27</span><span class="dot-sep"></span><span>2027년 부가가치세법 적용</span><span class="dot-sep"></span><span>간이과세 · 일반과세</span><span class="dot-sep"></span><span>무료 · 회원가입 없음</span></p>
+
+      <div class="preset">
+        <span class="preset-label">연 매출(공급대가) 빠른 선택</span>
+        <div class="chip-row" role="group" aria-label="연 매출 빠른 선택">
+          <button type="button" class="chip" data-sales="40000000" aria-pressed="false">4,000만</button>
+          <button type="button" class="chip" data-sales="48000000" aria-pressed="false">4,800만 (면제 경계)</button>
+          <button type="button" class="chip" data-sales="60000000" aria-pressed="false">6,000만</button>
+          <button type="button" class="chip" data-sales="80000000" aria-pressed="false">8,000만</button>
+          <button type="button" class="chip" data-sales="100000000" aria-pressed="false">1억</button>
+          <button type="button" class="chip" data-sales="104000000" aria-pressed="false">1억 400만 (전환 경계)</button>
+          <button type="button" class="chip" data-sales="150000000" aria-pressed="false">1억 5,000만</button>
+        </div>
+        <p class="preset-note">처음에는 <b>음식점업 · 연 매출 7,000만 원</b> 예시로 계산됩니다. 매출·매입·수수료는 아래 입력칸에서 실제 숫자로 바꿔 주세요.</p>
+      </div>
+    </div>
+
+    <div class="calc-layout">
+      <!-- ============ 입력 ============ -->
+      <section class="panel panel-inputs" aria-labelledby="inputTitle">
+        <h2 class="panel-title" id="inputTitle">가게 조건 입력 <span class="step">연간 기준</span></h2>
+
+        <div class="form-section">
+          <h3><span class="num">1</span>연 매출과 업종</h3>
+          <div class="field">
+            <label for="sgSales">연 매출 (공급대가, 부가세 포함)</label>
+            <div class="input-wrap">
+              <input id="sgSales" data-num="int" type="text" value="70,000,000" data-default="70,000,000" placeholder="0">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">카드·배달·현금 등 1년 동안 고객에게 받은 총매출입니다. 간이과세 기준 <b>1억 400만 원</b>, 납부면제 <b>4,800만 원</b>은 모두 부가세를 포함한 공급대가 기준입니다.</p>
+          </div>
+          <div class="field">
+            <label for="sgIndustry">업종 (간이과세 부가가치율)</label>
+            <div class="input-wrap">
+              <select id="sgIndustry" data-default="food">
+                <option value="food" selected>음식점업 (15%)</option>
+                <option value="retail">소매업 (15%)</option>
+                <option value="manufacture">제조업·농림어업 (20%)</option>
+                <option value="lodging">숙박업 (25%)</option>
+                <option value="construction">건설업·운수·정보통신업 (30%)</option>
+                <option value="service">그 밖의 서비스업 · 미용·세탁·수리 등 (30%)</option>
+                <option value="rental">부동산임대업 (40%)</option>
+              </select>
+            </div>
+            <p class="hint" id="industryNote">음식점업 — 부가가치율 15% (소매업·음식점업 — 공급대가의 1.5%)</p>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3><span class="num">2</span>매입·수수료</h3>
+          <div class="field">
+            <label for="sgTaxablePurchase">세금계산서·카드 증빙 과세 매입액 (연간, 부가세 포함)</label>
+            <div class="input-wrap">
+              <input id="sgTaxablePurchase" data-num="int" type="text" value="15,000,000" data-default="15,000,000" placeholder="0">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">포장재·음료·가공식품·임대료·가스비 등 <b>부가세가 붙고 세금계산서·카드·현금영수증을 받은</b> 매입입니다. 배달·결제 수수료는 아래 칸에 따로 넣으세요.</p>
+          </div>
+          <div id="wrapDeemed">
+            <div class="field">
+              <label for="sgDeemedPurchase">면세 농산물·축산물·수산물 매입액 (연간, 의제매입 대상)</label>
+              <div class="input-wrap">
+                <input id="sgDeemedPurchase" data-num="int" type="text" value="12,000,000" data-default="12,000,000" placeholder="0">
+                <span class="unit">원</span>
+              </div>
+              <p class="hint">쌀·채소·고기·생선 등 부가세가 면제되는 식재료입니다. 일반과세 <b>개인 음식점</b>이면 <b>9/109</b>(과세표준 2억 이하, 2028.12.31까지)를 매입세액으로 공제받습니다(한도 반기 과세표준 1억 이하 75%·2억 이하 70%·초과 60%). 간이과세는 의제매입 대상이 아닙니다.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="sgFees">배달·결제 수수료 (연간, 부가세 포함)</label>
+            <div class="input-wrap">
+              <input id="sgFees" data-num="int" type="text" value="6,000,000" data-default="6,000,000" placeholder="0">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">배달앱 중개·결제수수료, 카드 수수료 등 <b>부가세가 붙는 수수료</b>의 연간 합계입니다. 일반과세자는 × 10/110을 매입세액으로 공제하고, 간이과세자는 매입 공제 0.5%만 받습니다.</p>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3><span class="num">3</span>카드·현금영수증 매출</h3>
+          <label class="check" for="sgCardOn">
+            <input type="checkbox" id="sgCardOn" checked data-default="true">
+            <span class="txt"><strong>신용카드 등 매출세액공제 반영 (1.3%, 연 1,000만 원 한도)</strong><small>소매·음식점·숙박·미용·세탁 등 주로 소비자에게 공급하는 개인사업자(직전 연도 공급가액 10억 원 이하)가 대상입니다. 2027년 12월 31일까지 유지(법 제46조).</small></span>
+          </label>
+          <div class="field" id="wrapCardShare">
+            <label for="sgCardShare">연 매출 중 카드·현금영수증 매출 비중</label>
+            <div class="input-wrap">
+              <input id="sgCardShare" data-num="decimal" type="text" value="70" data-default="70" placeholder="0">
+              <span class="unit">%</span>
+            </div>
+            <p class="hint">배달앱 결제분도 카드·현금영수증 발행 매출에 포함됩니다. 매출 7,000만 원의 70%면 4,900만 원 × 1.3% = 637,000원이 공제됩니다.</p>
+          </div>
+        </div>
+
+        <details class="adv">
+          <summary>계산 기준 · 요율 상세 (2027년)</summary>
+          <div class="adv-body">
+            <p class="mini-note"><b>간이과세</b> — 납부세액 = 공급대가 × 업종별 부가가치율 × 10% − 공제세액. 음식점·소매 15%, 제조·농림어업 20%, 숙박 25%, 건설·운수·정보통신 30%, 그 밖의 서비스 30%, 부동산임대 40%(시행령 제111조②). 공제세액 = 매입 공급대가 × 0.5%(법 제63조③) + 카드·현금영수증 매출 × 1.3%(연 1,000만 원 한도, 법 제46조①). 공제가 매출세액을 넘으면 납부세액은 0원입니다.</p>
+            <p class="mini-note"><b>일반과세</b> — 매출세액 = 공급대가 × 10/110. 매입세액 = 과세 매입·수수료 × 10/110 + 의제매입세액(개인 음식점 9/109, 과세표준 2억 이하; 한도 반기 과세표준 1억 이하 75%·1억~2억 70%·2억 초과 60%, 2027.12.31까지) + 카드 매출세액공제(1.3%, 연 1,000만 원 한도). 매입세액이 매출세액보다 크면 환급됩니다.</p>
+            <p class="mini-note"><b>기준금액</b> — 간이과세 적용: 직전 연도 공급대가 1억 400만 원 미만(부동산임대업·과세유흥장소 4,800만 원 미만). 납부면제: 해당 과세기간 공급대가 4,800만 원 미만. 1~12월 공급대가가 기준 이상이면 다음 해 7월 1일부터 일반과세 전환(법 제61조·제62조·제69조, 시행령 제109조).</p>
+            <p class="mini-note"><b>주의</b> — 개인사업자 기준입니다(법인은 간이과세 불가). 도매업·상품중개업·부동산매매업·전문직·복식부기의무자 등은 매출과 관계없이 간이과세 대상에서 제외될 수 있습니다. 사업장이 여러 곳이면 합산해 판단합니다.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- ============ 결과 ============ -->
+      <section class="panel-results" id="resultTop" aria-label="계산 결과">
+        <div class="result-hero" id="heroCard">
+          <div class="hero-top">
+            <span class="hero-label" id="resLabel">간이과세·일반과세 유불리</span>
+            <span class="badge" id="resBadge">—</span>
+          </div>
+          <div class="big" id="resBig">0<span class="unit">원</span></div>
+          <p class="hero-sub" id="resSub">—</p>
+        </div>
+
+        <div id="sgNotice"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-label">간이과세 납부세액 (연)</div>
+            <div class="k-val" id="kpiSimple">0원</div>
+            <div class="k-sub" id="kpiSimpleSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">일반과세 납부세액 (연)</div>
+            <div class="k-val" id="kpiGeneral">0원</div>
+            <div class="k-sub" id="kpiGeneralSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">연간 차이 (유리한 쪽)</div>
+            <div class="k-val" id="kpiDiff">0원</div>
+            <div class="k-sub" id="kpiDiffSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">월 환산 차이</div>
+            <div class="k-val" id="kpiDiffMonth">0원</div>
+            <div class="k-sub" id="kpiDiffMonthSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">납부면제 기준 (4,800만 원)</div>
+            <div class="k-val" id="kpiExempt">—</div>
+            <div class="k-sub" id="kpiExemptSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">간이과세 유지 기준</div>
+            <div class="k-val" id="kpiLimit">—</div>
+            <div class="k-sub" id="kpiLimitSub">—</div>
+          </div>
+        </div>
+
+        <div class="res-card">
+          <h2>두 과세유형 한눈에 비교 <span class="sub">연간 · 공급대가(부가세 포함) 기준</span></h2>
+          <div class="vs-grid" id="vsGrid"></div>
+          <p class="legend-note">매출은 모두 부가세 포함 공급대가로 맞춰 비교했습니다. 간이과세는 부가세를 따로 청구하지 않고 공급대가의 일정 비율(부가가치율 × 10%)로 계산하며, 일반과세는 공급대가의 10/110을 매출세액으로 보고 매입세액·의제매입·카드 공제를 뺍니다.</p>
+        </div>
+
+        <div class="res-card">
+          <h2>연 매출 구간별 간이 vs 일반 <span class="sub">현재 업종·매입 비중 그대로 매출만 바꿨을 때</span></h2>
+          <div class="table-wrap">
+            <table class="sched">
+              <thead>
+                <tr>
+                  <th>연 매출 (공급대가)</th>
+                  <th>간이과세</th>
+                  <th>일반과세</th>
+                  <th>유리한 쪽 차이</th>
+                  <th>간이 실효 부담률</th>
+                </tr>
+              </thead>
+              <tbody id="levelBody"></tbody>
+            </table>
+          </div>
+          <p class="legend-note" id="levelNote"></p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn is-primary" id="btnCopy">결과 복사</button>
+          <button type="button" class="btn" id="btnPrint">인쇄 / PDF</button>
+          <button type="button" class="btn" id="btnReset">입력 초기화</button>
+        </div>
+        <p class="fineprint">모든 계산은 이 브라우저 안에서만 처리됩니다. 입력값은 이 기기에만 저장되며 서버로 전송되지 않습니다. 원 단위 반올림과 반기·연간 환산 때문에 실제 신고서·고지액과 수십~수만 원 차이가 날 수 있습니다.</p>
+        <p class="fineprint"><b>초보 사장의 양해 말씀</b> — 매장과 배달을 직접 운영하는 초보 사장이 정리한 계산기라 세법·계산식에 틀리거나 빠진 부분이 있을 수 있습니다. 너그럽게 이해해 주시고, 이상한 점이 있으면 알려 주세요. 결과는 참고용 추정치이며 실제 세액은 세무사·국세청 신고 안내로 확인하세요.</p>
+      </section>
+    </div>
+
+    <!-- [제휴 자리] 이 체크리스트 카드 하단(.checklist-card)에 세무·장부 서비스나 사업자 카드 등 제휴 링크를 자연스럽게 붙일 수 있습니다. -->
+    <section class="content-section" aria-labelledby="checkTitle">
+      <div class="checklist-card">
+        <div class="cl-head">
+          <h2 id="checkTitle">간이·일반 부가세, 이 6가지는 꼭 확인하세요</h2>
+          <span class="cl-tag">사장님 체크리스트</span>
+        </div>
+        <p class="cl-desc">과세유형은 한 번 정해지면 1년 단위로 적용됩니다. 기준금액과 공제 증빙을 함께 챙겨야 손해를 줄입니다.</p>
+        <ul class="checklist">
+          <li><b>간이과세 기준은 ‘직전 연도’ 1억 400만 원</b> — 올해 매출이 아니라 전년도 1~12월 공급대가 합계로 정해집니다. 1억 400만 원 이상이면 다음 해 7월 1일부터 일반과세자입니다. 매출이 기준 근처라면 <b>12월 매출 관리</b>가 중요합니다.</li>
+          <li><b>4,800만 원 미만은 납부면제, 정확히 4,800만 원은 아님</b> — 조문이 “미만”이라 4,800만 원 딱 맞으면 면제되지 않습니다. 면제 대상도 신고서 제출은 필요하고, 사업자등록 지연 등 가산세는 면제되지 않습니다.</li>
+          <li><b>간이과세도 매입 공제 0.5%는 챙기기</b> — 세금계산서·신용카드매출전표·현금영수증 등 적격증빙을 받아야 매입 공급대가의 0.5%를 공제받습니다. 계산서·간이영수증은 대상이 아닙니다.</li>
+          <li><b>카드 매출세액공제 1.3%, 연 1,000만 원 한도</b> — 간이·일반 모두 소비자 대상 개인사업자(직전 연도 공급가액 10억 원 이하)는 카드·현금영수증 매출의 1.3%를 공제받습니다. 2027년 12월 31일까지 유지됩니다.</li>
+          <li><b>일반과세는 의제매입 9/109가 큽니다</b> — 면세 농산물을 사서 음식을 파는 개인 음식점은 매입액의 9/109(과세표준 2억 원 이하, 2028.12.31까지)를 공제받습니다. 계산서합계표·카드전표 등 증빙을 신고 때 제출해야 합니다.</li>
+          <li><b>전환 시점은 해마다 7월 1일</b> — 과세유형은 1년 단위(7월 1일~다음 해 6월 30일)로 적용됩니다. 미리 예상 세액을 계산해 두고, 전환 전에 매입 증빙·가격(부가세 별도 표시)을 정비하세요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="tipsTitle">
+      <h2 id="tipsTitle">숫자를 볼 때 헷갈리기 쉬운 것</h2>
+      <p class="sec-desc">간이과세와 일반과세를 비교할 때 가장 자주 오해하는 부분만 골랐습니다.</p>
+      <div class="tips-grid">
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">1</span>
+          <div>
+            <h3>기본 예시: 음식점 연 매출 7,000만 원이면</h3>
+            <p>공급대가 7,000만 원, 과세 매입 1,500만 원·면세 식재료 1,200만 원·수수료 600만 원, 카드 매출 70% 기준으로 <b>간이과세 248,000원</b>, <b>일반과세 2,826,720원</b>입니다. 차이는 연 <b>2,578,720원</b>(월 214,893원)으로 간이과세가 유리합니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">2</span>
+          <div>
+            <h3>같은 매출이어도 업종마다 세금이 2.6배 차이</h3>
+            <p>간이과세는 공급대가 × 부가가치율 × 10%입니다. 음식점·소매업 15%면 매출의 1.5%, 부동산임대업 40%면 4%입니다. 업종 칸을 바꿔 보세요.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">3</span>
+          <div>
+            <h3>간이과세는 의제매입 공제가 없어요</h3>
+            <p>면세 농산물 매입액 × 9/109 공제는 일반과세자(개인 음식점)만 받습니다. 간이과세자는 면세 매입도 포함해 적격증빙 매입 공급대가의 <b>0.5%</b>만 공제됩니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">4</span>
+          <div>
+            <h3>매입이 많으면 일반과세가 유리해질 수 있어요</h3>
+            <p>과세 매입과 수수료가 매출에 비해 클수록 일반과세의 매입세액 공제(10/110)가 커집니다. 계산기에서 ‘일반과세 유리’가 나오면 매입 비중이 간이과세의 1.5%를 넘어선 것입니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">5</span>
+          <div>
+            <h3>4,800만 원 ‘미만’과 1억 400만 원 ‘미만’</h3>
+            <p>납부면제는 공급대가 4,800만 원 <b>미만</b>(정확히 4,800만 원은 과세). 간이과세 유지는 직전 연도 공급대가 1억 400만 원 <b>미만</b>(정확히 1억 400만 원은 일반 전환)입니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico" aria-hidden="true">6</span>
+          <div>
+            <h3>2027년에도 카드 공제 1.3%·의제매입 9/109 유지</h3>
+            <p>2026년 12월 22일 공포된 부가가치세법 개정으로 카드 매출세액공제(1.3%, 연 1,000만 원)는 2027년 말까지, 개인 음식점 의제매입 9/109는 2028년 말까지 연장됐습니다. 2028년 이후 공제는 다시 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">자주 묻는 질문</h2>
+      <p class="sec-desc">간이과세·일반과세 기준과 2027년 공제 제도를 투명하게 안내합니다.</p>
+      <div class="faq">
+        <details>
+          <summary>간이과세자 기준금액은 얼마인가요?</summary>
+          <div class="a">직전 연도 공급대가(부가세 포함 매출) 합계가 <b>1억 400만 원 미만</b>인 개인사업자가 간이과세자입니다. 부동산임대업과 과세유흥장소는 <b>4,800만 원 미만</b>이어야 합니다. 도매업·전문직·복식부기의무자 등은 매출과 관계없이 간이과세 대상에서 제외됩니다(부가가치세법 제61조, 시행령 제109조).</div>
+        </details>
+        <details>
+          <summary>간이과세 납부면제 기준은 얼마인가요?</summary>
+          <div class="a">간이과세자의 해당 과세기간 공급대가 합계가 <b>4,800만 원 미만</b>이면 부가가치세 납부의무가 면제됩니다. 정확히 4,800만 원이면 “미만”이 아니어서 면제되지 않으며, 면제 대상도 신고서는 제출해야 합니다(부가가치세법 제69조).</div>
+        </details>
+        <details>
+          <summary>간이과세자는 부가세를 어떻게 계산하나요?</summary>
+          <div class="a">납부세액 = 과세표준(공급대가) × 업종별 부가가치율 × 10% − 공제세액입니다. 음식점업·소매업은 부가가치율 15%로 공급대가의 1.5%가 매출세액이고, 여기서 세금계산서·카드 등 적격증빙 매입 공급대가의 <b>0.5%</b>와 신용카드·현금영수증 매출의 <b>1.3%</b>(연 1,000만 원 한도)를 뺍니다. 의제매입세액공제는 간이과세자는 받지 않습니다.</div>
+        </details>
+        <details>
+          <summary>2027년 카드 매출세액공제와 의제매입세액공제는 유지되나요?</summary>
+          <div class="a">유지됩니다. 2026년 12월 22일 공포된 부가가치세법 개정(법률 제22149호)으로 신용카드 등 매출세액공제 <b>1.3%·연 1,000만 원 한도</b>가 <b>2027년 12월 31일까지</b> 연장됐고, 개인 음식점 의제매입세액공제 <b>9/109</b>(과세표준 2억 원 이하)는 <b>2028년 12월 31일까지</b> 연장됐습니다. 의제매입 공제 한도(75%·70%·60%)는 2027년 12월 31일까지입니다.</div>
+        </details>
+        <details>
+          <summary>일반과세로 전환되면 언제부터 바뀌나요?</summary>
+          <div class="a">1월 1일부터 12월 31일까지의 공급대가 합계가 기준금액(일반 업종 1억 400만 원) 이상이면, 그 다음 해 <b>7월 1일</b>부터 1년간 일반과세자가 됩니다(부가가치세법 제62조). 예를 들어 2027년 매출이 1억 2천만 원이면 2028년 7월 1일부터 일반과세입니다.</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="relatedTitle">
+      <h2 id="relatedTitle">함께 보면 좋은 계산기</h2>
+      <p class="sec-desc">부가세 적립금과 인건비·퇴직 정산을 함께 계산해 통장에 남는 돈을 확인해 보세요.</p>
+      <div class="related-grid">
+        <a class="related-link" href="vat-reserve.html">
+          <b>사장님 부가세 적립금 · 일일 손익분기점 계산기</b>
+          <span>월 매출·매입세액 공제·고정비로 매달 떼어둘 부가세와 하루 최소 매출(손익분기)을 계산합니다.</span>
+        </a>
+        <a class="related-link" href="labor.html">
+          <b>주휴수당·알바 총 인건비 계산기</b>
+          <span>2027년 최저시급 10,700원과 4대보험 요율로 주휴수당·사업주 부담·퇴직금 충당까지 계산합니다.</span>
+        </a>
+        <a class="related-link" href="severance-leave.html">
+          <b>퇴직금·연차수당 정산 계산기</b>
+          <span>평균임금·통상임금 비교와 미사용 연차일수로 퇴직금·연차수당을 정산합니다.</span>
+        </a>
+        <a class="related-link" href="delivery-compare.html">
+          <b>배민·쿠팡이츠·요기요 배달 3사 실수령 비교 계산기</b>
+          <span>같은 주문 금액을 팔 때 3사 통장 입금액·실제 마진·실질 수수료율을 나란히 비교합니다.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="sources">
+        <h3>적용 기준과 출처 (기준일 2026-12-27 · 2027년 적용)</h3>
+        <ul>
+          <li>간이과세 기준(직전 연도 공급대가 1억 400만 원 미만, 부동산임대업·과세유흥장소 4,800만 원 미만), 과세유형 전환(다음 해 7월 1일), 납부의무 면제(해당 과세기간 4,800만 원 미만), 납부세액 계산·매입 공제 0.5% — <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95" target="_blank" rel="noopener nofollow">부가가치세법 제61조·제62조·제63조·제69조, 같은 법 시행령 제109조·제111조</a></li>
+          <li>업종별 부가가치율(음식점·소매 15%, 제조·농림어업 20%, 숙박 25%, 건설·운수·정보통신 30%, 그 밖의 서비스 30%, 부동산임대 40%) — 부가가치세법 시행령 제111조②, <a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11937&amp;mi=1329" target="_blank" rel="noopener nofollow">국세청 자주묻는 Q&amp;A</a></li>
+          <li>신용카드 등 매출세액공제 1.3%·연 1,000만 원 한도, 2027년 12월 31일까지 연장 — 부가가치세법 제46조① (2026.12.22 공포 법률 제22149호, [시행 2027.1.1.]), 시행령 제73조·제88조</li>
+          <li>개인 음식점 의제매입세액공제 9/109(과세표준 2억 이하, 2028년 12월 31일까지 연장), 공제 한도 반기 과세표준 1억 이하 75%·1억~2억 70%·2억 초과 60%(2027년 12월 31일까지) — 부가가치세법 제42조, 같은 법 시행령 제84조②</li>
+          <li>결과는 참고용 추정치입니다. 실제 세액·환급 여부는 세무사·국세청 신고 안내와 공식 고지로 확인하세요.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-top">
+      <a class="foot-brand" href="index.html"><img src="assets/img/favicon.svg" alt="" width="26" height="26">사장님 계산기</a>
+      <nav class="foot-links" aria-label="다른 계산기">
+        <a href="delivery.html">배달앱 실정산</a>
+        <a href="baemin-fee.html">배민 상생요금제</a>
+        <a href="delivery-compare.html">3사 비교</a>
+        <a href="vat-reserve.html">부가세 적립</a>
+        <a href="simplified-vs-general.html">간이vs일반</a>
+        <a href="labor.html">주휴·인건비</a>
+        <a href="parttime-under15.html">주 15시간 미만</a>
+        <a href="severance-leave.html">퇴직·연차</a>
+        <a href="installment.html">할부 vs 할인</a>
+      </nav>
+    </div>
+    <p><b>안내</b> — 계산 결과는 입력값과 공개된 요금·법령을 바탕으로 한 참고용 추정치입니다. 실제 정산·보험료·세금은 플랫폼 계약, 공단 고지, 세무 처리에 따라 달라질 수 있으니 중요한 결정 전에는 공식 자료나 전문가와 함께 확인하세요.</p>
+    <p><b>양해</b> — 매장과 배달을 운영하는 초보 사장이 정리한 계산기라 틀리거나 빠진 부분이 있을 수 있습니다. 너그럽게 이해해 주세요.</p>
+    <p><b>개인정보</b> — 모든 계산은 브라우저에서만 처리됩니다. 입력값은 서버로 전송되지 않으며, 편의를 위해 이 기기의 브라우저에만 저장됩니다(‘입력 초기화’로 삭제 가능).</p>
+    <p>기준일 2026-12-27 · 2027년 적용 · 무료 · 회원가입 없음</p>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="region" aria-label="계산 요약">
+  <div class="m-text">
+    <span class="m-main" id="mbMain">—</span>
+    <span class="m-sub" id="mbSub">—</span>
+  </div>
+  <a href="#resultTop">결과 보기</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/simplified-vs-general.js"></script>
+</body>
+</html>
