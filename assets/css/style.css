@@ -2424,3 +2424,74 @@ body.theme-vat {
 table.kv tr.total.is-neg td.num {
   color: var(--bad);
 }
+
+/* =========================================================
+   추가 확장 (simplified-vs-general / severance-leave)
+   ========================================================= */
+body.theme-sg {
+  --accent: #4f46e5;
+  --accent-ink: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-line: #c7d2fe;
+  --accent-ring: rgba(79, 70, 229, 0.18);
+}
+body.theme-sl {
+  --accent: #e11d48;
+  --accent-ink: #be123c;
+  --accent-soft: #fff1f2;
+  --accent-line: #fecdd3;
+  --accent-ring: rgba(225, 29, 72, 0.18);
+}
+.tool-card.card-sg {
+  --card-accent: #4f46e5;
+  --card-soft: #eef2ff;
+  --card-line: #c7d2fe;
+}
+.tool-card.card-sl {
+  --card-accent: #e11d48;
+  --card-soft: #fff1f2;
+  --card-line: #fecdd3;
+}
+
+/* 간이과세 vs 일반과세 비교 카드 (plat-card 재사용) */
+.vs-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .vs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.plat-card.vs-simple {
+  --plat-color: #4f46e5;
+}
+.plat-card.vs-general {
+  --plat-color: #0f766e;
+}
+
+/* 날짜 입력칸 */
+.input-wrap input[type="date"] {
+  width: 100%;
+  height: 48px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 0 13px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.input-wrap input[type="date"]:hover {
+  border-color: #94a3b8;
+}
+.input-wrap input[type="date"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
